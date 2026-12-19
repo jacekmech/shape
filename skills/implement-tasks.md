@@ -50,9 +50,33 @@ Ask which tasks to implement. Keep the selection small enough for a focused revi
 
 ### Implementation Summary
 
-End the implementation report with a short, copyable `## Implementation Summary` for a fresh session. List the outcomes, name the implemented task numbers, Iteration and plan, and state whether the implementation is awaiting review or under revision.
+After implementation and each revision, end the report with a short, self-contained `## Implementation Summary`. A developer must be able to paste it into a fresh session with another coding agent.
 
-Keep the approval question separate. When ready, ask “Do you approve the implementation of the selected tasks?”
+1. Under **Implemented**, give a few brief outcome bullets.
+2. Name the implemented task numbers and their Iteration in one sentence.
+3. Under **Shape artifacts**, list the Implementation Plan first, even if unchanged. Then list every other Shape artifact modified during this implementation, including supporting documents. Check the scoped diff and new files across revisions.
+4. Close with the current implementation and approval state. Distinguish work awaiting review, under revision, awaiting approval, approved but awaiting commit, and committed.
+
+YOU MUST display each complete repository-root-relative path as literal text in backticks. Use the actual configured root, feature folder and filenames. Never shorten paths, omit directories, use absolute paths or rely on links or conversation history. Links may be additional.
+
+Example with a custom root and plan filename:
+
+```markdown
+## Implementation Summary
+
+**Implemented**
+- Added configurable retries and exponential backoff for ingestion failures.
+
+Implemented tasks 2 and 3 from Iteration 1.
+
+**Shape artifacts**
+- `engineering/features/ingestion-retry/delivery.md`
+- `engineering/features/ingestion-retry/retry-examples.md`
+
+The implementation is ready for review and approval.
+```
+
+Keep checks, detailed explanations and requests outside the summary. Avoid repeating it elsewhere in the reply. When ready, ask “Do you approve the implementation of the selected tasks?” in a separate final paragraph.
 
 ### Acceptance
 

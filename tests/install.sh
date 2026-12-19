@@ -34,6 +34,11 @@ assert_installed_workflow() {
     for skill in plan-iteration implement-tasks pick-up-feature show-status show-capabilities; do
         grep -Fxq "> $guidance" "$native/$skill/SKILL.md" || fail "Missing task selection guidance in $skill"
     done
+    for skill in implement-tasks review-code; do
+        assert_contains "$native/$skill/SKILL.md" '## Implementation Summary'
+        assert_contains "$native/$skill/SKILL.md" 'Shape artifacts'
+        assert_contains "$native/$skill/SKILL.md" 'repository-root-relative'
+    done
     [[ ! -e "$native/implement-batch" ]] || fail 'Obsolete implementation skill remains'
     for inventory in "$target/.shape/config.json" "$target/.shape/installations/$agent.json"; do
         assert_contains "$inventory" '"implement-tasks"'

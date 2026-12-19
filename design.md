@@ -263,7 +263,7 @@ Whenever any skill asks the developer to select the next Task or Tasks, it **mus
 ### Review code
 
 - **`review code`** is an optional, independent, read-only assessment. Use a fresh session for independent review. Accept a pasted Implementation Summary or a request to review the current changes.
-- Use the supplied paths to locate the plan and inspect modified artifacts. Match the Iteration and Task numbers to Execution Order. Inspect relevant specifications, supporting material, decisions and repository guidance.
+- Resolve the supplied paths from the repository root, even if the local workspace points to another Feature. Check the plan path against configuration and match the Iteration and [Task numbers](#task-selection) to Execution Order. Inspect modified artifacts, relevant specifications, supporting material, decisions and repository guidance.
 - Review actual working-tree changes and surrounding code against the selected scope and acceptance criteria. Use relevant checks only when they preserve the read-only boundary.
 - If the summary, plan, Task mapping or diff is missing or ambiguous, ask for the missing context. Flag unrelated changes and avoid substituting or expanding the review scope.
 - Under **Findings**, report only actionable issues introduced or materially exposed by the changes. Start each bullet with its priority and include the location where available, trigger and concrete impact.

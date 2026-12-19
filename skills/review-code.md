@@ -24,7 +24,7 @@ Typical triggers:
 
 ## Inputs
 Expected inputs:
-- the Implementation Summary from `implement tasks`, including implemented task numbers and its Iteration/Implementation Plan reference
+- a self-contained Implementation Summary from `implement tasks` with task numbers, Iteration, literal artifact paths and current state
 - the repository working tree containing the implementation changes
 
 Helpful but optional:
@@ -33,18 +33,18 @@ Helpful but optional:
 - relevant review feedback from an earlier pass
 
 ## Preconditions
-Before reviewing:
-- read the supplied Implementation Summary and resolve its referenced Iteration and Implementation Plan
-- inspect the implemented task definitions in `## Execution Order`
-- inspect the working-tree diff and any relevant surrounding code
-- identify unrelated changes or an incomplete diff boundary before drawing conclusions about the implementation
+Start from the pasted summary and repository. No prior conversation or active workspace selection is needed.
 
-If the Implementation Summary, referenced plan, or reviewable diff is unavailable, state the missing context and ask for it. Do not silently substitute a different scope.
+- Resolve the first **Shape artifacts** path from the repository root as the Implementation Plan, even if absent from the diff. Check it against the configured root and plan filename. Never substitute a different active feature or a default filename.
+- Match the stated Iteration and task numbers to `## Execution Order`. For unnumbered tasks, count from one within the Iteration, including checked tasks. An unchecked task may be awaiting acceptance.
+- Resolve each additional repository-root-relative path and inspect the artifact changes. Follow the plan's specification inputs and relevant supporting references.
+- Inspect the actual staged, unstaged and relevant untracked changes, or the explicitly requested diff range, together with surrounding code. Check for unrelated changes and differences between the summary and the implementation.
+- If the summary, paths, task mapping or reviewable changes are missing or ambiguous, explain the gap and ask for the specific missing context. Never silently substitute another scope.
 
 ## Behavior
 Review the implementation against the selected tasks, iteration intent, repository guidance, and relevant behavior in the surrounding code. Prioritize defects that are introduced by the reviewed changes and that have a concrete impact.
 
-Run relevant existing checks when they help substantiate the review. Report a failed check as a finding only when its failure is attributable to the reviewed changes.
+Run relevant checks only when they preserve the read-only boundary. Report a failed check as a finding only when its failure is attributable to the reviewed changes.
 
 Use these priorities:
 - `P1`: a correctness, security, data-loss, or availability defect that should block acceptance
@@ -84,7 +84,7 @@ This skill must not create or update any Shape artifact.
 ## Outputs
 This skill should produce:
 - a `## Findings` section containing only actionable findings, each as a `[P1]`, `[P2]`, or `[P3]` bullet
-- `No issues found.` when there are no actionable findings
+- `No issues found.` only after a complete review with no actionable findings
 - a brief note when review context or scope is incomplete
 - a clear statement that no code or workflow state was changed
 
