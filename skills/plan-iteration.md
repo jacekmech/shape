@@ -49,6 +49,8 @@ During refinement:
 - keep the iteration within practical agent context limits
 - break iteration implementation into tasks granular enough for execution and review
 - map tasks to the Iteration goal and acceptance criteria using the resolved requirements and design
+- check that the tasks together deliver an outcome the developer can evaluate in running software without a later Iteration. Individual tasks only need to be reviewable
+- clarify the action and expected result, or why runtime evaluation is impractical and what evidence the developer can assess instead. Resolve gaps in the proposed criteria with the user before approval
 - avoid turning one Iteration into a full feature plan rewrite
 - identify decisions or clarifications that should be preserved in `## Important Decisions` before execution begins
 
@@ -82,6 +84,7 @@ It must not proceed to implementation without explicit approval.
 Update only the Implementation Plan in `03-implementation-plan.md`.
 
 Work against these sections:
+- `## Iterations` for the selected Iteration's goal and acceptance criteria
 - `## Execution Order`
 - `## Important Decisions`
 - `## Relevant Files`
@@ -96,6 +99,7 @@ Apply these rules:
 - `## Iterations` should remain the high-level structure and should not be replaced by task detail
 
 This skill may:
+- record agreed clarifications to the selected Iteration's acceptance criteria without expanding its scope
 - add implementation tasks beneath the selected Iteration
 - transition the selected Iteration from `draft` to `approved` after explicit approval
 - add agreed pre-execution entries to `## Important Decisions`

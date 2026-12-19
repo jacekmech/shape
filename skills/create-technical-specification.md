@@ -67,7 +67,7 @@ For authored mode, use either drafting approach:
 Prefer larger existing technical input when available instead of forcing the user through unnecessary question-by-question drafting.
 
 During refinement:
-- assess any delivery proposal for feasibility and dependencies, preserving approved scope
+- check whether dependencies allow each proposed outcome to be demonstrated in running software by the end of its Iteration. Suggest adjustments within the approved scope or explain what other evidence the developer can assess
 - translate the requirements into architecture, flow, interfaces, and validation expectations
 - explicitly align the design with repository guidance and local code organization
 - surface requirement gaps for clarification, proposing a Product Specification update only when selected

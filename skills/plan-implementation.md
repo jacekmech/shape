@@ -42,6 +42,8 @@ Helpful but optional:
 - In `## Objective`, supply the information needed beyond the selected specifications, directly or through precise supporting references. Cover expected behavior, requirements, constraints, design decisions, repository context and acceptance criteria across the plan and its inputs.
 - Resolve material gaps with the user. Present the supporting information for review with the plan. It has no separate Shape specification status or approval.
 - Derive Iterations from the objective and available inputs. Check technical feasibility. For any delivery proposal, trace outcomes and explain splits, merges or reordering.
+- Wherever feasible, deliver a working path through the necessary components in each Iteration. Avoid splitting by technical layer when that would defer all observable behavior to a later Iteration.
+- State in the acceptance criteria how the developer can exercise the running software and what should happen. If impractical, explain why and propose concrete alternative evidence for the developer to assess.
 - Give each Iteration a goal, scope and acceptance criteria. Start each in `draft` without implementation tasks.
 
 This skill should reinforce Shape’s execution discipline:

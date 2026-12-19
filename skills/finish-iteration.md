@@ -53,7 +53,10 @@ When the user explicitly approves closure and the final approved batch is the on
 Validate the selected iteration against its intended objective and task completion state.
 
 During Iteration validation:
-- confirm the iteration objective is actually met
+- summarize the delivered outcome against the objective, acceptance criteria and technical expectations
+- show how the developer can exercise the running software and what to expect. If impractical, explain why and present the alternative evidence for assessment
+- distinguish observed results, automated checks and anything still unverified. Keep the Iteration open if validation fails
+- use the existing closure decision for human acceptance. Completed tasks and passing tests alone cannot grant it. Do not require a separate manual test or approval step
 - confirm the task list reflects completed approved work
 - surface any remaining gap instead of forcing closure
 - keep the iteration boundary explicit so the next iteration starts from a clean state
@@ -111,7 +114,7 @@ This skill should produce:
 
 ## Completion Signals
 This skill is complete when:
-- the selected iteration is validated against its objective
+- the developer has accepted the outcome against the Iteration's objective and acceptance criteria
 - the Iteration is transitioned from `approved` to `done` only after task completion and commit boundaries are satisfied
 - the Implementation Plan reflects the closed Iteration clearly
 - the iteration-closure state is ready to be committed before the workflow moves on

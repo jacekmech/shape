@@ -18,6 +18,8 @@ Use for either a Product Specification or Technical Specification backed by an e
 
 Include only necessary feature-specific additions absent from the source. Omit this section if unnecessary. For a Product Specification, link to the source's proposed delivery iterations or add `## Proposed Delivery Iterations` locally, covering outcomes, scope, acceptance criteria, and dependencies. Do not add implementation tasks. For a Technical Specification, record repository alignment here if the source does not cover it. Surface conflicts for resolution instead of silently overriding the source.
 
+When assessing delivery proposals, check what the developer can evaluate in running software at each Iteration boundary. Capture missing acceptance details in the Implementation Plan, including alternative evidence when runtime evaluation is impractical.
+
 ## Updates
 
 Append-only changes after Shape approval. Only approved updates are effective.

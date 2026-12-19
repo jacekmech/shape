@@ -16,8 +16,8 @@ Shape guides AI-assisted software development within an existing engineering pro
 ## Scope and responsibilities
 
 - A **Feature** defines the overall scope of a change, from a bug fix, refactoring or infrastructure update to a substantial addition to the software.
-- An **Iteration** delivers a coherent, independently verifiable increment of a Feature. It should fit in one focused agent session.
-- A **Task** is a bounded unit of implementation work within an Iteration.
+- An **Iteration** delivers a coherent, independently verifiable outcome the developer can accept. It should fit in one focused agent session.
+- A **Task** is a bounded unit of implementation work that produces a reviewable change. Individual Tasks need not deliver runnable behavior.
 - The **Implementation Plan** is the mandatory entry point for implementation and the record of Feature completion. Each Feature has one evolving plan.
 
 ```text
@@ -139,12 +139,12 @@ docs/implementation/
   - Main flow, alternatives, errors, final states and UX feedback.
   - Functional requirements, business rules and non-functional constraints such as performance, reliability and relevant dependencies.
   - Testable acceptance criteria, proposed delivery Iterations, assumptions, open questions, exclusions and Updates.
-- Include or link to a provisional delivery proposal with outcomes, scope, acceptance criteria and dependencies. Approval of this proposal leaves actual Iteration planning open.
+- Include or link to a provisional delivery proposal with outcomes, scope, [acceptance criteria](#iteration-outcomes) and dependencies. Approval of this proposal leaves actual Iteration planning open.
 
 ### Technical Specification
 
 - **`create technical specification`** defines the design and implementation direction. Defer Task breakdown and incidental coding choices to execution planning.
-- Use the approved Product Specification when selected. Otherwise use the developer's requirements and available supporting information. Assess any proposed delivery Iterations for feasibility.
+- Use the approved Product Specification when selected. Otherwise use the developer's requirements and available supporting information. Check whether each proposed outcome can be demonstrated at the end of its Iteration.
 - Use the [Technical Specification template](./workflow-templates/technical-specification-template.md) to record the following information when authoring the specification.
   - Overview, design principles, constraints and alignment with repository guidance and existing code.
   - Architecture, responsibilities, boundaries, end-to-end flow and internal and external interfaces.
@@ -172,6 +172,13 @@ docs/implementation/
 - For an omitted specification, handle changed requirements or design through [plan updates](#update-implementation-plan).
 
 ## Implementation Plan
+
+### Iteration outcomes
+
+- Whenever feasible, plan each Iteration around behavior the developer can evaluate in running software without waiting for a later Iteration.
+- In the acceptance criteria, describe what the developer can do and the result to expect. A UI, API or CLI can all expose a useful outcome.
+- Prefer a small working path through the necessary components. For example, deliver registration before password recovery, with database, API and UI changes as Tasks within each Iteration.
+- If runtime evaluation is impractical, explain why and identify evidence the developer can assess instead, such as a compatibility check for a behavior-preserving refactoring.
 
 ### Plan implementation
 
@@ -216,7 +223,7 @@ Task        [ ]   -- developer accepts the implementation ---------------> [x]
 
 - Each Iteration should start in a fresh agent session. Begin with [`pick up feature`](#resuming-and-inspecting-work) unless the Feature is already unambiguous.
 - **`plan iteration`** requires an approved plan. Resolve the developer's chosen draft Iteration, defaulting to the next unfinished one when eligible.
-- Propose bounded Tasks that cover its goal and acceptance criteria. Check session size, dependencies and any decisions needed before execution.
+- Propose reviewable Tasks that together deliver the [Iteration outcome](#iteration-outcomes). Check session size, dependencies and any decisions needed before execution.
 - After explicit approval, record the agreed decisions and unchecked Tasks, and mark the Iteration `approved` in both plan sections.
 
 ### Task selection
@@ -270,7 +277,8 @@ Whenever any skill asks the developer to select the next Task or Tasks, it **mus
 ### Finish iteration
 
 - **`finish iteration`** requires an approved Iteration, all Tasks accepted and checked, and the corresponding commits complete except for an eligible [combined checkpoint](#combining-artifact-changes).
-- Summarize delivered functionality and completed Tasks. Validate the goal, scope, acceptance criteria and technical expectations with the developer. Surface gaps and keep the Iteration open if validation fails.
+- Summarize the delivered outcome against the goal, scope, acceptance criteria and technical expectations. Show how to evaluate it and distinguish observed results from unverified expectations. Keep the Iteration open if validation fails.
+- The developer accepts the outcome through the existing closure decision. Automated checks may inform that decision. Shape prescribes no separate manual test or approval step.
 - Refresh the file map and decisions for subsequent work. Only explicit developer approval of closure permits marking the Iteration `done` in both plan sections.
 - Offer the next unfinished Iteration or Feature closure when all are complete.
 

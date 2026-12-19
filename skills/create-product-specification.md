@@ -63,6 +63,7 @@ Prefer larger existing input when available instead of forcing narrow question-b
 
 During refinement:
 - produce a first proposal of delivery iterations, each with outcome, scope, acceptance criteria, and sequencing dependencies; keep it provisional and free of implementation tasks
+- prefer outcomes the developer can evaluate in running software at each Iteration boundary. Describe the action and expected result, or explain why alternative evidence is appropriate
 - if a referenced source already contains this proposal, link to that section; otherwise add `## Proposed Delivery Iterations` as a small local supplement
 - identify missing, ambiguous, or conflicting requirements
 - suggest clearer wording when the requirement intent is unstable

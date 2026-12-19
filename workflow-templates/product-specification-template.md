@@ -37,10 +37,10 @@
 
 ## Proposed Delivery Iterations
 
-Propose outcomes for implementation planning. Assess feasibility during technical design when selected. Iteration approval and task breakdown come later. One Iteration may suffice.
+Prefer outcomes the developer can evaluate in running software at the end of each Iteration. Describe the action and expected result, or explain why another form of evidence is needed. Iteration approval and task breakdown come later. One Iteration may suffice.
 
 - **Iteration 1 — name:**
-  - **User-visible outcome:**
+  - **Observable outcome:**
   - **Included scope:**
   - **Acceptance criteria:**
   - **Dependencies / sequencing rationale:**

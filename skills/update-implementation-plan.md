@@ -46,6 +46,7 @@ Before updating the Implementation Plan:
 When the change affects execution:
 - add new Iterations if new work is required
 - adjust existing `draft` or `approved` Iterations when their scope or ordering must change before execution starts
+- for each added or revised Iteration, preserve an outcome the developer can evaluate in running software. Update the acceptance criteria with the action and expected result, or explain why alternative evidence is needed and what to inspect
 - keep the execution model small, explicit, and reviewable
 
 Respect Shape’s execution boundaries:

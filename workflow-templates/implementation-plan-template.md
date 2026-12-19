@@ -32,14 +32,14 @@ the plan. Remove these instructions and unused fields from the objective.
 
 ## Iterations
 
-Defines the feature implementation breakdown into deliverable iterations.
+Plan each Iteration around an outcome the developer can evaluate in running software whenever feasible. Keep individual technical changes as reviewable tasks within that Iteration.
 
 Derive Iterations from the objective and available inputs. Check feasibility against the repository. When a delivery proposal exists, preserve its intended outcomes and explain any split, merge or reordering.
 
 - **Iteration 1:**
   - **Goal:** ...
   - **Scope:** ...
-  - **Acceptance criteria:** ...
+  - **Acceptance criteria:** What can the developer do and what result should they see? If runtime evaluation is impractical, explain why and identify alternative evidence.
   - **Status:** `draft | approved | done`
 
 Rules:
