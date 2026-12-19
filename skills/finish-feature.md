@@ -34,16 +34,17 @@ Helpful but optional:
 
 ## Preconditions
 Before finishing implementation:
-- resolve the active feature and locate `03-implementation-plan.md`
+- resolve the active feature or the supplied plan path when resuming an uncommitted closure
 - verify that all Iterations are marked `done`
 - verify that Iteration validation is complete
 - verify that the Implementation Plan reflects full execution progress
 - check selected specifications for unresolved draft Updates and verify the delivered result against the plan and its supporting information
-- confirm there is no remaining open implementation, review, approval, or commit boundary blocking completion
-- inspect whether repository state is clean enough to treat completion as an actual repository checkpoint
+- confirm all earlier checkpoints are committed and no implementation, review or approval remains open
+- check repository cleanliness, allowing only accepted changes at the current checkpoint, including final task updates and validated Iteration closure
 
-This skill should conclude implementation only when the feature is actually implemented in code and the plan reflects that state.
-If unfinished Iterations, unresolved draft updates, unclean repository state, or unresolved execution boundaries remain, surface that clearly instead of marking the plan `done`.
+When planning a combined commit, check eligibility against the proposed final Iteration closure. YOU MUST NOT close the Feature until any required codebase commit succeeds and all Iterations are actually `done`.
+
+If closure is blocked, explain why. Leave the plan and active feature open and proceed with any eligible earlier changes within the authorized scope.
 
 ## Behavior
 Validate overall implementation completion and close the Implementation Plan.
@@ -53,8 +54,8 @@ During completion:
 - confirm the plan status should now move to `done`
 - treat the Implementation Plan as the canonical feature-completion artifact
 - confirm unresolved draft updates are either absent or explicitly surfaced as blockers
-- confirm repository state is clean enough for completion to be trusted
 - clear `.shape/workspace.json` so `activeFeature` becomes `null` after completion is accepted
+- check cleanliness again after the final artifact commit. If that commit fails, report the plan path and pending changes without repeating successful commits
 - surface any residual structural warning rather than silently closing an incomplete plan
 - keep the final state compact and clear
 
@@ -62,12 +63,17 @@ The agent may help verify completion and update the artifact, but should not sil
 
 ## Workflow Boundary Rules
 
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
 - If explicit approval is still missing, YOU MUST pause for the user's review before changing the Implementation Plan to `done` or clearing the active feature.
 - YOU MUST NOT mark the Implementation Plan `done` unless the user explicitly approves feature completion.
 - YOU MUST NOT clear `.shape/workspace.json` for the feature unless the user explicitly approves feature completion.
-- Review the accepted feature-completion diff. When commit consent is still needed, YOU MUST report the new status and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
-- Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes. Approval of the status change alone leaves commit consent pending.
-- After the commit boundary is resolved, ask about proceeding only when there is a specific further Shape workflow action to offer.
+- Combine final Iteration closure and Feature closure when both are validated and explicitly approved. Include pending accepted task updates at the same checkpoint. Keep local workspace state out of Git.
+- Combine related accepted artifact changes in one commit. Exclude anything still awaiting approval or validation. Never delay a checkpoint or ask extra questions just to combine changes.
+- YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- On failure, report what remains pending. Never rewrite history or depend on branch or push status.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT start another Shape workflow action unless the user explicitly approves proceeding.
 
 ## Artifact Rules
@@ -118,7 +124,7 @@ This skill is complete when:
 - the Implementation Plan status is correctly set to `done`
 - `.shape/workspace.json` no longer points to the completed feature when local workspace state is available
 - repository state is confirmed clean enough for final completion
-- the accepted checkpoint is clear enough that the agent can propose a commit cleanly
+- the final artifact commit succeeded and the repository is clean
 - the finished implementation state is explicit and not ambiguous
 - the next likely workflow action is stated plainly
 

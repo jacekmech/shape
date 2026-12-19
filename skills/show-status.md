@@ -50,7 +50,7 @@ When an Implementation Plan exists, inspect where practical:
 - iteration-level execution through task checkboxes and any pending implementation, review or commit
 - whether unfinished Iterations remain
 - whether execution tasks exist
-- whether the feature is completed because the Implementation Plan is `done`
+- whether the plan's transition to `done` has been committed
 - whether there are obvious signs that review, approval, commit, or iteration closure is the likely next step
 
 ## Output Structure
@@ -64,7 +64,7 @@ Recommended sections:
 - Likely next step
 
 ## Decision Logic for Next Step
-Suggest the next likely step based on the best available evidence.
+Check for an accepted but uncommitted checkpoint before suggesting new work. Even a `done` plan may still need its artifact commit. Report any successful codebase commit and the remaining scope. Never infer commit consent.
 
 Examples:
 - no feature selected but one obvious in-progress feature exists → `pick up feature`
@@ -79,7 +79,7 @@ Examples:
 - Iteration `approved` with approved but uncommitted work → continue `implement tasks` if the user wants to commit those changes
 - Iteration `approved` with all tasks done and committed → `finish iteration`
 - all Iterations `done` but plan not closed → `finish feature`
-- Implementation Plan is `done` and no further change flow is requested → `initiate feature` or explicit update flow on the completed feature
+- committed Implementation Plan is `done` and no further change flow is requested → `initiate feature` or explicit update flow on the completed feature
 
 ## Behavior Principles
 - Optimize for orientation, not exhaustiveness
@@ -87,7 +87,7 @@ Examples:
 - Surface missing prerequisites explicitly
 - Prefer plain language over internal jargon when possible
 - Make the next step obvious
-- Treat Implementation Plan `done` as the canonical signal that a feature is completed
+- Treat the committed Implementation Plan as the canonical record of Feature completion
 
 ## Workflow Boundary Rules
 

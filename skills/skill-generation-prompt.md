@@ -78,7 +78,12 @@ Ground each skill in:
 Do not write generic assistant prompts detached from artifacts.
 
 ### 4. Preserve human ownership
-The skill must preserve the user's decisions about approval, commit consent, and progression to the next workflow step.
+Use the literal wording `YOU MUST` and `YOU MUST NOT` for mandatory workflow boundaries. Include these rules in skills that change artifacts or execution state.
+
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
+- YOU MUST NOT proceed to the next Shape workflow step unless the user explicitly approves proceeding.
+- YOU MUST NOT commit without explicit user consent for the current scope.
 
 ### 5. Keep style consistent with approved examples
 Match:
@@ -147,10 +152,12 @@ Examples:
 
 ### Propose commits at accepted checkpoints
 - Treat an explicit request for a specific status change as approval for that transition once its preconditions are met.
-- Require the agent to review the scoped diff at an accepted checkpoint. If commit consent is still needed, report the status or accepted changes and propose the commit subject and scope in the same reply, ending with one question asking whether to create the proposed commit or commits.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - Require explicit consent for the current commit scope. When it is already given, create the authorized commit. For completed commits, put a **Commits** block at the end of the summary listing their short hashes and exact, unabridged Git subjects in creation order. Add a passive hint only for commits authorized before their exact subjects were shown to the user. Use “The commit message can be adjusted if needed.” beneath the eligible entry, or “Either commit message can be adjusted if needed.” beneath the list when both qualify.
 - Split the approved diff by the configured Shape feature folder paths. For mixed changes, require a single proposal and consent question covering two scoped commits, codebase first and Shape artifacts second. Use a clear Shape subject, with `shape:` where repository conventions support it.
-- Allow explicitly approved and validated Iteration closure in the final batch's Shape commit after the codebase commit succeeds.
+- Combine related accepted artifact changes in one commit without delaying accepted work, bypassing approval or asking extra questions. Include eligible Iteration and Feature closure only with explicit approval and validation for each, after any required codebase commit succeeds.
+- Preserve successful commits on failure. Never rewrite history or depend on branch or push status.
 
 ### Place follow-up questions
 - Include this guidance in each generated skill. When there is a decision to make or information to provide, end the reply with one question in its own paragraph after the summary, findings, checks, links, and any **Commits** block and adjustment hint.

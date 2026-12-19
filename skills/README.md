@@ -203,7 +203,7 @@ Examples:
 - `implement batch` supports review handling but does not replace approval from the user
 - `finish iteration` should not assume completion without confirmation from the user
 
-Skills that can move artifacts or execution state across approval boundaries should use explicit mandatory wording:
+Skills that change artifacts or execution state must use the literal wording `YOU MUST` and `YOU MUST NOT` for workflow and approval boundaries.
 - If explicit approval is still missing, YOU MUST stop for human review before changing an artifact, update, iteration, or plan from a draft or active state into an approved or done state.
 - YOU MUST NOT mark artifacts or updates approved or done, or mark tasks or batches complete, without explicit approval from the user.
 - YOU MUST NOT treat completed drafting, planning, implementation, validation, or revision work as approval.
@@ -226,14 +226,17 @@ When reporting completed commits for the current operation, YOU MUST put a **Com
 - Files inside Shape feature folders resolved under the configured feature root are Shape artifacts. All other files are non-Shape changes.
 - If both kinds of changes are in scope, YOU MUST propose the codebase commit first and the Shape artifact commit second in one proposal. Give the subject and scope of each and ask once for consent to create both in order. If only one kind of change is in scope, propose a single commit.
 - The Shape subject MUST identify the artifact change. Use `shape:` if it fits repository conventions.
-- When the user explicitly approves closing the Iteration with the final batch, validate closure and commit the codebase changes first. Then mark the Iteration `done` and record closure with the final batch's Shape changes in the second commit.
+- Combine related accepted artifact changes in one commit when the user has authorized each operation. Apply every approval and validation in order. Never delay accepted progress or ask extra questions solely to combine commits.
+- Include explicitly approved Iteration and Feature closure with final task updates when eligible. Wait for any required codebase commit before recording closure. If a later check fails, leave that step open and persist the accepted changes within the authorized scope.
+- On failure, preserve successful commits and report pending work. Never rewrite history or depend on branch or push status.
 
 ### Preserve next-step boundaries
 Skills should make the next likely valid workflow action obvious, but making the next action obvious is not permission to start it.
 
-- After the commit boundary is resolved, YOU MUST ask whether to proceed when there is a specific next Shape workflow step to offer.
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT proceed to the next Shape workflow step unless the user explicitly approves proceeding.
-- YOU MUST NOT silently combine adjacent Shape operations, even when the next operation seems obvious.
 - YOU MUST NOT start implementation, a new batch, iteration closure, or feature completion merely because the previous step reached review, approval, or commit readiness.
 
 ### Make review state explicit

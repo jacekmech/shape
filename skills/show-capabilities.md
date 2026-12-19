@@ -51,6 +51,7 @@ Call out the currently most relevant operations based on the best available stat
 
 Examples:
 - no feature context yet: emphasize `initiate feature`, `pick up feature`, and `show status`
+- accepted changes still awaiting commit: prioritize resolving that checkpoint before recommending new work
 - missing or conflicting required inputs: identify the gap before suggesting dependent operations
 - selected specifications: offer creation for the first draft in Product then Technical order, skipping explicit omissions
 - draft plan with all selected specifications ready or both omitted: emphasize `plan implementation`

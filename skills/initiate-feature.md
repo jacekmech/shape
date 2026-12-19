@@ -89,11 +89,16 @@ Use the installed templates and configured paths. Set each new artifact's title,
 
 ## Workflow Boundary Rules
 
-- YOU MUST stop for human review after scaffolding the feature workspace.
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
+- YOU MUST stop for human review of the scaffold and any requested initial draft content.
 - YOU MUST NOT mark any scaffolded artifact `approved` during feature initiation.
-- Review the accepted feature-initiation diff. When commit consent is still needed, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
-- Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes. Approval of the changes alone leaves commit consent pending.
-- After the commit boundary is resolved, YOU MUST ask whether to proceed to the next Shape workflow step.
+- Include explicitly requested initial drafts or references with the scaffold for one workspace review. Keep all artifacts in `draft`. Wait for workspace acceptance before advancing.
+- Combine related accepted artifact changes in one commit. Exclude anything still awaiting approval or validation. Never delay a checkpoint or ask extra questions just to combine changes.
+- YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- On failure, report what remains pending. Never rewrite history or depend on branch or push status.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT proceed to `create product specification` or any other next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Interaction Style
@@ -111,8 +116,7 @@ This skill is complete when:
 - the new feature folder is resolved
 - the plan records both choices and every selected specification has a local file
 - each file starts in `draft`
-- the workspace is clearly ready for the user or agent to create the feature-initiation commit
-- a commit can be proposed cleanly as the feature-initiation checkpoint
+- the accepted workspace and any initial preparation are committed together
 - the user can immediately proceed to the next meaningful Shape step
 
 ## Guardrails

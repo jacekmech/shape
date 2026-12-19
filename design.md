@@ -43,6 +43,7 @@ Feature
 - Direct instructions and **must** express requirements. **Should** expresses a recommendation. **May** expresses an option.
 - The developer owns requirements, design, scope and acceptance. Teammates may contribute at any step.
 - The agent investigates the repository, drafts artifacts, identifies gaps, proposes changes, implements authorized work and reports results.
+- Treat each operation as a separate workflow boundary. Even when operations share a commit, perform every required step and check its approvals in order.
 - Keep these decisions distinct. The developer may explicitly authorize several together.
   - Start an operation or implement specific Tasks.
   - Accept an outcome or approve a status change.
@@ -294,7 +295,7 @@ Whenever any skill asks the developer to select the next Task or Tasks, it **mus
 
 ### Scope and consent
 
-- Every accepted workflow checkpoint must be committed. Include the plan changes that record accepted progress. The developer may commit directly or explicitly authorize the agent to commit the current scope.
+- A checkpoint consists of the related changes the developer has accepted and that are ready to persist together. Every accepted checkpoint must be committed, including the plan changes that record progress. The developer may commit directly or explicitly authorize the agent to commit the current scope.
 - Inspect the scoped diff and what will enter each commit. Identify and preserve unrelated staged and unstaged changes.
 - Classify files by location. Files inside configured Shape feature folders are Shape artifacts. All other files in scope, including new files and documentation outside those folders, belong to the codebase.
 - After applying an authorized change, report the result and status. If commit consent is pending, propose each subject and scope in the same reply. Ask one yes/no question covering the whole proposal.
@@ -317,16 +318,17 @@ accepted changes
 
 ### Combining artifact changes
 
-- Include related artifact changes in one commit whenever their operations are already authorized and the required checks and approvals are satisfied.
+- Include related artifact changes in one commit whenever their operations are already authorized and the required checks and approvals are satisfied. Make one proposal for the checkpoint. Authorization to prepare a draft does not approve it.
 - Combine these changes when eligible.
   - Feature initiation and initial artifact preparation.
   - Related specification and planning changes.
   - Plan approval and initial Iteration preparation.
   - Final Task completion and Iteration closure.
   - Final Iteration closure and Feature closure.
-- Apply each operation's prerequisites in order. Only the current checkpoint's artifact commit may still be pending. Include authorized closure in the proposed scope and validate it before recording it.
+- Apply each operation's prerequisites in order. Finish earlier checkpoints first. Include authorized closure in the proposed scope and validate it before recording it.
 - When codebase changes are present, the codebase commit must succeed before marking the Iteration `done`. Record any approved Feature closure after the final Iteration closes.
-- If a later action lacks approval or fails its checks, persist the accepted work within the authorized scope and leave the later action open. Never wait for future work or request extra decisions solely to combine commits.
+- If a later action needs a decision or fails its checks, leave it open and propose or commit the accepted work now. Exclude unaccepted edits even within the same file. Never wait for future work or request extra decisions solely to combine commits.
+- If the proposed scope changes, use existing consent only where it still applies. Never extend consent to additional changes or assume consent for part of a conditional request.
 - Combine only uncommitted changes. Never amend, rebase, squash or otherwise rewrite history. Whether commits have been pushed has no bearing on the workflow.
 
 ### Subjects and reporting
@@ -354,5 +356,5 @@ accepted changes
 
 - Each named operation above defines a skill's purpose, inputs and outcome. Keep skills discoverable by intent and independent of exact prompt wording.
 - Follow the [skill design principles](./skills/README.md) and [generation guidance](./skills/skill-generation-prompt.md). Use a short imperative name and a corresponding kebab-case Markdown file in `skills/`.
-- Define prerequisites, permitted changes, approval boundaries, outputs and next steps. Reuse the artifact, review and commit rules in this specification.
+- Define prerequisites, permitted changes, approval boundaries, outputs and next steps. Use literal `YOU MUST` and `YOU MUST NOT` instructions for mandatory workflow boundaries. Reuse the artifact, review and commit rules in this specification.
 - Keep [managed skills](./config-templates/config.json), templates, installation guidance, integrations and tests aligned. Register retired names when replacing a skill.

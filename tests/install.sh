@@ -15,6 +15,14 @@ skills_dir() {
         opencode) echo '.opencode/skills';;
     esac
 }
+assert_workflow_boundaries() {
+    local file="$1"
+    assert_contains "$file" 'YOU MUST treat each Shape operation as a separate workflow boundary'
+    assert_contains "$file" 'YOU MUST NOT skip a required step or combine multiple Shape operations into one step'
+    assert_contains "$file" 'YOU MUST NOT commit without explicit user consent for the current scope'
+    assert_contains "$file" 'YOU MUST report the accepted changes and propose each commit'
+    assert_contains "$file" 'YOU MUST ask whether to proceed'
+}
 assert_installed_workflow() {
     local target="$1" agent="$2" native plan snippet skill inventory
     native="$target/$(skills_dir "$agent")"
@@ -29,6 +37,16 @@ assert_installed_workflow() {
     assert_contains "$snippet" '## Specification Inputs'
     assert_contains "$snippet" '`omitted`'
     assert_contains "$snippet" '6. implement tasks'
+    assert_workflow_boundaries "$snippet"
+    assert_contains "$snippet" 'YOU MUST NOT proceed to the next Shape workflow step'
+    assert_contains "$snippet" 'YOU MUST stop for human review'
+    assert_contains "$snippet" 'YOU MUST NOT implement two Iterations at once'
+    assert_contains "$snippet" 'Combine related accepted artifact changes in one commit'
+    assert_contains "$snippet" 'YOU MUST propose the codebase commit first and the Shape artifact commit second'
+    assert_contains "$snippet" 'Never rewrite history'
+    if grep -Fq 'Keep the commit boundary between Shape operations' "$snippet"; then
+        fail "Conflicting checkpoint guidance in $snippet"
+    fi
     local guidance='You can select one or more tasks to implement and review together.'
     grep -Fxq "> $guidance" "$snippet" || fail "Missing task selection guidance in $snippet"
     for skill in plan-iteration implement-tasks pick-up-feature show-status show-capabilities; do
@@ -49,6 +67,12 @@ assert_installed_workflow() {
         case "$skill" in README.md|skill-generation-prompt.md) continue ;; esac
         assert_contains "$native/${skill%.md}/SKILL.md" '## Specification Inputs'
         assert_contains "$native/${skill%.md}/SKILL.md" '`omitted`'
+        case "$skill" in
+            initiate-*|create-*|update-*|plan-*|implement-*|finish-*)
+                assert_workflow_boundaries "$native/${skill%.md}/SKILL.md"
+                assert_contains "$native/${skill%.md}/SKILL.md" 'Combine related accepted artifact changes in one commit'
+                ;;
+        esac
     done
 }
 install() {

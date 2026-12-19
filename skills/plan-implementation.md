@@ -58,11 +58,16 @@ The Implementation Plan remains `approved` during execution and moves to `done` 
 
 ## Workflow Boundary Rules
 
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
 - If explicit approval is still missing, YOU MUST pause for the user's review before changing the Implementation Plan from `draft` to `approved`.
 - YOU MUST NOT mark the Implementation Plan `approved` unless the user explicitly approves that transition.
-- Review the accepted Implementation Plan diff. When commit consent is still needed, YOU MUST report the new status and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
-- Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes. Approval of the status change alone leaves commit consent pending.
-- After the commit boundary is resolved, YOU MUST ask whether to proceed to the next Shape workflow step.
+- Include accepted specification changes and supporting notes. If the user also authorizes `plan iteration` and approves the first task breakdown and decisions, record that preparation with plan approval. Otherwise keep the Iteration in `draft`.
+- Combine related accepted artifact changes in one commit. Exclude anything still awaiting approval or validation. Never delay a checkpoint or ask extra questions just to combine changes.
+- YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- On failure, report what remains pending. Never rewrite history or depend on branch or push status.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT proceed to the next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Artifact Rules
@@ -101,7 +106,7 @@ This skill must not:
 ## Outputs
 This skill should produce:
 - an Implementation Plan in `03-implementation-plan.md` aligned to the Implementation Plan template
-- initial Iterations in `draft` that represent the feature implementation breakdown and are ready for later refinement
+- initial Iterations in `draft` before any separately approved Iteration planning
 - updated plan status of `draft` or `approved`
 - a checkpoint covering the accepted plan and any newly prepared supporting notes
 - a proposed commit message when the accepted planning state is suitable for checkpointing
@@ -110,11 +115,10 @@ This skill should produce:
 ## Completion Signals
 This skill is complete when:
 - the plan and accessible references provide enough information to implement and review the work, including where specifications were omitted
-- initial Iterations exist, represent deliverable iterations, and are small enough to support focused execution sessions
-- `## Execution Order` contains the execution skeleton without prematurely turning into task-level detail
+- initial Iterations describe deliverable increments suitable for focused execution sessions
+- `## Execution Order` contains tasks only for Iterations separately approved through `plan iteration`
 - the plan status accurately reflects whether execution planning is still being refined or is approved as the execution baseline
-- the resulting planning state is clear enough to serve as a repository checkpoint before Iteration refinement begins
-- the accepted checkpoint is clear enough that the agent can propose a commit cleanly
+- the accepted changes are committed, either alone or with related changes at the same checkpoint
 - the next likely workflow step is stated plainly
 
 ## Guardrails
@@ -131,7 +135,7 @@ Usually suggest:
 - `plan iteration` if the Implementation Plan is `approved`
 - `update technical specification` or `update product specification` if a selected approved specification needs correction
 
-Prefer `plan iteration` once the Implementation Plan is explicitly accepted as `approved`, the commit boundary is resolved, and the user explicitly approves proceeding.
+After plan approval, offer `plan iteration` unless the initial Iteration was already prepared. Follow the actual plan state after a combined commit.
 
 ## Follow-up Questions
 

@@ -43,11 +43,14 @@ Before finishing an Iteration:
 - inspect whether the iteration objective appears satisfied
 
 This skill should close only validated Iterations.
-If the Iteration is still `draft`, if tasks remain open, or if approved work that should be committed is still uncommitted, surface that clearly instead of marking the Iteration `done`.
+Keep the Iteration open if it is still `draft`, tasks remain open or any earlier checkpoint is uncommitted.
 
-### Closure with the final tasks
+### Closure with related changes
 
-When the user explicitly approves closure and the accepted implementation of the final tasks is the only pending checkpoint, validate the Iteration and verify that all its tasks are complete. If both codebase and Shape changes remain, use the `implement tasks` commit proposal for both. Propose the codebase commit first and the Shape commit second, with closure listed in the Shape commit's scope. Wait for the codebase commit to succeed before marking the Iteration `done`. The Shape commit then records the final task updates and Iteration closure together. When the implementation is already committed and only closure changes remain, propose a single commit with a subject that identifies the Shape artifact change. Use `shape:` when it fits repository conventions.
+- YOU MUST validate the Iteration and obtain explicit closure approval even when the user has accepted all tasks.
+- If codebase changes remain, use the single proposal in `implement tasks` for both commits. YOU MUST commit the codebase first. On failure, stop before changing either closure status.
+- Mark the Iteration `done` in both plan sections. If all Iterations are now complete and the user explicitly approved Feature closure, apply `finish feature` before the artifact commit.
+- Include all accepted changes in one artifact commit. If Feature closure is blocked, keep the plan `approved` and persist Iteration closure. If the artifact commit fails, report it as pending and retain any successful codebase commit.
 
 ## Behavior
 Validate the selected iteration against its intended objective and task completion state.
@@ -65,15 +68,18 @@ If iteration completion changes what future work should focus on:
 - refresh `## Relevant Files` to keep fresh-session pickup useful
 - keep the section selective and forward-looking rather than historical
 
-The agent may help validate and update the plan. Closure with the final tasks still requires explicit approval of closure and a successful codebase commit before the Iteration status changes.
-
 ## Workflow Boundary Rules
 
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
 - If explicit approval is still missing, YOU MUST pause for the user's review before changing an Iteration from `approved` to `done`.
 - YOU MUST NOT mark an Iteration `done` unless the user explicitly approves closing that Iteration.
-- Review the accepted Iteration closure diff. When commit consent is still needed, YOU MUST report the new status and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
-- Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes, including consent already given for the proposal covering the final tasks. Approval of the status change alone leaves commit consent pending.
-- After the commit boundary is resolved, YOU MUST ask whether to proceed to the next Shape workflow step.
+- Follow the closure procedure above. Include final task updates and any explicitly approved, validated Feature closure at this checkpoint.
+- Combine related accepted artifact changes in one commit. Exclude anything still awaiting approval or validation. Never delay a checkpoint or ask extra questions just to combine changes.
+- YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- On failure, report what remains pending. Never rewrite history or depend on branch or push status.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT proceed to planning the next Iteration, finishing the feature, or any other next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Artifact Rules
@@ -102,7 +108,7 @@ This skill must not:
 - close an Iteration that has not yet reached `approved`
 - close an Iteration with uncommitted changes outside the closure procedure above
 - use iteration closure to hide incomplete work
-- mark the whole implementation done unless all Iterations are `done`
+- mark the plan `done` outside `finish feature`
 
 ## Outputs
 This skill should produce:
@@ -115,10 +121,9 @@ This skill should produce:
 ## Completion Signals
 This skill is complete when:
 - the developer has accepted the outcome against the Iteration's objective and acceptance criteria
-- the Iteration is transitioned from `approved` to `done` only after task completion and commit boundaries are satisfied
+- the Iteration is `done` in both plan sections after task acceptance and any required codebase commit
 - the Implementation Plan reflects the closed Iteration clearly
-- the iteration-closure state is ready to be committed before the workflow moves on
-- the accepted checkpoint is clear enough that the agent can propose a commit cleanly
+- the accepted changes are committed, either alone or with related changes at the same checkpoint
 - the next likely workflow action is stated plainly
 
 ## Guardrails
@@ -131,7 +136,7 @@ This skill is complete when:
 ## Likely Next Step
 Usually suggest one of:
 - `plan iteration` for the next `draft` Iteration
-- `finish feature` if all Iterations are now `done` and validated
+- `finish feature` if all Iterations are now `done` and validated and the Feature is still open
 - `update implementation plan` if iteration completion exposed a needed execution reshaping
 
 Prefer `plan iteration` when more Iterations remain and the next one is still `draft`, the commit boundary is resolved, and the user explicitly approves proceeding.

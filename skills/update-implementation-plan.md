@@ -64,11 +64,16 @@ The agent may propose execution reshaping, but should not silently decide how to
 
 ## Workflow Boundary Rules
 
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
 - If explicit approval is still missing, YOU MUST pause for the user's review before treating Implementation Plan propagation changes as accepted.
 - YOU MUST NOT apply accepted execution-shape changes, new Iterations, or revised Iteration descriptions as final unless the user explicitly approves them.
-- Review the accepted Implementation Plan update diff. When commit consent is still needed, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
-- Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes. Approval of the changes alone leaves commit consent pending.
-- After the commit boundary is resolved, YOU MUST ask whether to proceed to the next Shape workflow step.
+- Include related approved Specification Updates and accepted plan changes together when propagation is explicitly authorized. Keep unapproved proposals out of the checkpoint.
+- Combine related accepted artifact changes in one commit. Exclude anything still awaiting approval or validation. Never delay a checkpoint or ask extra questions just to combine changes.
+- YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- On failure, report what remains pending. Never rewrite history or depend on branch or push status.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT proceed to Iteration approval, task implementation, or any other next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Artifact Rules
@@ -118,8 +123,7 @@ This skill is complete when:
 - any new work is visible through Iterations rather than implied in prose alone
 - protected boundaries around already-started work, `done` work, and tasks were preserved
 - any propagation constraints are surfaced clearly
-- the resulting plan update is clear enough to be committed before further execution planning continues
-- the accepted checkpoint is clear enough that the agent can propose a commit cleanly
+- the accepted changes are committed, either alone or with related changes at the same checkpoint
 - the next likely workflow step is stated plainly
 
 ## Guardrails

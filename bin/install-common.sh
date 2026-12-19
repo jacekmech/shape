@@ -1,5 +1,27 @@
 #!/usr/bin/env bash
-# Shared upgrade preparation. Sourced by the agent-specific installers.
+# Shared helpers sourced by the agent-specific installers.
+
+# Keep approval and commit rules identical in all four generated snippets.
+print_shape_checkpoint_rules() {
+    cat <<'CHECKPOINTS'
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
+- YOU MUST NOT proceed to the next Shape workflow step unless the user explicitly approves proceeding. The user may authorize several operations together. YOU MUST check each operation's prerequisites and approvals in order.
+- If explicit approval is missing, YOU MUST stop for human review. YOU MUST NOT mark artifacts or updates approved or done, or mark tasks complete, without explicit user approval.
+- An explicit request for a status change authorizes that transition once its prerequisites are met. It grants no commit consent.
+- Combine related accepted artifact changes in one commit at the same checkpoint. This includes initial preparation, related specification and planning changes, plan approval with first Iteration preparation, and final task updates with Iteration and Feature closure.
+- If a later action needs a decision or fails validation, leave it open and propose or commit the accepted changes now. Exclude unaccepted edits even within the same file. Never delay a checkpoint or ask extra questions just to combine changes.
+- Review the scoped diff and preserve unrelated changes. Files inside configured Shape feature folders are artifacts. For mixed changes, YOU MUST propose the codebase commit first and the Shape artifact commit second. For one kind of change, propose one commit.
+- YOU MUST NOT commit without explicit user consent for the current scope. Do not ask again for an already authorized scope.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- Each Shape artifact commit subject MUST identify the Shape changes. Use `shape:` where it fits repository conventions.
+- YOU MUST validate each explicitly approved closure separately. YOU MUST wait for any required codebase commit to succeed before recording Iteration closure, then Feature closure.
+- On failure, report what succeeded and resume only the pending work. Never rewrite history, combine existing commits or depend on branching or push status.
+- When reporting completed commits for the current operation, YOU MUST put a **Commits** block at the end of the summary. List each commit's short hash and exact, unabridged Git subject in creation order. Put any follow-up question in its own final paragraph after the block and any adjustment hint.
+- Include a passive hint only for commits the user authorized before seeing their exact subjects. Put “The commit message can be adjusted if needed.” directly beneath the eligible entry, or put “Either commit message can be adjusted if needed.” beneath the list when both commits qualify. Omit the hint for commits whose subjects the user saw before consenting.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
+CHECKPOINTS
+}
 
 prepare_shape_install() {
     local agent="$1" skills_root="$2" source_root="$3" target_root="$4"

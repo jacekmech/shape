@@ -86,20 +86,28 @@ Only after explicit approval, check the selected tasks in `## Execution Order`. 
 
 Use the configured feature root and resolved feature folder paths to identify Shape artifacts. Files inside Shape feature folders are Shape artifacts. All other files are non-Shape changes, including code, tests, configuration, and documentation outside those folders.
 
-- After marking approved tasks done, review the scoped diff. If commit consent is still needed, YOU MUST report the task changes and propose the commit subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
+- After marking accepted tasks done, review the scoped diff and determine which closure changes qualify below. Combine related accepted artifact changes in one commit.
+- If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
 - If the approved scope contains both kinds of changes, YOU MUST keep two commits in the sequence. When proposing them, list the codebase commit first and the Shape artifact commit second, with a subject and scope for each. One consent question covers both in that order. If only one kind of change remains to commit, propose one commit.
 - The Shape commit subject MUST identify the Shape artifact changes. Use `shape:` when it fits the repository's commit conventions.
-- YOU MUST NOT commit merely because the user accepted the implementation
+- YOU MUST NOT commit without explicit user consent for the current scope. Acceptance alone leaves commit consent pending.
 - If the user already explicitly authorized the scoped commit or commits, proceed and report the result.
 - Inspect what will enter each commit. Keep both commits scoped to the approved changes and surface any unrelated staged or unstaged changes before committing. Preserve those unrelated changes.
-- If both commits are needed, the user also explicitly approves closing the Iteration, and the final tasks are its only pending checkpoint, include closure in the Shape commit's proposed scope. Validate closure using `finish iteration`. After the codebase commit succeeds, mark the Iteration `done` and include that change with the final task updates in the Shape commit.
+- If all tasks are accepted and the user explicitly approves Iteration closure, apply the checks in `finish iteration`. For the last Iteration, also check `finish feature` if the user separately approves Feature closure. Include eligible closures in the proposed artifact scope, even when only artifact changes remain.
+- YOU MUST wait for any required codebase commit to succeed before marking the Iteration `done`. YOU MUST NOT close the Feature without separate explicit approval and validation through `finish feature`. Commit the accepted task updates and validated closures together.
+- If a later action lacks approval or fails validation, leave it open and persist the accepted progress without waiting or asking extra questions to combine changes. Propose the revised scope if existing consent does not cover it.
+- Never amend, rebase or consolidate earlier commits. Ignore branch and push status.
 - If either commit fails, report what succeeded and what remains. If the codebase commit succeeded, retain it and resume from the pending Shape commit. Report the implementation as `committed` only when all required commits have succeeded.
 
 ## Workflow Boundary Rules
+
+- YOU MUST treat each Shape operation as a separate workflow boundary.
+- YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
 - YOU MUST pause for review after implementation and each revision.
 - YOU MUST NOT check tasks without explicit user acceptance or commit without explicit consent for the current changes.
-- Resolve the commit boundary before starting any further tasks or workflow operation, subject to the explicitly authorized Iteration closure above. The user may commit directly or ask the agent to commit.
-- Ask whether to proceed after the checkpoint. Never start the next operation without explicit authorization.
+- YOU MUST resolve the commit boundary before starting any further tasks or workflow operation, subject to the explicitly authorized closures above. The user may commit directly or ask the agent to commit.
+- If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
+- YOU MUST NOT proceed to the next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Artifact Rules
 - Keep the scope tied to individual tasks in `## Execution Order`. Do not introduce a separate plan entry for the selection.
@@ -120,7 +128,7 @@ The user has accepted the implementation, the selected tasks are checked and all
 
 ## Likely Next Step
 - Continue review or revision of the same tasks until acceptance, then resolve the commit checkpoint.
-- After commit, offer the remaining tasks using the task selection guidance above, or `finish iteration` if all tasks are complete.
+- After commit, use the resulting plan state. Offer remaining tasks using the selection guidance above, or the next outstanding planning or closure step. Stop if the Feature is complete.
 
 ## Follow-up Questions
 

@@ -43,8 +43,7 @@ Prefer deterministic resolution in this order:
 4. Single unfinished feature that is the obvious candidate
 5. Most likely unfinished candidate based on current workflow state
 
-For default resume behavior, treat a feature as unfinished only when its Implementation Plan is missing, `draft`, or `approved`.
-Treat a feature whose Implementation Plan is `done` as completed rather than resumable by default.
+For default resume behavior, consider features with missing, `draft` or `approved` plans. If a transition to `done` is still uncommitted, surface the pending closure by plan path even when `activeFeature` is null. Do not silently reactivate completed work.
 
 When a single unfinished feature is the obvious candidate, resolve it with minimal friction.
 Prefer a short confirmation over a heavy selection ritual.
@@ -74,7 +73,7 @@ This skill should produce:
 - the most likely next step based on workflow state
 
 ## Workflow Guidance Logic
-Use current artifact state to suggest the next likely step.
+Use current artifact state and the scoped Git diff to suggest the next step. Surface any pending checkpoint first, including uncommitted closure changes. Preserve successful commits and identify only the remaining work.
 
 Examples:
 - missing plan, missing selected file, conflicting entries or inaccessible required material → report the gap and suggest how to resolve it before dependent work
@@ -86,7 +85,7 @@ Examples:
 - Iteration is `approved` and active work is awaiting review, approval handling, revision, or commit → use `review code` for an independent assessment when wanted, otherwise continue `implement tasks`
 - Iteration is `approved` with all tasks done and committed → `finish iteration`
 - all Iterations are `done` and plan nearly complete → `finish feature`
-- Implementation Plan is `done` → treat the feature as completed unless the user explicitly wants to inspect completed work
+- committed Implementation Plan is `done` → treat the feature as completed unless the user explicitly wants to inspect completed work
 
 ## Fresh-Session Behavior
 Shape expects each new iteration to normally begin in a fresh agent session.

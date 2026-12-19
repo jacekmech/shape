@@ -73,7 +73,8 @@ Rules:
 - The developer selects one or more tasks to implement and review together. Keep the selection small enough for focused review.
 - Check only the selected tasks after explicit acceptance. Keep the Iteration approved until validation and closure.
 - Commit accepted work before starting further tasks. The agent needs explicit commit consent.
-- For mixed changes, propose both commits together, codebase first and Shape artifacts second. Include explicitly approved and validated Iteration closure with final task updates after the codebase commit succeeds.
+- Combine related, accepted plan changes at the same checkpoint. Plan approval and initial Iteration preparation may share a commit. Final task updates may include validated Iteration and Feature closure with explicit approval for each.
+- For mixed changes, propose both commits together, codebase first and Shape artifacts second. Wait for the codebase commit to succeed before recording closure.
 
 ---
 
