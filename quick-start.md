@@ -1,202 +1,92 @@
 # Shape Quick Start
 
-**Shape is a small AI-assisted software development workflow implemented as a set of agent skills.**
+Try Shape on a small fix in a repository with an existing contact form. [Install Shape](./installation.md) for your coding agent, then start a session in the target repository. Use ordinary requests like the ones below. Review each result before giving the next instruction.
 
-The skills guide an AI coding agent through three workflow stages:
-
-Product Specification → Technical Specification → Implementation
-
-The goal is simple: keep feature development grounded in persistent files instead of loose chat context.
-
-## How you work with Shape
-
-You start a feature with a prompt like:
+## 1. Describe the fix
 
 ```text
-Use Shape to start a feature for adding file attachments to the contact form.
+Start a Shape feature called contact-validation.
+Our contact form accepts messages containing only spaces.
+Reject blank messages in the browser and the API.
+Preserve the text of valid messages.
+Omit both standalone specifications.
 ```
 
-Shape creates a feature workspace:
+Shape normally prepares a Product Specification and a Technical Specification. This fix follows existing validation patterns, so you can omit both. Shape creates just the draft Implementation Plan in the new Feature folder. With the default settings, look for `docs/implementation/contact-validation/03-implementation-plan.md`.
+
+Check that the plan records both inputs as `omitted`. The application code and tests are unchanged. At each checkpoint, review the proposed commit and authorize it or commit the accepted changes yourself.
+
+## 2. Agree on the outcome
 
 ```text
-docs/implementation/
-  contact-form-attachments/
-    01-product-specification.md
-    02-technical-specification.md
-    03-implementation-plan.md
-...
+Plan the implementation.
+Check the existing validation and test conventions first.
 ```
 
-Shape first offers to use existing Product and Technical Specifications. You can supply either document's name, repository path, or URL. Each Shape specification file can simply record its source link, scope, reviewed revision, and Shape approval status. You can reference one specification and draft the other.
+The agent reads the existing code and tests and updates the same plan. Look for the validation rules under **Objective** and one draft Iteration with three acceptance criteria you can try in the running app.
 
-These three files become the working memory for the feature development.
+- Enter only spaces. The form shows an error without sending the message.
+- Send the same input directly to the API. It rejects the request without sending email.
+- Submit a valid message. Its original text reaches the development mailbox.
 
-## A. Define the feature
+Review the plan and any linked material. Approval moves the plan to `approved`. Commit it with Iteration 1 still in `draft`, ready for Task planning. No code or tests change yet.
 
-Shape first helps you create a Product Specification.
+## 3. Choose the work
 
-If you choose to author a new specification, the agent guides product clarification before drafting. For example:
+Start a fresh session for the Iteration.
 
 ```text
-I’ll help you define the Product Specification for this feature. Let’s first clarify the user goal,
-main behavior, constraints, and acceptance criteria before I create the initial Product Specification draft.
+Pick up contact-validation and plan Iteration 1.
 ```
 
-Example Product Specification:
+Picking up the Feature sets `activeFeature` in your local `.shape/workspace.json`. The agent then proposes Tasks like these.
+
+- [ ] Task 1 — Reject blank messages in the API and test direct requests.
+- [ ] Task 2 — Show the validation error in the form and test submission.
+
+On your approval, the agent marks Iteration 1 `approved` in the Implementation Plan and adds the unchecked Tasks under **Execution Order**. Commit the plan. The workspace file stays local. The agent will include this reminder when asking you to choose.
+
+```text
+You can select one or more tasks to implement and review together.
+```
+
+For this small fix, choose both. This request authorizes changes to the API validator, the form and their tests. Both Tasks stay unchecked until you accept the work.
+
+```text
+Implement tasks 1 and 2. Stop for my review.
+```
+
+## 4. Review the changes
+
+Inspect the browser and API changes and the regression tests. Check that valid messages keep their original text. The agent may update **Relevant Files** or **Important Decisions** in the plan. The handover includes the plan path even when the file is unchanged.
 
 ```markdown
-# Contact Form Attachments
+## Implementation Summary
 
-Status: approved
+**Implemented**
+- Rejected blank messages in the form and API.
+- Added regression tests for blank input and preservation of valid text.
 
-Users can attach one PDF, PNG, or JPG file.
+Implemented tasks 1 and 2 from Iteration 1.
 
-Rules:
-- maximum file size: 10 MB
-- invalid files show a clear error
+**Shape artifacts**
+- `docs/implementation/contact-validation/03-implementation-plan.md`
 
-Proposed Delivery Iterations:
-- Iteration 1: attach and submit one valid file; confirm it reaches the recipient.
-- Iteration 2: validate size/type and show actionable errors; reject invalid files.
-...
+The implementation is ready for review and approval.
 ```
 
-The Product Specification answers:
+For an independent review, open a fresh session with access to the same working tree. Paste the summary and ask the agent to review the code. The reviewer leaves the code, tests, plan and workspace unchanged.
 
-**What are we building, and what could we deliver first?**
+Bring any findings back to the implementation session. If you request revisions, the agent updates the affected code or tests, reruns the checks and refreshes the summary. Review the new diff.
 
-The delivery outline is provisional; technical design and implementation planning refine it into Iterations. An iteration is a bounded delivery increment, not a fixed-duration sprint.
-
-## B. Design the feature
-
-Shape then helps you create a Technical Specification.
-
-At the beginning of this step, the agent should use the ready Product Specification and guide the design discussion. For example:
+## 5. Accept and finish
 
 ```text
-I’ll create the Technical Specification from the ready Product Specification. First, I’ll review the existing code structure
-and clarify the frontend, backend, validation, storage, and error-handling design.
+I accept tasks 1 and 2. Mark them complete and propose the commits.
 ```
 
-Example Technical Specification:
+Acceptance checks off Tasks 1 and 2 in the plan. Review the proposal and authorize two commits in order. The first records the form, API and test changes. The second records the updated Implementation Plan.
 
-```markdown
-# Contact Form Attachments - Technical Specification
+Ask to finish Iteration 1. Try the three cases above before approving closure and committing the Iteration as `done`. Then ask to finish the Feature. Your approval marks the plan itself `done` and clears `activeFeature` in the local workspace. Confirm the final plan change is committed and the working tree is clean.
 
-Status: approved
-
-Frontend:
-- add file input
-
-Backend:
-- validate and store the file
-...
-```
-
-The Technical Specification answers:
-
-**How should this fit into the system?**
-
-## C. Implement the feature
-
-Shape then helps you move from design into controlled implementation.
-
-Implementation has two planning levels:
-
-1. **Overall implementation planning** — creates the Implementation Plan by breaking feature implementation into deliverable iterations.
-2. **Iteration planning** — prepares one selected iteration in detail by breaking iteration implementation into Tasks and important decisions.
-
-At the beginning of overall implementation planning, the agent should use the ready Product Specification and Technical Specification to propose the implementation structure. For example:
-
-```text
-I’ll create the Implementation Plan from the ready Product Specification and Technical Specification.
-First, I’ll propose the main deliverable iterations, each sized for one focused AI session.
-```
-
-Example Implementation Plan:
-
-```markdown
-# Contact Form Attachments - Implementation Plan
-
-Status: approved
-
-Iterations:
-1. Backend upload handling — draft
-2. Frontend file input — draft
-...
-```
-
-An **Iteration** breaks one iteration into implementation tasks and tracks execution of that iteration.
-
-Before implementing an Iteration, Shape plans it in more detail. For example:
-
-```text
-I’ll prepare Iteration 1: Backend upload handling. I’ll break it into reviewable tasks,
-call out important implementation decisions, and wait for your approval before changing code.
-```
-
-Example Iteration:
-
-```markdown
-Iteration 1: Backend upload handling
-Status: approved
-
-Tasks:
-- [ ] add multipart request handling
-- [ ] validate file type and size
-- [ ] store the file
-...
-```
-
-Iteration implementation is organized into **Batches** so that each code change stays small enough for efficient diff review.
-
-Example Batch prompt:
-
-```text
-Implement only this batch from Iteration 1:
-
-- add multipart request handling
-- validate file type and size
-
-Do not implement storage yet.
-```
-
-The agent implements the Batch, stops, and provides a Batch Summary. In a fresh session, you can paste that summary and ask for a code review; the optional **`review code`** skill reports any actionable findings as `[P1]`, `[P2]`, or `[P3]` bullets without changing the batch.
-
-After approval, the plan is updated:
-
-```markdown
-Iteration 1: Backend upload handling
-Status: approved
-
-Tasks:
-- [x] add multipart request handling
-- [x] validate file type and size
-- [ ] store the file
-```
-
-The agent proposes two commits together for this Batch, first the implementation and then the Shape plan updates. One confirmation covers both. Both commits are complete before the next Batch starts.
-
-## What Shape gives you
-
-Shape connects the whole feature flow:
-
-Product Specification\
-→ Technical Specification\
-→ Implementation Plan  
-→ Iteration\
-→ Batch  
-→ Review  
-→ Commit
-
-Each boundary has a job:
-
-- **Product Specification** keeps product intent stable.
-- **Technical Specification** keeps design decisions visible.
-- **Implementation Plan** turns the feature into executable delivery structure.
-- **Iteration** bounds one focused agent session.
-- **Batch** bounds one developer-reviewable diff.
-
-Shape moves the agent from **unclear feature idea** to **reviewable, committed code** using persistent artifacts and small execution steps.
-
-**Clear thinking in — clear software out.**
+For larger features, see the [Manual](./manual.md) for specification choices, multiple Iterations and changes to approved work.

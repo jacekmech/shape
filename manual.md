@@ -1,551 +1,508 @@
 # Shape Manual
 
-**Practical guide for using Shape in day-to-day software development**
+## Workflow at a glance
 
-This document explains how to use Shape to deliver a feature with an AI coding agent.
+Shape helps you plan, implement and review a software change with a coding agent. If you're opening a new session, [resume work](#resume-work) to see where you are. For a new Feature, follow these steps.
 
-It assumes Shape is already installed in the repository. If you need the conceptual introduction first, read `basic-concepts.md`. If you need installation guidance, read `installation.md`.
+1. [Start a Feature](#start-a-feature). Shape includes both specifications by default. You can omit either or both.
+2. Approve the specifications you selected, first the [Product Specification](#create-the-product-specification) and then the [Technical Specification](#create-the-technical-specification).
+3. [Approve the Implementation Plan](#approve-the-plan). Every Feature needs one.
+4. [Plan the next Iteration](#plan-an-iteration) and approve its Task breakdown.
+5. [Choose one or more Tasks](#implement-tasks) for the agent to implement together.
+6. [Review the changes](#review-and-revise) and request revisions as needed. An independent code review is optional.
+7. [Accept and commit](#accept-and-commit) the work. Repeat steps 5 to 7 for the remaining Tasks.
+8. [Validate and close the Iteration](#finish-an-iteration). Start a [fresh session](#session-discipline) for the next Iteration when practical and repeat from step 4.
+9. [Finish the Feature](#finish-the-feature) once all Iterations are complete.
 
----
+You decide when to proceed, approve a result and authorize a commit. You can give several instructions together. The agent checks each step in order and pauses for any decision still open. Commit each accepted checkpoint, including specification and planning changes.
 
-## 1. Quick start
+If requirements or design change, see [Handling changes](#handling-changes). Use the [Daily checklist](#daily-checklist) to pick up unfinished work or the [Quick Start](./quick-start.md) to follow a small fix from start to finish.
 
-A normal Shape flow looks like this:
+**How to use this manual** - Each section below introduces a step, gives a prompt you can copy and suggests alternatives for common situations. **What happens** explains what the agent does and which decisions are yours. **What changes** lists the effects on Shape artifacts, code and, where relevant, your local workspace and Git.
 
-1. **initiate feature**
-2. **create product specification**
-3. **create technical specification**
-4. **plan implementation**
-5. **plan iteration**
-6. **implement batch**
-7. **review code** (optional, before approval)
-8. **finish iteration**
-9. Repeat until done
-10. **finish feature**
+## Resume work
 
-At the beginning of the workflow, Shape creates the feature workspace. As the work moves forward, the workflow produces the **Product Specification**, the **Technical Specification**, the **Implementation Plan**, **Iterations**, and the code delivered through implementation batches. Together, these are the outputs of the workflow: structured feature artifacts that define and guide the work, and the code generated along the way.
+When you open a session in a repository with [Shape installed](./installation.md), start here. Ask your agent where things stand, whether you want to continue a Feature or start a new one.
 
-The workflow also keeps repository and artifact boundaries explicit. Baseline artifacts are created and approved deliberately. Implementation work is reviewed before it is treated as complete. Approved implementation is committed only on explicit instruction before new batch work begins. This keeps both the feature artifacts and the repository in a clean, understandable state as the work moves forward.
+**Example prompt**
 
-When a skill needs your input or approval, look for one question at the end of the reply, after any **Commits** block and adjustment hint. Batch approval, commit consent, and permission to start the next step are requested at their respective checkpoints.
+```text
+Resume Shape
+```
 
-If you ask Shape to change an artifact's status, the agent checks the transition's prerequisites, updates the artifact, and reviews the diff. In the same reply, it reports the new status and proposes the commit subject and scope with one question asking whether to create the commit. If you also explicitly ask it to commit the scoped changes, it creates the commit. When reporting completed commits, the **Commits** block at the end of the summary lists their short hashes and exact Git subjects in creation order. If you authorized a commit before its exact subject was shown, the block includes a brief note that the message can be adjusted if needed.
+| Situation | What to say |
+| --- | --- |
+| Select a Feature | `Pick up contact-attachments.` |
+| Check progress | `Show status. What's waiting for my review?` |
+| Explore the workflow | `Show capabilities. What can I do here?` |
 
-When something changes after the Product Specification or Technical Specification is already approved:
-- **update product specification**
-- **update technical specification**
-- **update implementation plan**
+**What happens**
 
-That is the full workflow.
+Shape checks the repository for unfinished work. If one Feature is the obvious choice, the agent confirms it briefly. If several are plausible, it asks you to choose. If there is no unfinished work, you can [start a Feature](#start-a-feature).
 
----
+For an active Feature, the agent starts with the Implementation Plan and follows its references. Look for the current Iteration, completed Tasks, pending reviews or commits and the suggested next step. The agent waits for your instructions before proceeding.
 
-## 2. The only concepts you really need
+Use `pick up feature` to select a specific Feature. For a read-only check, use `show status` or `show capabilities`. You can ask about capabilities even before starting a Feature.
 
-### Feature
-The unit of work.
+**If something looks wrong**
 
-### Product Specification
-Defines what the feature should do.
+- Check the plan, selected specifications, pending Updates and actual Git changes. If the agent picked up the wrong Feature, give it the folder or the repository-relative plan path.
+- For a missing file, check `.shape/config.json` and the plan links. Older plans without **Specification Inputs** expect both specifications. Restore or reconcile missing inputs before relying on them. Only an explicit `omitted` entry records an opt-out.
+- If a referenced source changed, use the last approved revision. If it is unavailable, pause affected work and [resolve the change](#handling-changes).
 
-### Technical Specification
-Defines the design and implementation direction.
+**What changes**
 
-### Implementation Plan
-Breaks feature implementation into deliverable iterations, defines the feature execution structure, and tracks feature-level execution.
+- **Shape artifacts** - The plan, specifications and Task checkboxes stay unchanged.
+- **Code** - Unchanged.
+- **Local workspace** - Picking up a Feature sets `activeFeature` in `.shape/workspace.json` to its repository-relative folder. This file stays out of Git.
 
-### Iteration
-A bounded delivery increment within the Implementation Plan, with an objective, scope, acceptance criteria, and tasks. The same iteration is planned, executed, and validated.
+## Start a Feature
 
-### Task
-A small executable step inside an Iteration.
+Use `initiate feature` to give a new change its own folder and draft Implementation Plan. This is when you choose which specifications to prepare.
 
-### Batch
-A small selected group of tasks implemented together and then reviewed by the user.
+**Example prompt**
 
-### Specification Update
-An append-only change added to an approved Product Specification or approved Technical Specification.
+```text
+Start a Shape Feature for adding attachments to the contact form.
+I have a ticket and a draft of the upload rules.
+```
 
-If these concepts are clear, the rest of Shape is straightforward.
+| Situation | What to say |
+| --- | --- |
+| Default preparation | `Use both specifications. I'll supply notes for each.` |
+| Reuse a specification | `Use the product brief and draft the technical design.` |
+| Product only | `Change retention rules. Omit the Technical Specification.` |
+| Technical only | `Replace the queue adapter. Omit the Product Specification.` |
+| Plan only | `Reject blank messages. Omit both specifications.` |
 
----
+**What happens**
 
-## 3. Status values
+The agent proposes a Feature folder. If you haven't already specified your choices, it asks which specifications to reference or omit. By default, Shape creates local drafts for both. Choose each independently based on whether the requirements or design need substantial refinement or separate approval.
 
-### Product Specification
-- `draft`
-- `approved`
+Review the folder and check **Specification Inputs** in the plan. Each entry should link to the selected local file or say `omitted` for an explicit opt-out. Accept and commit the setup and any requested initial drafts together. Each document still needs its own approval.
 
-### Technical Specification
-- `draft`
-- `approved`
+To reuse a specification, give the agent a name, repository path such as `docs/briefs/attachments.md` or URL. Shape keeps a local reference with the source, relevant sections and reviewed revision or date. Check that the agent read the source and supplemented any gaps, such as a missing delivery proposal or repository constraints. Even if the source was approved elsewhere, you approve the local reference in Shape.
 
-### Implementation Plan
-- `draft`
-- `approved`
-- `done`
+Continue with the first specification you selected, Product before Technical. If you omitted both, go straight to [implementation planning](#approve-the-plan).
 
-### Iterations
-- `draft`
-- `approved`
-- `done`
+**What changes**
 
-### Specification Updates
-- `draft`
-- `approved`
+- **Shape artifacts** - The new folder contains a draft Implementation Plan and a draft local file for each selected specification. An omitted specification has no file. Referenced sources stay unchanged.
+- **Code** - Unchanged.
+- **File locations** - New installations put each Feature folder under `docs/implementation/`. Your repository's [configured root and filenames](./installation.md#configure-the-repository) take precedence.
 
-Use them literally:
-- `draft` means still being refined
-- `approved` means accepted for downstream use or as the execution baseline
-- `done` means the execution described by the artifact has been completed, reviewed, committed where needed, and validated
+## Create the Product Specification
 
-For Iterations, use them literally as well:
-- `draft` means the Iteration exists but has not yet been planned in enough detail for execution
-- `approved` means the Iteration task breakdown is accepted and ready for execution
-- `done` means the Iteration was explicitly reviewed and closed in `finish iteration`
+Use `create product specification` to describe what people should be able to do and how you will know it works. Start with whatever you have, from rough notes or a ticket to a detailed draft.
 
-Keep Implementation Plan status and Iteration status separate:
-- the Implementation Plan tracks feature-level execution through Iterations
-- each Iteration tracks iteration-level execution through Tasks and Batches
-- progress is reflected through Iteration status and Task/Batch state, not through an `in progress` artifact status
+**Example prompt**
 
----
+```text
+Draft the Product Specification from this ticket.
+Include what happens when an attachment is too large.
+```
 
-## 4. The normal workflow
+| Situation | What to say |
+| --- | --- |
+| Use an existing brief | `Use docs/briefs/attachments.md as the Product Specification.` |
+| Refine the requirements | `Which upload rules are still ambiguous?` |
+| Clarify scope | `Leave multiple attachments for a later Iteration.` |
+| Approve requirements | `I approve the Product Specification. Propose the commit.` |
 
-### 4.1 Initiate feature
+**What happens**
 
-**Skill:** `initiate feature`
+The agent turns your material into a description of the behavior people should see. If details are missing, it asks focused questions. Refine the draft until you can confirm the following points.
 
-This step is for starting a new feature inside Shape and creating the working area for it. The user should ask the agent to initiate the feature when the work does not yet have a Shape feature folder.
+- The goal, main user flow and expected result are clear.
+- The requirements cover important alternatives, errors and user feedback.
+- Acceptance criteria describe observable results.
+- The delivery proposal gives each outcome a scope, acceptance criteria and dependencies. For attachments, you might deliver one file first, then several files within a total size limit.
+- Exclusions are visible and ambiguities that would affect design are resolved.
 
-Expected result:
-- feature folder created
-- Product Specification file created
-- Technical Specification file created
-- Implementation Plan file created
-- repository ready for the feature to be committed as an explicit starting boundary
+The delivery proposal is provisional. Technical design checks feasibility and implementation planning refines the Iterations.
 
-Use this when:
-- starting a new feature
-- formalizing work that currently exists only in notes or tickets
-- creating the structure before collaborative work begins
+**What changes**
 
-Typical prompts:
-- Initiate a new Shape feature for bulk report export
-- Start a feature called dataset quality dashboard
+- **Shape artifacts** - Only the local Product Specification changes (default `01-product-specification.md`). Approval moves it from `draft` to `approved`. Record later changes as [Updates](#handling-changes).
+- **Code** - Unchanged.
 
----
+## Create the Technical Specification
 
-At initiation, Shape explicitly offers to reference an existing Product Specification and/or Technical Specification by document name, repository path, or URL. Each can independently be authored or referenced. All three Shape files are still created; a reference artifact contains metadata and a source link rather than a duplicate document. Source approval does not automatically approve the Shape artifact.
+Use `create technical specification` to decide how the change fits the existing codebase. If you omitted the Product Specification, give the agent the requirements directly or point to the relevant material.
 
-### 4.2 Create Product Specification
+**Example prompt**
 
-**Skill:** `create product specification`
+```text
+Design attachment delivery using our existing email code.
+Check the mail provider's limits before proposing a solution.
+```
 
-This step is for turning the feature idea into a clear requirement document. The user should give the agent the available requirement input and ask it to draft or refine the Product Specification until it is good enough for technical design.
+| Situation | What to say |
+| --- | --- |
+| Provide requirements directly | `Use the acceptance criteria in this ticket for the design.` |
+| Check compatibility | `Which changes would break existing API clients?` |
+| Examine risks | `What happens if the mail provider rejects the file?` |
+| Approve the design | `I approve the Technical Specification. Propose the commit.` |
 
-Good input includes:
-- rough notes
-- ticket text
-- user flows
-- constraints
-- acceptance criteria
-- the name, path, or URL of an existing specification to reference
-- a larger draft prepared outside Shape
+**What happens**
 
-Do not be artificially minimal if you already have a decent write-up. Shape works better when the agent gets substantial requirement input early.
+If you selected a Product Specification, approve it first. The agent checks the requirements against the existing code and repository guidance, then proposes a design. Before approving it, check the following points.
 
-A Product Specification is ready to approve when:
-- the goal is clear
-- the main flow is understandable
-- requirements are concrete enough for design
-- proposed delivery iterations describe outcomes, scope, acceptance criteria, and dependencies
-- out-of-scope items are visible
-- important ambiguities are resolved or clearly listed
+- The design identifies the components involved, their responsibilities and the interfaces between them.
+- It follows local patterns and explains any departure from existing architecture or repository guidance.
+- Validation, error handling and important constraints are clear. For example, where does the server enforce the attachment limit?
+- The agent has identified the relevant tests and validation commands.
+- Important risks and trade-offs are visible. You can plan implementation without guessing how the design should work.
 
-The delivery outline is provisional. Technical design checks feasibility and implementation planning refines it into draft Iterations. For a referenced specification, link to the source’s outline or keep a small local supplement.
+If the design reveals a requirement that needs changing, [update the approved agreement](#handling-changes) before relying on the change.
 
-Then mark the Product Specification `approved` and commit it as the accepted baseline.
+**What changes**
 
-Typical prompts:
-- Create a Product Specification for this feature from the notes below
-- Continue refining the Product Specification and tell me what is still ambiguous
-- Mark the Product Specification approved if it is complete enough for technical design
+- **Shape artifacts** - Only the local Technical Specification changes (default `02-technical-specification.md`). Approval moves it from `draft` to `approved`. Record later changes as [Updates](#handling-changes).
+- **Code** - Unchanged.
 
----
+## Approve the plan
 
-### 4.3 Create Technical Specification
+Every Feature needs an Implementation Plan. Use `plan implementation` to divide the work into Iterations once the selected specifications are approved, or immediately after initiation if you omitted both.
 
-**Skill:** `create technical specification`
+**Example prompt**
 
-This step is for turning the approved Product Specification into a repository-aware design. The user should ask the agent to create the Technical Specification from the Product Specification, the repository structure, and the repository guidance, then refine it until implementation can begin without guessing.
+```text
+Plan the implementation. What can I try after each Iteration?
+Explain any changes to the proposed delivery order.
+```
 
-The Technical Specification should be repository-aware. It should reflect:
-- current code structure
-- local patterns
-- architecture constraints
-- validation commands
-- implementation boundaries that already exist in the repo
+| Situation | What to say |
+| --- | --- |
+| Fill in missing details | `Record the expected browser and API behavior in the plan.` |
+| Reuse supporting material | `Link to the existing test cases and identify gaps.` |
+| Approve the plan | `I approve the Implementation Plan. Propose the commit.` |
+| Approve and prepare | `Approve the plan and prepare Iteration 1 for review.` |
 
-A Technical Specification is ready to approve when:
-- the solution direction is clear
-- the design is coherent
-- repository alignment is explicit enough
-- important risks and trade-offs are visible
-- implementation planning can start without guessing the design
+**What happens**
 
-Then mark the Technical Specification `approved` and commit it as the accepted design baseline.
+The agent investigates the repository and proposes a delivery order. If you omitted a specification, check that the plan describes or links to the requirements and design details you would otherwise find there. You review supporting material with the plan. It has no separate Shape approval.
 
-Typical prompts:
-- Create a Technical Specification for the active feature using the repository guidance
-- Continue refining the Technical Specification and call out design risks
-- Mark the Technical Specification approved if it is coherent enough for implementation planning
+| Section | What to check |
+| --- | --- |
+| **Specification Inputs** | Each link opens the correct local file. Each omission matches your choice. |
+| **Objective** | Together, the plan and its references cover expected behavior, requirements, constraints, design decisions, repository context and acceptance criteria. |
+| **Iterations** | Each increment has a goal, a scope and acceptance criteria you can evaluate independently. |
+| **Execution Order** | The sequence respects dependencies and matches the proposed Iterations. |
 
----
+Whenever feasible, plan each Iteration around working software. For example, you could send a message with one attachment and inspect the received file. Parsing files, adding a file picker and testing delivery can be Tasks within that Iteration. If runtime evaluation is impractical, agree on other evidence, such as compatibility checks for a refactoring.
 
-### 4.4 Plan implementation
+The **Approve and prepare** example authorizes a Task proposal for Iteration 1 alongside plan approval. You still decide whether to approve those Tasks, start implementation and authorize a commit.
 
-**Skill:** `plan implementation`
+**What changes**
 
-This step is for creating the first usable feature execution structure. The user should ask the agent to plan implementation only after the Product Specification and Technical Specification are approved.
+- **Shape artifacts** - The agent fills in the Implementation Plan (default `03-implementation-plan.md`) and may add linked notes in the Feature folder. Your approval changes the plan to `approved`. Iterations remain `draft` without Tasks until [Iteration planning](#plan-an-iteration).
+- **Code** - Unchanged.
 
-The plan links to both approved specification files in the feature folder. When a specification references an existing document, follow its source link from the local file. If either local file is missing, complete the corresponding specification step before planning.
+## Session discipline
 
-The first version should include:
-- the objective
-- initial Iterations with defined delivery outcomes
-- the feature execution structure
-- `status: approved`
+Start each Iteration in a fresh session when practical. The plan and the repository should give the agent enough context to pick up the work without relying on the previous conversation.
 
-Do not try to fully task the entire feature upfront. Shape works better when the Implementation Plan breaks feature implementation into iterations first, and planning each Iteration later adds its Tasks. At this stage the Implementation Plan is created and approved, but Iterations remain untasked and start in `draft` until they are prepared.
+**Example prompt**
 
-Typical prompts:
-- Plan implementation for the active feature
-- Create the initial Implementation Plan from the approved Product Specification and Technical Specification
+```text
+I'm starting a fresh session for the next Iteration.
+Pick up contact-attachments and check the last committed work.
+```
 
----
+| Situation | What to say |
+| --- | --- |
+| Recover context from files | `Read the plan and list the decisions that affect this Iteration.` |
+| Keep the review focused | `Flag unrelated fixes separately. Leave them out of this diff.` |
+| Carry decisions forward | `Record this implementation trade-off for the next session.` |
 
-### 4.5 Pick up feature
+**What happens**
 
-**Skill:** `pick up feature`
+The agent reads the plan, follows its references and compares the recorded progress with Git. If you resume partway through an Iteration, check which Tasks are still open. Resolve pending review, approval or commit decisions before starting new Tasks.
 
-This step is for re-establishing the active feature in a fresh session. The user should ask the agent to pick up the feature whenever work is being resumed and the active feature is not already obvious.
+**What changes**
 
-This matters when:
-- multiple features exist
-- you are resuming work after a break
-- the session starts in the middle of implementation
+- **Shape artifacts** - Reading the plan leaves it unchanged. If you ask to record a trade-off within the agreed scope, the agent can add it to **Important Decisions** in the plan.
+- **Code** - Opening a session leaves existing changes intact.
+- **Local workspace** - [Picking up a Feature](#resume-work) can change the local `activeFeature` selection.
 
-The point is simple: do not make the agent guess the active feature.
+## Plan an Iteration
 
-Typical prompts:
-- Pick up the active feature
-- Show status for the active feature
+Use `plan iteration` to break the next draft Iteration of an approved plan into Tasks. Each Task should be easy to review on its own, and together they should deliver an outcome you can evaluate.
 
----
+**Example prompt**
 
-### 4.6 Plan iteration
+```text
+Break Iteration 1 into reviewable Tasks.
+Show how they let me send a message with one attachment.
+```
 
-**Skill:** `plan iteration`
+| Situation | What to say |
+| --- | --- |
+| Use the default order | `Plan the next Iteration.` |
+| Check sequencing | `Which Tasks depend on each other?` |
+| Separate changes | `Split the API and file picker changes into separate Tasks.` |
+| Approve the breakdown | `I approve the Task breakdown. Wait for my selection.` |
 
-This step is for preparing the next Iteration for execution by defining its implementation tasks. The user should ask the agent to prepare only the next unfinished Iteration, not the whole remaining feature.
+**What happens**
 
-A good iteration:
-- has a clear boundary
-- fits into one focused session
-- is small enough to understand and validate as a unit
-- does not depend on broad hidden context
+Unless you name an Iteration, the agent starts with the next unfinished one in **Execution Order**. For a draft Iteration, it proposes an ordered list of Tasks. If that Iteration is already approved, [resume its existing work](#resume-work).
 
-A good task list:
-- is concrete
-- is easy to batch selectively
-- does not mix unrelated work excessively
+Check that the work fits one focused session and covers the acceptance criteria without depending on a later Iteration. Separate unrelated changes and resolve sequencing or design questions before approving the breakdown.
 
-This step records the approved iteration execution structure in the Implementation Plan, but does not start coding yet.
+**What changes**
 
-When this step is approved, the selected Iteration moves from `draft` to `approved`.
-The Implementation Plan does not change status merely because Iteration approval happened.
-Implementation progress is inferred later from completed tasks and committed batches.
+- **Shape artifacts** - Only the Implementation Plan changes. On approval, Shape adds unchecked Tasks to **Execution Order**, records agreed decisions and marks the Iteration `approved` in **Iterations** and **Execution Order**. The plan itself stays `approved`.
+- **Code** - Unchanged. Commit the approved breakdown before starting implementation.
 
-Typical prompts:
-- Prepare the next iteration
-- Break iteration 2 into executable implementation tasks
-- Refine the next unfinished iteration for execution
+## Implement Tasks
 
----
+Once the Iteration is approved, use `implement tasks` to choose one or more Tasks you can review in one sitting. They share one implementation, review, revision, acceptance and commit cycle.
 
-### 4.7 Implement batch
+**Example prompt**
 
-**Skill:** `implement batch`
+```text
+Implement tasks 2 and 3 from Iteration 1.
+Stop for my review.
+```
 
-This step is for executing a deliberately small piece of prepared work and carrying that same batch through review handoff, revision if needed, approval handling, task completion updates, and commit.
+| Situation | What to say |
+| --- | --- |
+| First unchecked Task | `Implement the next task.` |
+| One specific Task | `Implement only task 2.` |
+| All unchecked Tasks | `Implement the remaining tasks.` |
 
-Important:
-- the user decides the batch boundary
-- the batch should stay small enough for one focused review
-- implementation completion is not the same as approval
-- after implementation, the agent should ask for review rather than treating the work as accepted
-- each implementation response ends with a short, self-contained `## Batch Summary`
-- the Batch Summary lists implemented outcomes, task numbers, and the defining Iteration and `03-implementation-plan.md`
-- the Batch Summary ends with the current state and can be copied into a fresh session
-- revisions may happen within the same selected batch without opening a new batch
-- only after explicit approval should the agent mark the selected tasks done in the Implementation Plan
-- completed tasks under an approved Iteration show that iteration implementation is underway
-- Iteration and Implementation Plan statuses do not change during batch implementation
-- commit requires explicit user instruction if the agent is to create it, but commit is still part of completing the batch workflow before the next batch begins
-- code changes may be accompanied by Implementation Plan updates such as `Relevant Files` or important implementation decisions
-- within the same operation, implementation may temporarily be in one of several explicit states: awaiting review, under revision, awaiting approval, or approved but still awaiting commit
-- the operation is not complete until the approved batch is committed, either by the user or by the agent on explicit instruction
+**What happens**
 
-Files inside configured Shape feature folders are Shape artifacts. All other files belong to the codebase. When both change, the agent proposes two commits together and asks for consent once. The codebase commit comes first. If only one kind of file changes, the agent proposes one commit.
+The agent matches your selection to **Execution Order** in the approved Iteration. A clear request to implement specific Tasks authorizes exactly that work. When asking you to choose, Shape lists the available Tasks by number and must display this sentence before its question.
 
-Codebase commits follow your repository's conventions. Shape artifact subjects must start with `shape:` or `Shape:`. Match the repository's style and default to `shape:`. Keep the subject short. For example, use `shape: I1 T2-T4 done` for consecutive tasks or `shape: I1 done` if you also approved Iteration closure and validation passed.
+**You can select one or more tasks to implement and review together.**
 
-Typical prompts:
-- Implement tasks 1 and 2 from the approved Iteration as one batch
-- Implement only the selected tasks and stop for review
-- Implement this batch, then wait for my approval before marking anything done
-- Implement this batch and commit it only if I explicitly approve and ask you to commit
+Task numbers stay fixed. For older unnumbered lists, count from one and include completed Tasks. Clarify any ambiguous selection, missing dependency or conflict before coding. The agent must stay within the selected scope and flag unrelated issues separately.
 
----
+The agent implements the selected work, runs the relevant checks and reports any limitations. After presenting the Implementation Summary, it must pause for your review.
 
-### 4.8 Finish iteration
+| Current state | What happens next |
+| --- | --- |
+| Awaiting review | Inspect the changes and decide whether you want an independent review. |
+| Under revision | The agent addresses findings within the same selection and repeats the relevant checks. |
+| Awaiting approval | You decide whether to accept the result or request further changes. |
+| Approved, awaiting commit | The agent checks the accepted Tasks. Complete the required commits before starting more Tasks. |
 
-**Skill:** `finish iteration`
+**What changes**
 
-This step is for closing the current iteration after all of its tasks have been implemented, explicitly approved, and committed where needed. The user should ask the agent to finish the iteration only when the iteration objective is actually complete.
+- **Shape artifacts** - The agent may update **Relevant Files** and **Important Decisions** in the Implementation Plan, plus related supporting notes. The plan and Iteration stay `approved`. Task checkboxes stay open until [acceptance](#accept-and-commit).
+- **Code** - Only files needed for the selected Tasks change. These can include application code, tests, configuration and documentation.
+- **Git** - The changes stay uncommitted during review.
 
-The normal precondition is that the Iteration is already `approved` and all its tasks are complete.
+## Review and revise
 
-Confirm that:
-- the iteration goal is met
-- the resulting behavior works
-- the implementation still matches the intended boundary
-- the approved batch work for the Iteration that should be committed is already committed
+Inspect the diff and check results. Ask the implementation agent to explain its decisions. If you're satisfied, you can [accept the work](#accept-and-commit) directly. For an optional independent assessment, use `review code` in a fresh session before acceptance.
 
-Then explicitly transition the Iteration from `approved` to `done` and commit the updated Implementation Plan.
+**Example prompt**
 
-If you explicitly approve closing the Iteration alongside its final approved batch, the agent can propose the codebase and Shape commits together. Once the codebase commit succeeds and closure is validated, the agent marks the Iteration `done` and includes closure with the final task updates in the Shape commit.
+```text
+Review the code for the Tasks in this Implementation Summary.
+Check the actual changes against the plan and acceptance criteria.
+```
 
-Typical prompts:
-- Finish the current iteration
-- Check whether the iteration objective is complete and move it to done if confirmed
+| Situation | What to say |
+| --- | --- |
+| Implementation session | `Walk me through the diff for task 2.` |
+| Independent review session | `Check whether direct API requests bypass the file limit.` |
+| After review | `Revise the implementation using these findings. Rerun the checks.` |
 
----
+**What happens**
 
-### 4.9 Repeat iteration by iteration
+The reviewer compares the selected Tasks and acceptance criteria with the actual changes. You can switch coding agents as long as the reviewer has access to the same working tree, including staged, unstaged and relevant untracked files.
 
-For each new iteration:
-- start a fresh session
-- pick up feature
-- plan iteration so the Iteration becomes `approved`
-- implement batch through review, approval, plan-state update, and commit
-- finish iteration so the Iteration explicitly moves to `done`
+1. Copy the [Implementation Summary](./quick-start.md#4-review-the-changes) from the implementation session. It names the outcomes, Iteration, Task numbers and approval state.
+2. Check the literal repository-root-relative paths. The Implementation Plan comes first even if unchanged, followed by every other modified Shape artifact. Keep custom directories and filenames intact.
+3. Paste the summary into the review session with the opening request above.
 
-That repeated microcycle is the heart of Shape.
+The reviewer asks for missing context if the scope is unclear. Findings identify blockers (`[P1]`), significant issues (`[P2]`) and lower-risk issues (`[P3]`). `No issues found.` requires a complete review. You still decide whether to accept the work.
 
----
+Bring findings back to the implementation session. Keep revisions within the selected Tasks, review the new diff and check the refreshed Implementation Summary. If a finding changes the agreed requirements or design, [handle that change](#handling-changes) before continuing affected work.
 
-### 4.10 Finish feature
+**What changes**
 
-**Skill:** `finish feature`
+- **Shape artifacts** - Independent review leaves all files and approvals unchanged. During a requested revision, the implementation agent may update the same plan sections and supporting notes as in [implementation](#implement-tasks).
+- **Code** - The reviewer edits nothing. Only the implementation agent makes requested revisions within the selected scope and reruns the checks.
+- **Workspace and Git** - The reviewer leaves both unchanged. Findings never count as acceptance.
 
-This step is for closing the full implementation workflow once all Iterations are done. The user should ask the agent to finish the feature only when the Implementation Plan reflects reality and there are no unresolved execution gaps.
+## Handling changes
 
-At this point, confirm that:
-- all Iterations are `done`
-- the Implementation Plan matches the actual state of the work
-- there are no unresolved execution gaps
-- draft updates are not being mistaken for accepted changes
-- the repository is in a clean completed state for the feature
+A discovery during design, implementation or review can change an earlier agreement. Identify which requirements, design decisions or planned work it affects. You can continue unaffected work while you resolve the change.
 
-Then mark the Implementation Plan `done` and clear `.shape/workspace.json` so `activeFeature` becomes `null`.
+**Example prompt**
 
-Typical prompts:
-- Finish the active feature
-- Check completion state and mark the Implementation Plan done if everything is complete
+```text
+The mail provider has a lower attachment limit than we expected.
+Show me which agreements and planned work this affects.
+```
 
-The Implementation Plan is the canonical feature-completion artifact.
-Product Specification and Technical Specification remain `approved` after completion; they do not gain a separate `done` state.
+| Situation | What to say |
+| --- | --- |
+| Requirements or scope | `Draft a Product Specification Update for the new limit.` |
+| Design or constraints | `Update the Technical Specification to explain where we enforce it.` |
+| Planned work | `Apply the approved limit to the plan. Flag any Task conflicts.` |
 
----
+**What happens**
 
-## 5. Handling change
+The agent traces the impact before editing anything. For example, a lower attachment limit might affect both the message users see and the validation performed by the API.
 
-**Skills:** `update product specification`, `update technical specification`, `update implementation plan`
+Use `update product specification` for behavior, scope or user-facing rules. Use `update technical specification` for architecture, interfaces, constraints or design assumptions.
 
-Once the Product Specification or Technical Specification is approved, do not quietly rewrite the baseline.
+Check each Specification Update for a name, status, date, context, change or decision, and downstream impact. Prefer continuing one draft per document. Recording a draft leaves the current agreement in force. Only approved Updates take effect.
 
-Use a **Specification Update**.
+For a changed source, compare the previous and proposed revisions. Check the links, affected sections and impact before approving the new revision.
 
-Each update contains:
-- Name
-- Status
-- Date
-- Context
-- Change / decision
-- Impact
+Check the impact on design, planning and completed work. Approve each affected change in turn.
 
-### Update Product Specification when the change affects
-- feature behavior
-- scope
-- user-facing rules
-- requirement-level expectations
+Use `update implementation plan` to apply approved changes to execution or to revise information supplied through the plan. When a standalone specification was omitted, handle changes to its requirements or design here.
 
-### Update Technical Specification when the change affects
-- architecture
-- interfaces
-- technical constraints
-- design assumptions
-- responsibility boundaries
+Review any proposed changes to the scope or order of unstarted Iterations and any new draft Iterations. Resolve conflicts with existing Tasks before continuing affected work.
 
-### Update Implementation Plan when approved spec changes affect execution
-Typical examples:
-- add a new Iteration
-- adjust a `draft` or not-yet-started `approved` Iteration
-- change execution order
-- refresh notes or relevant files
+**What changes**
 
-Only **approved** updates are effective.
+- **Shape artifacts** - Assessment alone leaves files unchanged. A specification change appends an Update, preserving the baseline and approved Updates. A plan change edits the Implementation Plan in place, preserving started and completed Iterations and all existing Tasks.
+- **Code** - Unchanged. Implement an approved change through the relevant Tasks.
 
-A strong default is to keep at most one draft update per target document whenever possible. Multiple drafts in the same document create confusion quickly.
+## Accept and commit
 
-Typical prompts:
-- Add a Product Specification update for this newly discovered requirement
-- Add a Technical Specification update for the validation change
-- Apply the approved updates to the Implementation Plan
+Once you are satisfied with the changes, accept the selected Tasks so the agent can check them off in the plan. You can commit the work yourself or explicitly authorize the agent to do it.
 
----
+**Example prompt**
 
-## 6. The rules that make Shape work
+```text
+I accept tasks 2 and 3.
+Mark them complete and propose the commits.
+```
 
-These rules matter more than any prompt wording.
+| Situation | What to say |
+| --- | --- |
+| Inspect the proposal | `Show which files and changes go into each commit.` |
+| Authorize the proposal | `Create both commits as proposed.` |
+| Commit yourself | `I will commit these changes. Wait for me to finish.` |
 
-### 1. Always work against a concrete feature
-Do not let the session drift into “some work around this area.” Use a feature folder and its documents.
+**What happens**
 
-### 2. Keep Product Specification and Technical Specification stable after approval
-Do not silently rewrite them. Use Specification Updates.
+The agent checks the prerequisites, applies the approved status change and reports the result. If it still needs commit consent, it proposes each subject and scope in the same reply and ends with one yes/no question covering the whole proposal. Review the diff and exclude unrelated staged and unstaged work. The agent proceeds without asking again for commits you already authorized.
 
-### 3. Use the Implementation Plan as the live execution document
-This is the document that should reflect current work.
+| Order when both are needed | Contents | Example subject |
+| --- | --- | --- |
+| 1. Codebase | Changes outside configured Shape Feature folders, following repository conventions | `Validate attachments before sending mail` |
+| 2. Shape artifacts | Accepted changes inside those folders, including progress | `shape: I1 T2-T3 done` |
 
-It should reflect both:
-- feature-level execution structure and Implementation Plan status
-- iteration-level execution structure and Iteration status
-- task and batch progress inside approved Iterations
+If only one kind of file changed, create one commit. For example, approving the plan on its own produces one artifact commit such as `shape: approve plan`. Artifact subjects must start with `shape:` or `Shape:`. Follow local style and default to `shape:`. Keep the subject short and put additional context in the body.
 
-### 4. Start each new iteration in a fresh session
-This is one of the most important Shape disciplines.
+Combine related artifact changes in one commit when you have already authorized the operations and each has passed its checks. Examples include initiation with initial drafts, related specification and planning changes, or plan approval with preparation of the first Iteration.
 
-### 5. Keep iterations small
-A iteration should fit into one focused execution session.
+If a later action needs a decision, leave it open and commit the accepted work now. Shape never rewrites history to group changes. Branching and integration remain up to you.
 
-### 6. Keep batches even smaller
-A batch should fit into one careful human review.
+**Check the result**
 
-### 7. Review before approval
-The agent implementing a batch does not mean the batch is approved.
+- The **Commits** block ends the summary with short hashes and exact Git subjects in creation order. If you authorized a commit before seeing its subject, the agent adds a brief note that the message can be adjusted. Any follow-up question comes last.
+- If the codebase commit fails, stop before the artifact commit. If only the artifact commit fails, keep the codebase commit and retry the pending one.
+- Once the commits succeed, the agent asks whether to proceed if the next step still needs your permission. Choose more Tasks or validate the Iteration if all its Tasks are complete.
 
-### 8. Commit before the next batch
-Do not stack approved work without a commit boundary.
+**What changes**
 
-### 9. Keep artifact and repository boundaries explicit
-Approved baselines, reviewed batches, and committed checkpoints should stay clearly separated.
+- **Shape artifacts** - The agent checks off only the accepted Tasks in the Implementation Plan's **Execution Order**. Closing an Iteration or Feature requires separate validation and approval.
+- **Code** - Acceptance leaves the reviewed implementation intact.
+- **Git** - With your authorization, the agent commits accepted codebase changes first and Shape artifacts second. If you commit yourself, use the same order.
 
-If a team keeps only these rules, Shape already works well.
+## Finish an Iteration
 
----
+Once you have accepted all the Tasks, use `finish iteration` to check whether the delivered behavior meets the Iteration's acceptance criteria.
 
-## 7. Session discipline
+**Example prompt**
 
-Shape gets much of its value from session discipline.
+```text
+Check Iteration 1 against its acceptance criteria.
+How can I verify attachment delivery? What remains untested?
+```
 
-### Good practice
-- start by resolving the active feature
-- read the current documents before acting
-- begin each new iteration in a fresh session
-- move Iterations through `draft -> approved -> done` explicitly
-- select batches deliberately
-- stop for review after implementation
-- commit approved work before moving on
-- keep approved artifacts and repository checkpoints clean and explicit
+| Situation | What to say |
+| --- | --- |
+| Try the outcome | `Show me how to inspect the file in the development mailbox.` |
+| Keep work open | `Delivery failed. Keep Iteration 1 open and explain the gap.` |
+| Accept the outcome | `I approve closing Iteration 1. Mark it done.` |
 
-### Weak practice
-- relying on long chat history instead of the documents
-- implementing multiple iterations in one wandering session
-- letting the agent expand scope silently
-- treating “implemented” as equal to “approved”
-- piling up several approved-but-uncommitted changes
-- forgetting to propagate accepted design or requirement changes
+**What happens**
 
-The documents are not decoration. They are the working memory and control surface of the workflow.
+The agent compares the result with the Iteration goal and reports what it verified and what remains untested. Confirm the plan shows all Tasks checked off and earlier checkpoints are committed. Try the running software when possible or assess the agreed alternative evidence. Keep the Iteration open if validation fails.
 
----
+You accept the outcome by approving closure. Shape requires no separate manual test.
 
-## 8. Daily checklist
+After committing closure, [resume work](#resume-work) on the next Iteration. If all Iterations are complete, you can ask to finish the Feature.
 
-Concrete navigation skills are also available whenever needed:
-- `pick up feature`
-- `show status`
-- `show capabilities`
+**What changes**
 
-### Starting a session
-- run or invoke **`pick up feature`** if the active feature is not already obvious
-- read the current documents
-- use **`show status`** if you need the current workflow state and next likely step
-- use **`show capabilities`** if you want a reminder of what Shape can do at this point
+- **Shape artifacts** - After validation and your approval, the agent marks the Iteration `done` in **Iterations** and **Execution Order**. It refreshes file references and notes as needed. The Implementation Plan stays `approved` until Feature closure.
+- **Code** - Unchanged. Fixes require a separate implementation request.
 
-### Before implementation
-- confirm Product Specification and Technical Specification are approved
-- prepare only the next Iteration and move it to `approved`
-- choose only a small batch
+## Finish the Feature
 
-### After implementation
-- in a fresh session, paste the Batch Summary and ask for a code review if you want an independent assessment
-- review the diff carefully
-- request adjustments if needed
-- approve explicitly only when satisfied
-- mark tasks done only after approval
-- treat completed tasks under an approved Iteration as the signal that execution has begun
-- commit the approved batch before starting another one
+When all Iterations have been validated and marked `done`, use `finish feature` to check the whole change against the Implementation Plan and resolve any remaining decisions.
 
-### Code review findings
-The optional **`review code`** skill assesses the current batch without changing code or workflow state. It reports actionable issues as bullets beginning with `[P1]`, `[P2]`, or `[P3]`; it does not approve the batch.
+**Example prompt**
 
-### When something new is learned
-- use **`update product specification`** if it changes requirements
-- use **`update technical specification`** if it changes design
-- use **`update implementation plan`** if execution needs to change
+```text
+Check the delivered Feature against the Implementation Plan.
+Flag unresolved work or draft Updates before I approve closure.
+```
 
-### Closing an iteration
-- confirm the iteration goal is actually complete
-- confirm the approved work is already committed
-- explicitly move the Iteration from `approved` to `done`
-- start the next iteration in a fresh session
+| Situation | What to say |
+| --- | --- |
+| Check delivery | `Show which Iteration delivered each agreed outcome.` |
+| Confirm readiness | `Are any decisions or commits still pending?` |
+| Approve closure | `I approve Feature closure. Propose the final artifact commit.` |
 
----
+**What happens**
 
-## 9. Final summary
+The agent checks the delivered work against the plan and looks for unfinished implementation, review or approval decisions. Resolve any draft Specification Updates explicitly. Check that the only pending repository changes belong to the final checkpoint.
 
-Shape is intentionally small, but it is not vague.
+Final Task completion, Iteration closure and Feature closure can share one artifact commit when you explicitly approve each applicable step and validation succeeds. Any required codebase commit must succeed before the agent records Iteration closure, followed by Feature closure.
 
-It works when you keep a few things disciplined:
-- one feature at a time
-- stable baseline specs
-- explicit late change handling
-- iteration-by-iteration execution
-- batch-by-batch review
-- fresh sessions for new iterations
-- human approval as the real control boundary
-- explicit commit boundaries before new batch work
-- concrete skills that keep the conversation aligned with known workflow guardrails
+**What changes**
 
-Use it this way and Shape stays easy to operate while still giving you structure, traceability, and better AI-assisted development quality.
+- **Shape artifacts** - After your approval, the agent marks the Implementation Plan `done`. Selected specifications remain `approved`.
+- **Code** - Unchanged.
+- **Local workspace** - Shape sets `activeFeature` to `null` in `.shape/workspace.json`.
+- **Git** - Confirm completion only after the final artifact commit succeeds and the working tree is clean.
 
-## Existing and referenced specifications
+## Daily checklist
 
-For existing Shape projects, configured artifact filenames take precedence over the new defaults. Continue using existing documents and interpret “Slice Plan” as “Iteration”; no rename is required.
+Use this checklist when you pick up work, pause for review or hand over to another session. Start with the item that matches where you are in the workflow.
 
-When using an external specification, read the source and record its relevant scope and reviewed revision or date. Keep additional Shape content limited to feature-specific gaps, such as delivery iterations or repository alignment. A changed source does not silently replace the approved baseline: use the appropriate `update product specification` or `update technical specification` skill to record and approve the new source revision and its downstream impact. If the source cannot be read or its approved revision cannot be recovered after a change, resolve that gap before dependent work continues.
+**Example prompt**
+
+```text
+Before we move on, check the plan against the working tree.
+What still needs my attention?
+```
+
+| Situation | What to say |
+| --- | --- |
+| Starting the day | `What was the last change we accepted?` |
+| Before switching sessions | `Does the plan reflect the decisions we made today?` |
+| After a commit | `What is the next unfinished Task or Iteration?` |
+
+**What happens**
+
+The agent compares the current plan with the working tree and points out any unfinished decisions. Use the links below to return to the step that needs attention.
+
+- [ ] **Starting a session** - Confirm the [active Feature and current status](#resume-work). What decision is pending?
+- [ ] **Before coding** - Check the selected inputs, approved plan and approved Iteration. Which [Tasks](#implement-tasks) have you authorized?
+- [ ] **After implementation** - Inspect the diff and checks. Are any [review findings](#review-and-revise) unresolved?
+- [ ] **When something changes** - Have you [updated the affected agreements](#handling-changes) and checked downstream impact?
+- [ ] **Before moving on** - Confirm acceptance, Task checkboxes and [completed commits](#accept-and-commit).
+- [ ] **At Iteration end** - Can you [accept the outcome](#finish-an-iteration) and close the Iteration?
+
+For a refresher on the documents and their status values, see [Basic Concepts](./basic-concepts.md).
+
+**What changes**
+
+- **Shape artifacts** - Checking progress leaves the plan, specifications and Task checkboxes unchanged.
+- **Code** - Unchanged. Ask separately for any follow-up work.
