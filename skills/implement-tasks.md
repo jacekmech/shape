@@ -89,7 +89,9 @@ Use the configured feature root and resolved feature folder paths to identify Sh
 - After marking accepted tasks done, review the scoped diff and determine which closure changes qualify below. Combine related accepted artifact changes in one commit.
 - If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
 - If the approved scope contains both kinds of changes, YOU MUST keep two commits in the sequence. When proposing them, list the codebase commit first and the Shape artifact commit second, with a subject and scope for each. One consent question covers both in that order. If only one kind of change remains to commit, propose one commit.
-- The Shape commit subject MUST identify the Shape artifact changes. Use `shape:` when it fits the repository's commit conventions.
+- YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`.
+- Use a short subject for the accepted outcome, e.g. `shape: I1 T1 done`, `shape: I1 T2-T4 done` or `shape: I1 T2,T4 done`. Put extra context in the body.
+- Use the actual Iteration and task numbers. Reserve ranges for consecutive tasks. When closure is included, prefer `shape: I1 done` or `shape: feature done` as applicable. Codebase commits follow repository conventions.
 - YOU MUST NOT commit without explicit user consent for the current scope. Acceptance alone leaves commit consent pending.
 - If the user already explicitly authorized the scoped commit or commits, proceed and report the result.
 - Inspect what will enter each commit. Keep both commits scoped to the approved changes and surface any unrelated staged or unstaged changes before committing. Preserve those unrelated changes.

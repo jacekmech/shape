@@ -334,8 +334,11 @@ accepted changes
 ### Subjects and reporting
 
 - Codebase subjects follow the target repository's conventions.
-- Every Shape artifact subject must begin with `shape:` or `Shape:`. Match local capitalization and wording where compatible. Default to `shape:`.
-- Name the accepted outcome briefly. Put additional context in the body. Examples include `shape: initiate`, `shape: approve tech spec`, `shape: approve plan`, `shape: plan I1`, `shape: I1 T2-T4 done`, `shape: I1 done` and `shape: feature done`.
+- Every proposed or created Shape artifact commit subject must begin with `shape:` or `Shape:`. Match local capitalization and wording where compatible. Default to `shape:`.
+- Name the accepted outcome briefly. Put additional context in the body.
+  - For preparation, use subjects such as `shape: initiate`, `shape: approve tech spec`, `shape: approve plan` or `shape: plan I1`.
+  - For task completion, use the actual numbers. Use ranges only for consecutive Tasks, as in `shape: I1 T2-T4 done`. For separate Tasks use `shape: I1 T2,T4 done`.
+  - For combined changes, name the furthest accepted outcome, such as `shape: I1 done` or `shape: feature done`. List the full scope in the proposal.
 - When reporting completed commits, end the summary with a **Commits** block listing each commit's short hash and exact, unabridged Git subject in creation order.
 - Only for commits authorized before the developer saw their exact subjects, add “The commit message can be adjusted if needed.” beneath the eligible entry. If both qualify, use “Either commit message can be adjusted if needed.” beneath the list. This hint grants no authority to rewrite history.
 - Put any [follow-up question](#interaction) last.

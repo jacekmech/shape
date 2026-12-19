@@ -298,7 +298,9 @@ Important:
 - within the same operation, implementation may temporarily be in one of several explicit states: awaiting review, under revision, awaiting approval, or approved but still awaiting commit
 - the operation is not complete until the approved batch is committed, either by the user or by the agent on explicit instruction
 
-When the approved diff contains both codebase changes and files inside configured Shape feature folders, the agent proposes both commits together and asks for consent once. The codebase commit comes first. The second commit contains only the approved Shape artifact changes, with a subject that identifies them, such as `shape: Record batch completion` where the prefix fits repository conventions. All files outside feature folders count as codebase changes for this split. If the approved diff contains only one kind of change, the agent proposes one commit.
+Files inside configured Shape feature folders are Shape artifacts. All other files belong to the codebase. When both change, the agent proposes two commits together and asks for consent once. The codebase commit comes first. If only one kind of file changes, the agent proposes one commit.
+
+Codebase commits follow your repository's conventions. Shape artifact subjects must start with `shape:` or `Shape:`. Match the repository's style and default to `shape:`. Keep the subject short. For example, use `shape: I1 T2-T4 done` for consecutive tasks or `shape: I1 done` if you also approved Iteration closure and validation passed.
 
 Typical prompts:
 - Implement tasks 1 and 2 from the approved Iteration as one batch

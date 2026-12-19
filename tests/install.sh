@@ -44,6 +44,9 @@ assert_installed_workflow() {
     assert_contains "$snippet" 'Combine related accepted artifact changes in one commit'
     assert_contains "$snippet" 'YOU MUST propose the codebase commit first and the Shape artifact commit second'
     assert_contains "$snippet" 'Never rewrite history'
+    local subject_rule='YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`'
+    assert_contains "$snippet" "$subject_rule"
+    assert_contains "$snippet" 'Codebase commits follow repository conventions'
     if grep -Fq 'Keep the commit boundary between Shape operations' "$snippet"; then
         fail "Conflicting checkpoint guidance in $snippet"
     fi
@@ -71,6 +74,8 @@ assert_installed_workflow() {
             initiate-*|create-*|update-*|plan-*|implement-*|finish-*)
                 assert_workflow_boundaries "$native/${skill%.md}/SKILL.md"
                 assert_contains "$native/${skill%.md}/SKILL.md" 'Combine related accepted artifact changes in one commit'
+                assert_contains "$native/${skill%.md}/SKILL.md" "$subject_rule"
+                assert_contains "$native/${skill%.md}/SKILL.md" 'Default to `shape:`'
                 ;;
         esac
     done

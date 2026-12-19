@@ -75,6 +75,7 @@ Rules:
 - Commit accepted work before starting further tasks. The agent needs explicit commit consent.
 - Combine related, accepted plan changes at the same checkpoint. Plan approval and initial Iteration preparation may share a commit. Final task updates may include validated Iteration and Feature closure with explicit approval for each.
 - For mixed changes, propose both commits together, codebase first and Shape artifacts second. Wait for the codebase commit to succeed before recording closure.
+- Keep artifact subjects short and start them with `shape:` or `Shape:` according to repository style. Default to `shape:`. Codebase subjects follow repository conventions.
 
 ---
 

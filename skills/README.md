@@ -213,7 +213,7 @@ Skills that change artifacts or execution state must use the literal wording `YO
 
 At an accepted repository checkpoint, review the diff and identify the changes in scope. If commit consent is still needed, YOU MUST report the status or accepted changes and propose the commit subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
 
-> I marked the Technical Specification `approved`. The proposed commit, `Approve Shape technical specification`, covers the status change in `02-technical-specification.md`.
+> I marked the Technical Specification `approved`. The proposed commit, `shape: approve tech spec`, covers the status change in `02-technical-specification.md`.
 >
 > Should I create this commit?
 
@@ -225,7 +225,8 @@ When reporting completed commits for the current operation, YOU MUST put a **Com
 
 - Files inside Shape feature folders resolved under the configured feature root are Shape artifacts. All other files are non-Shape changes.
 - If both kinds of changes are in scope, YOU MUST propose the codebase commit first and the Shape artifact commit second in one proposal. Give the subject and scope of each and ask once for consent to create both in order. If only one kind of change is in scope, propose a single commit.
-- The Shape subject MUST identify the artifact change. Use `shape:` if it fits repository conventions.
+- YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`.
+- Name the accepted outcome briefly. For combined changes, prefer the completed milestone, such as `shape: I1 done`. Put details in the body. Codebase commits follow repository conventions.
 - Combine related accepted artifact changes in one commit when the user has authorized each operation. Apply every approval and validation in order. Never delay accepted progress or ask extra questions solely to combine commits.
 - Include explicitly approved Iteration and Feature closure with final task updates when eligible. Wait for any required codebase commit before recording closure. If a later check fails, leave that step open and persist the accepted changes within the authorized scope.
 - On failure, preserve successful commits and report pending work. Never rewrite history or depend on branch or push status.

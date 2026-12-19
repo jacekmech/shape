@@ -97,6 +97,8 @@ Use the installed templates and configured paths. Set each new artifact's title,
 - Combine related accepted artifact changes in one commit. Exclude anything still awaiting approval or validation. Never delay a checkpoint or ask extra questions just to combine changes.
 - YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
 - If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
+- YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`.
+- Use a short subject for the accepted outcome, e.g. `shape: initiate`. Put extra context in the body.
 - On failure, report what remains pending. Never rewrite history or depend on branch or push status.
 - If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT proceed to `create product specification` or any other next Shape workflow step unless the user explicitly approves proceeding.
