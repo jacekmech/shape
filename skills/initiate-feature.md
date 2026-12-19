@@ -9,7 +9,7 @@ Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-
 For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
 
 ## When to Use
-Use this skill when the user wants to start a new Shape feature, create a new feature folder, scaffold the three core artifacts, or establish a feature as a new unit of work in the repository.
+Use this skill when the user wants to start a new Shape feature, create a new feature folder, scaffold the Implementation Plan and selected specifications, or establish a feature as a new unit of work in the repository.
 
 Typical triggers:
 - “start a new feature”
@@ -27,6 +27,7 @@ Expected inputs:
 - Any repository-specific location override for the default `docs/implementation/` root
 
 Helpful but optional:
+- Explicit opt-outs for either or both standalone specifications
 - Names, repository paths, or URLs of existing Product and/or Technical Specifications
 - Existing ticket title
 - Existing feature brief
@@ -42,14 +43,12 @@ This skill should not silently overwrite an existing feature folder.
 ## Outputs
 This skill should produce:
 - A new feature folder
-- `01-product-specification.md`
-- `02-technical-specification.md`
-- `03-implementation-plan.md`
-- A repository state that is ready to be committed as the feature-initiation checkpoint
-- A clear likely next step
+- A draft Implementation Plan recording both specification choices
+- A draft local file for each selected specification
+- A clear next step after review and commit
 
 ## Repository and Naming Rules
-Default Shape layout:
+Default layout when both specifications are selected:
 
 ```text
 docs/implementation/
@@ -76,39 +75,17 @@ Examples:
 - `202604-contact-form`
 - `202604-csv-import-validation`
 
-## Existing specifications
-Before scaffolding, explain that Shape can draft either specification or reference an existing one by document name, repository path, or URL. If the choice is still open, end the reply with “Which existing specifications, if any, should Shape reference?”
+## Existing specifications and opt-outs
+Offer both specifications by default. For each, the user may ask Shape to draft it, reference an existing document by name, repository path or URL, or omit it. Standalone specifications allow separate review and approval. For omitted ones, the plan must cover the necessary information directly or through supporting references.
 
-Resolve names against available sources. Ask for clarification only when a name is ambiguous or cannot be resolved. Choose authored or reference mode independently for each specification. For supplied documents, use the reference template and record the source link, relevant scope, and revision/date where available. Keep these artifacts `draft`. The corresponding create-specification step assesses source readiness and handles approval. Record unresolved source details as open questions in the reference artifact.
+Honor choices already made. If choices are open, ask “Which specifications, if any, should Shape reference or omit?” Use authored drafts for the remaining selections. Never infer omission from feature size, missing files or an unavailable source.
 
 ## Artifact Scaffolding Rules
-YOU MUST create all three core files in the feature folder at initiation, even when one or both specifications already exist elsewhere. For each referenced specification, YOU MUST create the corresponding local file using the reference template at the resolved artifact path.
+Use the installed templates and configured paths. Set each new artifact's title, current date and `draft` status.
 
-### Product Specification file
-Create `01-product-specification.md` using the canonical Product Specification structure, or the reference template when an existing source is supplied.
-Initial state:
-- `Status: draft`
-- current date
-- title set from the feature name
-- selected authored or reference section structure present, even if content is still skeletal
-
-### Technical Specification file
-Create `02-technical-specification.md` using the canonical Technical Specification structure, or the reference template when an existing source is supplied.
-Initial state:
-- `Status: draft`
-- current date
-- title set from the feature name
-- selected authored or reference section structure present
-
-### Implementation Plan file
-Create `03-implementation-plan.md` using the canonical Implementation Plan structure.
-Initial state:
-- `Status: draft`
-- current date
-- title set from the feature name
-- empty or placeholder execution content is acceptable at this stage
-
-Do not prematurely mark any artifact as `approved`.
+- Always create the Implementation Plan. Under `## Specification Inputs`, fill both entries. Link each selected specification relative to the plan. For an explicit opt-out, write `omitted` and create no file for that specification. Leave Iterations and tasks for planning.
+- For each authored specification, use its Product or Technical Specification template.
+- For each referenced specification, create the local reference artifact. Resolve supplied names against repository or connected sources. Record the source, relevant scope, revision or date and access gaps. Clarify ambiguous sources. The corresponding creation skill assesses readiness and handles approval.
 
 ## Workflow Boundary Rules
 
@@ -132,7 +109,7 @@ When a strong default is available:
 ## Completion Criteria
 This skill is complete when:
 - the new feature folder is resolved
-- all three core artifact files exist in the feature folder, including a reference file for each specification supplied from elsewhere
+- the plan records both choices and every selected specification has a local file
 - each file starts in `draft`
 - the workspace is clearly ready for the user or agent to create the feature-initiation commit
 - a commit can be proposed cleanly as the feature-initiation checkpoint
@@ -146,12 +123,11 @@ This skill is complete when:
 - YOU MUST NOT proceed to the next workflow step without explicit approval
 
 ## Likely Next Steps
-Usually suggest:
-- `create product specification`
-- `show status`
-- `show capabilities`
+Offer the first applicable step after the commit boundary is resolved. Skip only explicit omissions.
 
-Prefer `create product specification` as the default next step once the commit boundary is resolved and the user explicitly approves proceeding.
+1. `create product specification` when selected.
+2. `create technical specification` when selected.
+3. `plan implementation` directly when both are omitted.
 
 ## Follow-up Questions
 

@@ -6,7 +6,9 @@ Add a new Product Specification Specification Update or continue refining an exi
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence. Resolve structural gaps before dependent work.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user needs to record a requirement change, correction, clarification, or newly discovered information after the Product Specification baseline is already approved.
@@ -29,6 +31,8 @@ Helpful but optional:
 - related downstream impact on Technical Specification or Implementation Plan
 
 ## Preconditions
+If the Product Specification is `omitted`, leave it absent. Handle requirements through `plan implementation` for a draft plan or `update implementation plan` for an approved plan. Do not start another operation automatically.
+
 Before updating the Product Specification:
 - resolve the active feature and locate `01-product-specification.md`
 - confirm the Product Specification baseline status is already `approved`
@@ -129,10 +133,8 @@ This skill is complete when:
 ## Likely Next Step
 Usually suggest:
 - continue `update product specification` if the change is still incomplete or awaiting acceptance
-- `update technical specification` if the approved Product Specification update has design implications
-- `show status` if the user needs orientation on downstream impact
-
-Prefer `update technical specification` when a newly approved Product Specification update changes technical design expectations, the commit boundary is resolved, and the user explicitly approves proceeding.
+- for design implications, offer `create technical specification` for a selected draft or `update technical specification` for an approved baseline
+- if the plan is affected, offer `plan implementation` for a draft plan or `update implementation plan` for an approved plan. Include any design implications directly when the Technical Specification is omitted
 
 ## Follow-up Questions
 

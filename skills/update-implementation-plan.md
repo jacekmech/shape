@@ -1,15 +1,17 @@
 # update implementation plan
 
 ## Purpose
-Apply relevant approved updates from the Product Specification and/or Technical Specification to the Implementation Plan so that execution stays aligned with effective upstream changes without rewriting `done` work or blurring execution boundaries.
+Update the live Implementation Plan for approved Specification Updates or changes to requirements, design or supporting information captured through the plan.
 
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence. Resolve structural gaps before dependent work.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
-Use this skill when the user wants to propagate approved specification updates into execution planning, add new Iterations required by approved updates, or adjust `draft` or `approved` Iterations before the affected work has started.
+Use this skill when the user wants to revise information captured through the plan, propagate approved Specification Updates, add Iterations, or adjust `draft` or `approved` Iterations before the affected work has started.
 
 Typical triggers:
 - “update implementation plan”
@@ -22,7 +24,7 @@ Typical triggers:
 Expected inputs:
 - active feature reference or resolved feature folder
 - approved Implementation Plan in `03-implementation-plan.md`
-- one or more approved updates in `01-product-specification.md` and/or `02-technical-specification.md`
+- approved Specification Updates or proposed changes to the plan’s own inputs
 
 Helpful but optional:
 - the specific approved update to propagate
@@ -31,29 +33,28 @@ Helpful but optional:
 
 ## Preconditions
 Before updating the Implementation Plan:
-- resolve the active feature and locate `01-product-specification.md`, `02-technical-specification.md`, and `03-implementation-plan.md`
-- inspect approved updates in the Product Specification and Technical Specification that materially affect execution
+- resolve the approved plan, its supporting references and selected specifications
+- check selected baselines and applicable approved updates. Route changes to those baselines through their update skills first
 - inspect current plan status and Iteration state
 - identify whether the affected work is still `draft`, already `approved`, or already `done`
 
-This skill should only propagate effective upstream changes.
-Draft specification updates should not be treated as execution truth.
-
 ## Behavior
-Update the Implementation Plan inline to reflect approved upstream changes.
+- For requirements or design supplied through the plan, propose the revised information or supporting links directly. No standalone Specification Update is required for an omitted specification.
+- Explain the impact of changed supporting material. Resolve conflicts and obtain explicit approval of the plan changes before relying on them. Never silently adopt revisions.
+- If the change conflicts with existing tasks, surface the conflict before dependent execution.
 
-When an approved update changes execution shape:
+When the change affects execution:
 - add new Iterations if new work is required
 - adjust existing `draft` or `approved` Iterations when their scope or ordering must change before execution starts
 - keep the execution model small, explicit, and reviewable
 
 Respect Shape’s execution boundaries:
 - `done` Iterations should not be rewritten
-- `approved` Iterations with completed tasks should not be reshaped in ways that invalidate active execution
+- preserve started `approved` Iterations, including work still awaiting review
 - implementation tasks should not be rewritten by this skill
 - downstream propagation should remain explicit rather than implied
 
-If an approved update affects work that has already started:
+If a change affects work that has already started:
 - surface the conflict clearly
 - prefer adding new Iterations or notes that account for the changed iteration direction
 - avoid silently reinterpreting already executed or active work
@@ -70,10 +71,10 @@ The agent may propose execution reshaping, but should not silently decide how to
 - YOU MUST NOT proceed to Iteration approval, batch implementation, or any other next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Artifact Rules
-Read the approved Product Specification and Technical Specification updates as upstream inputs.
 Update only the Implementation Plan in `03-implementation-plan.md`.
 
 Work against these sections:
+- `## Objective`, including requirements, design and supporting references
 - `## Iterations`
 - `## Execution Order`
 - `## Relevant Files`
@@ -81,14 +82,15 @@ Work against these sections:
 
 Apply these rules:
 - the Implementation Plan is updated inline rather than through append-only updates
-- only approved Product Specification or Technical Specification updates are effective for propagation
+- only approved Updates to selected specifications are effective for propagation
 - new Iterations may be appended during implementation
-- only `draft` Iterations or `approved` Iterations without completed tasks may be updated
-- `approved` Iterations with completed tasks, `done` Iterations, and any Implementation Tasks must not be rewritten by this skill
+- only `draft` Iterations or `approved` Iterations whose execution has not started may be updated
+- preserve all tasks and all started or completed Iterations
 - `## Relevant Files` may be refreshed when upcoming execution areas changed
 
 This skill may:
-- append new Iterations
+- revise plan-level requirements, design or supporting references under `## Objective`
+- append new `draft` Iterations
 - update existing `draft` or not-yet-started `approved` Iteration descriptions
 - adjust execution order for work that has not started
 - refresh `## Relevant Files` to reflect upcoming execution reality
@@ -102,7 +104,7 @@ This skill must not:
 
 ## Outputs
 This skill should produce:
-- an updated Implementation Plan aligned to approved upstream changes
+- an updated Implementation Plan reflecting the accepted changes
 - any new or revised `draft` or not-yet-started `approved` Iterations needed for execution
 - surfaced warnings when propagation is constrained by already-started or `done` work
 - a repository state that is ready to be committed as the planning-update checkpoint
@@ -111,7 +113,7 @@ This skill should produce:
 
 ## Completion Signals
 This skill is complete when:
-- the Implementation Plan reflects the relevant approved upstream changes
+- the Implementation Plan reflects the accepted inputs and their impact
 - any new work is visible through Iterations rather than implied in prose alone
 - protected boundaries around already-started work, `done` work, and tasks were preserved
 - any propagation constraints are surfaced clearly
@@ -124,14 +126,14 @@ This skill is complete when:
 - Do not rewrite Implementation Tasks through this skill
 - Do not silently reinterpret closed or already-started Iterations
 - Do not use `## Relevant Files` as a substitute for actual iteration or Iteration updates when execution shape changed
-- Do not hide conflicts between approved updates and already-started work
+- Do not hide conflicts between proposed changes and already-started work
 - YOU MUST NOT proceed to the next workflow step without explicit approval
 
 ## Likely Next Step
 Usually suggest:
 - `plan iteration` if the updated plan now has a clear next `draft` Iteration
 - continue `update implementation plan` if propagation impact is still being resolved
-- `update technical specification` or `update product specification` if the upstream change is still incomplete
+- `update technical specification` or `update product specification` if a selected baseline needs an update
 
 Prefer `plan iteration` once the updated plan has a clear next `draft` Iteration to refine, the commit boundary is resolved, and the user explicitly approves proceeding.
 

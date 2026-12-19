@@ -6,7 +6,9 @@ Create or refine the Product Specification baseline for the active feature until
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence. Resolve structural gaps before dependent work.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user wants to start the Product Specification, continue drafting it, convert larger requirement input into the Shape Product Specification structure, or decide whether the Product Specification should be approved for downstream handoff.
@@ -29,6 +31,10 @@ Helpful but optional:
 - explicit decisions from the user on open questions
 
 ## Preconditions
+If the Product Specification is `omitted`, leave it absent. Handle requirements through `plan implementation` for a draft plan or `update implementation plan` for an approved plan. Do not start another operation automatically.
+
+If a selected file is missing, report its path. Create a draft only for a new baseline. Recover a lost baseline before continuing.
+
 Before editing the Product Specification baseline:
 - resolve the active feature and the expected path of `01-product-specification.md`
 - if the file exists, inspect its content and status and confirm the baseline is still in baseline-creation mode
@@ -41,7 +47,7 @@ If the Product Specification baseline is already `approved`, this skill should n
 Before drafting, explain that Shape can draft a Product Specification or reference an existing one by name, repository path, or URL. If the choice is still open, end the reply with “Which existing Product Specification, if any, should Shape reference?” Honor a choice already made during initiation.
 
 - Resolve a supplied document name using available repository or connected sources; ask for a path or URL only if ambiguous or unavailable.
-- When referencing an existing document, YOU MUST create or update the Product Specification file in the feature folder using `.shape/workflow-templates/specification-reference-template.md`. If the local file is missing, create it as `draft`. Record its title, Shape status, date, source link, relevant scope, and reviewed revision or date. Do not copy the document or require empty authored-template sections.
+- When referencing an existing document, YOU MUST create or update the Product Specification file in the feature folder using `.shape/workflow-templates/specification-reference-template.md`. Record its title, Shape status, date, source link, relevant scope, and reviewed revision or date. Do not copy the document or require empty authored-template sections.
 - Read the source and assess readiness for the feature. The user must explicitly approve the Shape artifact, even if the source has been approved elsewhere. Keep it `draft` while material gaps or access problems remain.
 - Add only necessary local supplements, keeping the external source authoritative within its stated scope. Identify conflicts for human resolution rather than silently overriding it.
 - Reference mode replaces the full section requirements below. Both modes retain `## Header` and `## Updates` and follow the same approval and append-only lifecycle.
@@ -142,10 +148,8 @@ This skill is complete when:
 ## Likely Next Step
 Usually suggest:
 - continue `create product specification` if material gaps remain
-- `create technical specification` if the Product Specification is `approved`
+- once approved, offer `create technical specification` if selected and still in draft, otherwise `plan implementation` when all selected inputs are ready
 - `show status` if the user needs orientation before moving downstream
-
-Prefer `create technical specification` once the Product Specification baseline is explicitly accepted as `approved`, the commit boundary is resolved, and the user explicitly approves proceeding.
 
 ## Follow-up Questions
 

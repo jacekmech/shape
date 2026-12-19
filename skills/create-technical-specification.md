@@ -1,12 +1,14 @@
 # create technical specification
 
 ## Purpose
-Create or refine the Technical Specification baseline for the active feature from the Product Specification, codebase, repository guidance, and technical context so that implementation planning can begin from a stable design baseline.
+Create or refine the Technical Specification baseline for the active feature from the available requirements, codebase, repository guidance, and technical context so that implementation planning can begin from a stable design baseline.
 
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence. Resolve structural gaps before dependent work.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user wants to start the Technical Specification, continue technical design work, turn existing design notes into the Shape Technical Specification structure, or decide whether the Technical Specification should be approved for implementation planning.
@@ -21,7 +23,7 @@ Typical triggers:
 ## Inputs
 Expected inputs:
 - active feature reference or resolved feature folder
-- approved Product Specification in `01-product-specification.md`
+- requirements from the approved Product Specification when selected, otherwise from user instructions, the draft plan or supporting material
 - relevant codebase context
 - repository guidance
 
@@ -31,21 +33,26 @@ Helpful but optional:
 - implementation direction already agreed by the user
 
 ## Preconditions
+If the Technical Specification is `omitted`, leave it absent. Handle design through `plan implementation` for a draft plan or `update implementation plan` for an approved plan. Do not start another operation automatically.
+
+If a selected file is missing, report its path. Create a draft only for a new baseline. Recover a lost baseline before continuing.
+
 Before editing the Technical Specification baseline:
-- resolve the active feature, locate `01-product-specification.md`, and resolve the expected path of `02-technical-specification.md`
-- inspect the Product Specification and confirm the requirement baseline is `approved`, including any approved updates that materially affect design
+- resolve the active feature and the selected Technical Specification
+- when the Product Specification is selected, require its approved baseline and read the effective updates
+- when omitted, clarify the intended behavior using the available requirements and repository context. Carry requirements into plan review without a separate product approval
 - inspect repository guidance that shapes architecture, structure, commands, and preferred boundaries
 - if the Technical Specification file exists, inspect its content and status
 
 This skill should operate on the Technical Specification baseline only while its status is `draft`.
-If the Product Specification is not yet `approved`, this skill should not proceed and should redirect upstream to `create product specification` or `update product specification` as appropriate.
+If a selected Product Specification is not yet `approved`, this skill should not proceed and should redirect upstream to `create product specification` or `update product specification` as appropriate.
 If the Technical Specification baseline is already `approved`, this skill should not rewrite it and should redirect design changes to `update technical specification`.
 
 ## Choose authored or referenced specification
 Before drafting, explain that Shape can draft a Technical Specification or reference an existing one by name, repository path, or URL. If the choice is still open, end the reply with “Which existing Technical Specification, if any, should Shape reference?” Honor a choice already made during initiation.
 
 - Resolve a supplied document name using available repository or connected sources; ask for a path or URL only if ambiguous or unavailable.
-- When referencing an existing document, YOU MUST create or update the Technical Specification file in the feature folder using `.shape/workflow-templates/specification-reference-template.md`. If the local file is missing, create it as `draft`. Record its title, Shape status, date, source link, relevant scope, and reviewed revision or date. Do not copy the document or require empty authored-template sections.
+- When referencing an existing document, YOU MUST create or update the Technical Specification file in the feature folder using `.shape/workflow-templates/specification-reference-template.md`. Record its title, Shape status, date, source link, relevant scope, and reviewed revision or date. Do not copy the document or require empty authored-template sections.
 - Read the source and assess readiness for the feature. The user must explicitly approve the Shape artifact, even if the source has been approved elsewhere. Keep it `draft` while material gaps or access problems remain.
 - Add only necessary local supplements, keeping the external source authoritative within its stated scope. Identify conflicts for human resolution rather than silently overriding it.
 - Reference mode replaces the full section requirements below. Both modes retain `## Header` and `## Updates` and follow the same approval and append-only lifecycle.
@@ -60,10 +67,10 @@ For authored mode, use either drafting approach:
 Prefer larger existing technical input when available instead of forcing the user through unnecessary question-by-question drafting.
 
 During refinement:
-- assess the proposed product delivery iterations for feasibility and dependencies; record recommended refinements without silently changing approved product scope
-- translate Product Specification intent into architecture, flow, interfaces, and validation expectations
+- assess any delivery proposal for feasibility and dependencies, preserving approved scope
+- translate the requirements into architecture, flow, interfaces, and validation expectations
 - explicitly align the design with repository guidance and local code organization
-- surface requirement-level gaps that may require a Product Specification update rather than silently compensating for them
+- surface requirement gaps for clarification, proposing a Product Specification update only when selected
 - keep the design operational enough to guide implementation planning rather than drifting into vague architecture prose
 - follow Technical Specification structure when clarifying the technical design
 
@@ -114,7 +121,7 @@ This skill may:
 This skill must not:
 - silently rewrite an `approved` Technical Specification baseline
 - hide repository constraints; use `## Repository Alignment` in authored mode or a local supplement in reference mode
-- convert requirement ambiguity into silent design assumptions when a Product Specification update is the correct response
+- convert ambiguous requirements into silent design assumptions
 - mark the Technical Specification `approved` without clear user confirmation
 
 ## Outputs
@@ -140,17 +147,17 @@ This skill is complete when:
 - Do not treat post-approval design changes as baseline edits
 - YOU MUST NOT mark the Technical Specification `approved` without explicit acceptance from the user
 - Do not skip repository alignment when local guidance materially affects the solution
-- Do not silently absorb requirement-level uncertainty that should be pushed back to the Product Specification
+- Resolve material requirement gaps before design approval
 - Do not drift into implementation task planning; keep this artifact at the design baseline level
 - YOU MUST NOT proceed to the next workflow step without explicit approval
 
 ## Likely Next Step
 Usually suggest:
 - continue `create technical specification` if material design gaps remain
-- `update product specification` if requirement-level issues were discovered
+- `update product specification` if a selected Product Specification needs a correction
 - `plan implementation` if the Technical Specification is `approved`
 
-Prefer `plan implementation` once both the Product Specification and Technical Specification are explicitly accepted as `approved`, the commit boundary is resolved, and the user explicitly approves proceeding.
+Prefer `plan implementation` once all selected specifications are `approved`, the commit boundary is resolved, and the user explicitly approves proceeding.
 
 ## Follow-up Questions
 
