@@ -291,12 +291,12 @@ When working in this repository:
 - Include a passive hint only for commits the user authorized before seeing their exact subjects. Put “The commit message can be adjusted if needed.” directly beneath the eligible entry, or put “Either commit message can be adjusted if needed.” beneath the list when both commits qualify. Omit the hint for commits whose subjects the user saw before consenting.
 - `implement batch` is the special exception: it may continue through review handoff, revision, approval handling, task completion updates, and optional commit, but only with explicit user approval and explicit commit instruction.
 - Do not mark tasks done before explicit approval, and do not commit without explicit user instruction.
-- Never deviate from the workflow, e.g. by skipping a step, combining two steps or implementing two iterations in one go.
+- Never deviate from the workflow, e.g. by skipping a required step, combining two steps or implementing two iterations in one go.
 
 Default Shape step order:
 1. initiate feature
-2. create product specification
-3. create technical specification
+2. create product specification (if selected)
+3. create technical specification (if selected)
 4. plan implementation
 5. plan iteration
 6. implement batch
@@ -307,16 +307,18 @@ Before acting:
 
 - Read `.shape/config.json` to understand the configured Shape feature root and canonical artifact filenames.
 - Resolve filenames from configuration; legacy `prd`/`technicalConcept` keys, `01-prd.md`/`02-tech-concept.md`, and Slice Plan headings remain valid without document migration.
+- At initiation, offer both specifications by default. The user may omit either or both. Always create the Implementation Plan.
+- For an existing feature, read `## Specification Inputs` in the plan first. Skip only entries marked `omitted`. Older plans without this section require both specifications. Report missing required files.
 - For referenced specifications, read the linked source and reviewed revision before dependent work; use the reference template rules for source changes.
 - Treat `.shape/workspace.json` as transient local workspace state. Do not rely on it as committed project state.
 - Use `.shape/workflow-templates/` as the canonical source for workflow artifact templates.
 - Treat feature folders under the configured feature root as the primary Shape work units.
 - Use installed OpenCode skills from `.opencode/skills/` when a matching Shape workflow operation applies.
 
-Shape feature artifacts typically include:
-- `01-product-specification.md`
-- `02-technical-specification.md`
-- `03-implementation-plan.md`
+Default feature filenames:
+- `01-product-specification.md` (if selected)
+- `02-technical-specification.md` (if selected)
+- `03-implementation-plan.md` (required)
 
 Do not invent alternative artifact naming or layout if the configured Shape files already exist.
 

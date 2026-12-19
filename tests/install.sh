@@ -15,6 +15,26 @@ skills_dir() {
         opencode) echo '.opencode/skills';;
     esac
 }
+assert_specification_inputs() {
+    local target="$1" agent="$2" native plan snippet skill
+    native="$target/$(skills_dir "$agent")"
+    plan="$target/.shape/workflow-templates/implementation-plan-template.md"
+    snippet="$target/.shape/generated/$agent-shape-snippet.md"
+    if [[ "$agent" == codex ]]; then
+        snippet="$target/.shape/generated/agents-codex-snippet.md"
+    fi
+    assert_contains "$plan" '## Specification Inputs'
+    assert_contains "$plan" '**Product Specification:**'
+    assert_contains "$plan" '**Technical Specification:**'
+    assert_contains "$snippet" '## Specification Inputs'
+    assert_contains "$snippet" '`omitted`'
+    for skill in "$ROOT"/skills/*.md; do
+        skill="${skill##*/}"
+        case "$skill" in README.md|skill-generation-prompt.md) continue ;; esac
+        assert_contains "$native/${skill%.md}/SKILL.md" '## Specification Inputs'
+        assert_contains "$native/${skill%.md}/SKILL.md" '`omitted`'
+    done
+}
 install() {
     local agent="$1" target="$2"
     shift 2
@@ -70,6 +90,7 @@ for agent in codex claude gemini opencode; do
         grep -Eq "^name: \"?$(basename "$skill")\"?$" "$skill/SKILL.md" || fail 'Skill metadata name does not match its directory'
     done
     [[ -f "$target/.shape/workflow-templates/specification-reference-template.md" ]] || fail 'Missing reference template'
+    assert_specification_inputs "$target" "$agent"
     if bash "$ROOT/bin/install-$agent.sh" "$ROOT" "$target" > "$TEST_ROOT/install.log" 2>&1; then fail 'Reinstall without overwrite succeeded'; fi
     cp -R "$target" "$target snapshot"
     install "$agent" "$target" --overwrite
@@ -119,6 +140,7 @@ JSON
     [[ ! -e "$target/.shape/workflow-templates/prd-template.md" ]] || fail 'Old template remains'
     cmp "$native/unrelated/SKILL.md" "$target snapshot/$(skills_dir "$agent")/unrelated/SKILL.md" || fail 'Unrelated skill modified'
     assert_contains "$native/initiate-feature/SKILL.md" 'Existing specifications'
+    assert_specification_inputs "$target" "$agent"
     install "$agent" "$target" --overwrite
     assert_project_preserved "$target" "$target snapshot"
     echo "PASS: $agent fresh install, upgrade, preservation, obsolete removal, repeat install"

@@ -6,7 +6,9 @@ Display the current Shape workflow state in a compact, user-friendly form so the
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+When a feature is resolved, read its Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence. Check relevant supporting references. Surface gaps before recommending dependent work.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user wants to inspect current Shape state, understand what is active, or decide what to do next.
@@ -35,16 +37,9 @@ Inspect the following where available:
 - whether no active feature is currently selected because the last feature was completed
 
 ### Core artifacts
-For the resolved feature, inspect:
-- `01-product-specification.md`
-- `02-technical-specification.md`
-- `03-implementation-plan.md`
-
-Read or infer where practical:
-- whether each artifact exists
-- current status
-- obvious structural validity
-- whether required sections appear to be present
+- Report the configured plan path, status and structural issues.
+- For each specification, show `omitted` for an explicit opt-out. Otherwise show the resolved path, existence, status, pending updates and any access or readiness issues.
+- Check supporting links and flag missing information required for implementation. Supporting documents have no separate Shape status.
 
 ### Implementation state
 When an Implementation Plan exists, inspect where practical:
@@ -74,9 +69,10 @@ Suggest the next likely step based on the best available evidence.
 Examples:
 - no feature selected but one obvious in-progress feature exists → `pick up feature`
 - no feature selected and only completed features are visible → `initiate feature` or explicitly inspect a completed feature
-- feature exists but Product Specification is missing or draft → `create product specification`
-- Product Specification approved and Technical Specification not approved → `create technical specification`
-- Product Specification and Technical Specification approved but Implementation Plan missing or draft → `plan implementation`
+- missing plan, missing selected file, conflicting entries or inaccessible required material → report the gap and suggest how to resolve it before dependent work
+- selected Product Specification still in draft → `create product specification`
+- selected Technical Specification still in draft and Product approved or omitted → `create technical specification`
+- draft plan with all selected specifications approved or both omitted → `plan implementation`
 - plan is `approved` and next Iteration still `draft` → `plan iteration`
 - Iteration `approved` and ready for coding → `implement batch`
 - Iteration `approved` with implemented but unapproved work → `review code` for an independent assessment, or continue `implement batch` for review and approval handling

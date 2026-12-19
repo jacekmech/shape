@@ -4,9 +4,13 @@
 Perform a code review of the current working-tree changes for a completed implementation batch, using its Batch Summary and defining Iteration as context, and report actionable issues without modifying code or workflow state.
 
 ## Artifact resolution and compatibility
-Read `.shape/config.json` before resolving artifacts. Use the configured `featuresRoot` and Implementation Plan filename. For an existing feature, inspect its folder before creating or editing files. Use the configured plan path if present; otherwise resolve the existing `03-implementation-plan.md` or configured legacy equivalent. Legacy “Slice Plan” headings mean Iterations. Do not rename or rewrite existing documents solely for terminology.
+Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, report that review context is incomplete; do not infer intended behavior from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence.
+
+Use the plan's objective, acceptance criteria and supporting references together with the selected approved specifications and their approved updates. Report missing, inaccessible or conflicting inputs as incomplete review context.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report incomplete review context.
 
 ## When to Use
 Use this skill when the user asks for a code review, asks to inspect the current changes or working tree, or provides a Batch Summary from `implement batch` for independent assessment.
@@ -67,12 +71,13 @@ This skill provides an independent assessment. The user decides whether to reque
 
 ## Artifact Rules
 Read the Implementation Plan referenced by the Batch Summary, especially:
+- `## Specification Inputs` when present and `## Objective`
 - `## Iterations`
 - `## Execution Order`
 - `## Important Decisions`
 - `## Relevant Files`
 
-This skill may read repository guidance, source specifications, the relevant code, and validation results when needed to substantiate a finding.
+Check the diff against the resolved requirements and design, including information supplied directly through the plan. Consult relevant repository guidance and validation results.
 
 This skill must not create or update any Shape artifact.
 

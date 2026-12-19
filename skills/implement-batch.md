@@ -6,7 +6,11 @@ Implement the task batch the user selects and explicitly approves for execution.
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence.
+
+Use the plan's objective, acceptance criteria and supporting references together with the selected approved specifications and their approved updates. Pause dependent work if required inputs are missing, inaccessible, inconsistent or still awaiting approval.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user wants to implement one or more selected implementation tasks from the active Iteration, produce the code changes for a small batch, and prepare the result for developer review.
@@ -55,7 +59,7 @@ During execution:
 If execution reveals issues outside the selected batch:
 - surface them clearly
 - avoid silently expanding the batch
-- suggest an upstream update or future iteration adjustment when appropriate
+- suggest the relevant specification update for a selected baseline or a plan update for requirements and design captured through the plan
 
 After implementation:
 - conclude with the required `## Batch Summary` handoff section described below

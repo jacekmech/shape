@@ -6,7 +6,9 @@ Resolve and select an existing Shape feature as the active working context so th
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+When a feature is resolved, read its Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence. Check relevant supporting references. Surface gaps before recommending dependent work.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user wants to resume work on an existing feature, continue a Shape workflow in a fresh session, or set the active feature before performing another operation.
@@ -30,19 +32,7 @@ Helpful but optional:
 - Known feature root override if the repository does not use `docs/implementation/`
 
 ## Preconditions
-Before resolving a feature:
-- Search the repository for Shape feature folders
-- Identify candidate folders using the expected Shape layout
-- Check whether the core artifact files exist
-
-Expected artifact pattern:
-
-```text
-<feature-root>/<feature-id>-<feature-slug>/
-  01-product-specification.md
-  02-technical-specification.md
-  03-implementation-plan.md
-```
+Search under the configured feature root. A plan alone can identify a feature. Include folders with signs of incomplete scaffolding and surface the missing artifacts.
 
 ## Resolution Rules
 Prefer deterministic resolution in this order:
@@ -72,18 +62,14 @@ When all candidate features appear completed:
 - ask which action the user wants when both inspecting a completed feature and starting a new one are plausible
 
 ## What to Validate
-After resolving a candidate feature, inspect:
-- whether `01-product-specification.md` exists
-- whether `02-technical-specification.md` exists
-- whether `03-implementation-plan.md` exists
-- current document statuses when easily available
-- whether the Implementation Plan is already `done`
-- whether the folder appears structurally valid for Shape
+- Check the plan status and inspect the selected artifacts, approved updates and supporting references.
+- Report explicit omissions separately from missing inputs. A plan with both specifications omitted needs no standalone files.
+- Set `activeFeature` in `.shape/workspace.json` to the selected repository-relative feature folder. Leave tracked artifacts untouched.
 
 ## Output
 This skill should produce:
 - the resolved active feature
-- the resolved core artifact paths
+- the resolved plan and selected artifact paths, plus intentional omissions
 - any structural warnings
 - the most likely next step based on workflow state
 
@@ -91,10 +77,11 @@ This skill should produce:
 Use current artifact state to suggest the next likely step.
 
 Examples:
-- Product Specification missing or still early → `create product specification`
-- Product Specification approved, Technical Specification draft or missing → `create technical specification`
-- Product Specification and Technical Specification approved, Implementation Plan missing or draft → `plan implementation`
-- next Iteration is still `draft` → `plan iteration`
+- missing plan, missing selected file, conflicting entries or inaccessible required material → report the gap and suggest how to resolve it before dependent work
+- selected Product Specification still in draft → `create product specification`
+- selected Technical Specification still in draft and Product approved or omitted → `create technical specification`
+- draft plan with all selected specifications approved or both omitted → `plan implementation`
+- plan is `approved` and next Iteration is still `draft` → `plan iteration`
 - Iteration is `approved` and waiting for execution selection → `implement batch`
 - Iteration is `approved` and active work is awaiting review, approval handling, revision, or commit → use `review code` for an independent assessment when wanted, otherwise continue `implement batch`
 - Iteration is `approved` with all tasks done and committed → `finish iteration`

@@ -6,7 +6,11 @@ Prepare a selected `draft` Iteration for execution by proposing tasks and record
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence.
+
+Use the plan's objective, acceptance criteria and supporting references together with the selected approved specifications and their approved updates. Pause dependent work if required inputs are missing, inaccessible, inconsistent or still awaiting approval.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user wants to refine a `draft` Iteration for execution, break one iteration into implementation tasks, or make the next Iteration `approved` for a small batch selected by the user.
@@ -44,7 +48,7 @@ Refine one selected Iteration into a reviewable iteration execution proposal.
 During refinement:
 - keep the iteration within practical agent context limits
 - break iteration implementation into tasks granular enough for execution and review
-- preserve a clean connection between iteration goal and task list
+- map tasks to the Iteration goal and acceptance criteria using the resolved requirements and design
 - avoid turning one Iteration into a full feature plan rewrite
 - identify decisions or clarifications that should be preserved in `## Important Decisions` before execution begins
 

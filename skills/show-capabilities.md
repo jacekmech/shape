@@ -6,7 +6,9 @@ Display the currently supported Shape skills in a compact, user-friendly form so
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
 
-For any specification input, read its `## Source` when present and follow the referenced document and relevant sections, including approved source-revision updates. A reference artifact is valid without the full authored template. If the source is inaccessible or materially changed since review, surface the gap and pause dependent work until it is resolved; do not infer readiness from the link or status alone. Read `.shape/workflow-templates/specification-reference-template.md` for reference and revision rules.
+When a feature is resolved, read its Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence. Check relevant supporting references. Surface gaps before recommending dependent work.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
 Use this skill when the user wants to understand what Shape can do in this repository, which operations are available in the current stage, or what the valid next actions are.
@@ -49,8 +51,9 @@ Call out the currently most relevant operations based on the best available stat
 
 Examples:
 - no feature context yet: emphasize `initiate feature`, `pick up feature`, and `show status`
-- feature exists but Product Specification is still `draft`: emphasize `create product specification`
-- Product Specification is `approved` and Technical Specification is missing or `draft`: emphasize `create technical specification`
+- missing or conflicting required inputs: identify the gap before suggesting dependent operations
+- selected specifications: offer creation for the first draft in Product then Technical order, skipping explicit omissions
+- draft plan with all selected specifications ready or both omitted: emphasize `plan implementation`
 - implementation is active: emphasize the implementation skill most likely needed next rather than dumping the full list first
 
 Keep the result concise and easy to scan.
@@ -66,7 +69,7 @@ The goal is orientation and workflow discoverability, not exhaustive theory.
 ## Artifact Rules
 This skill may read:
 - `.shape/config.json` for the repository-declared Shape skill inventory and local artifact conventions
-- `01-product-specification.md`, `02-technical-specification.md`, and `03-implementation-plan.md` for relevance cues when an active feature is available
+- the plan and selected inputs for relevance cues when an active feature is available
 
 This skill must not:
 - create or modify any Shape artifact
