@@ -13,7 +13,7 @@ Use the plan's objective, acceptance criteria and supporting references together
 For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
-Use this skill when the user wants to close an `approved` Iteration whose tasks are completed, confirm that the iteration objective was actually met, or transition the Iteration to `done` in the Implementation Plan after its approved batches have been committed where needed.
+Use this skill when the user wants to close an `approved` Iteration whose tasks are completed, confirm that the iteration objective was actually met, or transition the Iteration to `done` in the Implementation Plan after its accepted changes have been committed.
 
 Typical triggers:
 - “finish iteration”
@@ -39,15 +39,15 @@ Before finishing an Iteration:
 - identify the selected Iteration, defaulting to the approved Iteration with completed tasks when the context is clear
 - verify that the Iteration is currently `approved`
 - verify that the Iteration tasks are completed
-- verify that any approved batches for the Iteration that should be committed have already been committed, subject to the final-batch procedure below
+- verify that accepted changes are committed, subject to the exception for the final tasks below
 - inspect whether the iteration objective appears satisfied
 
 This skill should close only validated Iterations.
 If the Iteration is still `draft`, if tasks remain open, or if approved work that should be committed is still uncommitted, surface that clearly instead of marking the Iteration `done`.
 
-### Closure with the final batch
+### Closure with the final tasks
 
-When the user explicitly approves closure and the final approved batch is the only pending checkpoint, validate the Iteration and verify that all its tasks are complete. If both codebase and Shape changes remain, use the `implement batch` commit proposal for both. Propose the codebase commit first and the Shape commit second, with closure listed in the Shape commit's scope. Wait for the codebase commit to succeed before marking the Iteration `done`. The Shape commit then records the final batch's artifact updates and Iteration closure together. When the final batch is already committed and only closure changes remain, propose a single commit with a subject that identifies the Shape artifact change. Use `shape:` when it fits repository conventions.
+When the user explicitly approves closure and the accepted implementation of the final tasks is the only pending checkpoint, validate the Iteration and verify that all its tasks are complete. If both codebase and Shape changes remain, use the `implement tasks` commit proposal for both. Propose the codebase commit first and the Shape commit second, with closure listed in the Shape commit's scope. Wait for the codebase commit to succeed before marking the Iteration `done`. The Shape commit then records the final task updates and Iteration closure together. When the implementation is already committed and only closure changes remain, propose a single commit with a subject that identifies the Shape artifact change. Use `shape:` when it fits repository conventions.
 
 ## Behavior
 Validate the selected iteration against its intended objective and task completion state.
@@ -65,14 +65,14 @@ If iteration completion changes what future work should focus on:
 - refresh `## Relevant Files` to keep fresh-session pickup useful
 - keep the section selective and forward-looking rather than historical
 
-The agent may help validate and update the plan. The final-batch procedure still requires explicit approval of closure and a successful codebase commit before the Iteration status changes.
+The agent may help validate and update the plan. Closure with the final tasks still requires explicit approval of closure and a successful codebase commit before the Iteration status changes.
 
 ## Workflow Boundary Rules
 
 - If explicit approval is still missing, YOU MUST pause for the user's review before changing an Iteration from `approved` to `done`.
 - YOU MUST NOT mark an Iteration `done` unless the user explicitly approves closing that Iteration.
 - Review the accepted Iteration closure diff. When commit consent is still needed, YOU MUST report the new status and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
-- Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes, including consent already given for the final-batch proposal. Approval of the status change alone leaves commit consent pending.
+- Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes, including consent already given for the proposal covering the final tasks. Approval of the status change alone leaves commit consent pending.
 - After the commit boundary is resolved, YOU MUST ask whether to proceed to the next Shape workflow step.
 - YOU MUST NOT proceed to planning the next Iteration, finishing the feature, or any other next Shape workflow step unless the user explicitly approves proceeding.
 
@@ -86,7 +86,7 @@ Work against these sections:
 - `## Notes`
 
 Apply these rules:
-- Iteration completion requires completed tasks and committed approved batches, with the final batch's Shape changes allowed in the closure commit as described above
+- Iteration completion requires accepted tasks and committed changes, subject to the closure procedure above
 - the Iteration status in `## Iterations` should change from `approved` to `done` only after validated completion
 - the corresponding Iteration line in `## Execution Order` should already reflect completed tasks before closure
 - `## Relevant Files` may be pruned or refreshed when iteration completion changes what is useful for subsequent iterations
@@ -100,7 +100,7 @@ This skill may:
 This skill must not:
 - mark an Iteration `done` while tasks are still open
 - close an Iteration that has not yet reached `approved`
-- close an Iteration with uncommitted approved batch work outside the final-batch procedure above
+- close an Iteration with uncommitted changes outside the closure procedure above
 - use iteration closure to hide incomplete work
 - mark the whole implementation done unless all Iterations are `done`
 

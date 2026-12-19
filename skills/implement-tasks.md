@@ -1,0 +1,107 @@
+# implement tasks
+
+## Purpose
+Implement one or more tasks the user selects from an approved Iteration. Keep the same scope through review, revision, explicit acceptance and commit.
+
+## Artifact resolution and compatibility
+Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
+
+Read the resolved Implementation Plan first. Under `## Specification Inputs`, each entry must link to the configured local file or say `omitted`. Older plans without this section require both specifications. Report missing required files, incomplete entries and conflicts between choices and files. Never infer omission from absence.
+
+Use the plan's objective, acceptance criteria and supporting references together with the selected approved specifications and their approved updates. Pause dependent work if required inputs are missing, inaccessible, inconsistent or still awaiting approval.
+
+For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
+
+## When to Use
+Use this skill to implement selected tasks or continue review, revision, approval or commit handling for the current implementation.
+
+Typical triggers:
+- “Implement the next task.”
+- “Implement tasks 2 and 3.”
+- “Implement the remaining tasks in the current Iteration.”
+- “Revise the current implementation based on review findings.”
+
+## Inputs
+- Active feature, approved Implementation Plan and approved Iteration
+- The user's task selection and execution constraints
+- For revisions, the current changes, selected tasks and relevant review findings
+- Repository guidance and applicable validation commands
+
+## Preconditions
+- Resolve the plan and match the Iteration and task numbers to `## Execution Order`. Use explicit numbers when present, otherwise count tasks from one within the Iteration, including completed tasks.
+- For “next”, use the first unchecked task in plan order. For “remaining”, use all unchecked tasks in the current Iteration. For explicit numbers, use exactly those tasks.
+- Check for work awaiting review, revision, acceptance or commit before starting new tasks. Resume unfinished work within its scope. If all tasks are complete and committed, offer `finish iteration`.
+- If the selection is ambiguous, includes completed or unknown tasks, or has unmet dependencies, explain the issue and clarify the scope. Never silently choose, drop, reorder or add tasks.
+- An unambiguous instruction to implement the selected tasks authorizes execution. Planning approval alone does not.
+
+## Task selection
+When asking the user to select tasks, show the available tasks with their numbers. YOU MUST display this exact sentence before the final question:
+
+> You can select one or more tasks to implement and review together.
+
+Ask which tasks to implement. Keep the selection small enough for a focused review. All selected tasks share one implementation, review, revision, acceptance and commit cycle.
+
+## Behavior
+- Implement only the selected tasks. Follow repository guidance, run relevant checks and report results and limitations.
+- Surface issues outside scope. Suggest an appropriate specification or plan update without starting it.
+- Update `## Relevant Files` and `## Important Decisions` as needed for subsequent work. Keep task checkboxes unchanged until acceptance.
+- Provide the Implementation Summary and pause for user review. Explain the task-to-diff mapping, decisions and risks when useful.
+- On revision, recover the original scope from the plan, changes and supplied context. Clarify any uncertainty before editing. Address applicable findings, repeat relevant checks and refresh the summary. Never treat a review result as acceptance.
+
+### Implementation Summary
+
+End the implementation report with a short, copyable `## Implementation Summary` for a fresh session. List the outcomes, name the implemented task numbers, Iteration and plan, and state whether the implementation is awaiting review or under revision.
+
+Keep the approval question separate. When ready, ask “Do you approve the implementation of the selected tasks?”
+
+### Acceptance
+
+Only after explicit approval, check the selected tasks in `## Execution Order`. Report the work as approved but awaiting commit until the required commits succeed. Leave plan and Iteration statuses unchanged unless a separate closure is explicitly approved and validated.
+
+### Commit proposal and execution
+
+Use the configured feature root and resolved feature folder paths to identify Shape artifacts. Files inside Shape feature folders are Shape artifacts. All other files are non-Shape changes, including code, tests, configuration, and documentation outside those folders.
+
+- After marking approved tasks done, review the scoped diff. If commit consent is still needed, YOU MUST report the task changes and propose the commit subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
+- If the approved scope contains both kinds of changes, YOU MUST keep two commits in the sequence. When proposing them, list the codebase commit first and the Shape artifact commit second, with a subject and scope for each. One consent question covers both in that order. If only one kind of change remains to commit, propose one commit.
+- The Shape commit subject MUST identify the Shape artifact changes. Use `shape:` when it fits the repository's commit conventions.
+- YOU MUST NOT commit merely because the user accepted the implementation
+- If the user already explicitly authorized the scoped commit or commits, proceed and report the result.
+- Inspect what will enter each commit. Keep both commits scoped to the approved changes and surface any unrelated staged or unstaged changes before committing. Preserve those unrelated changes.
+- If both commits are needed, the user also explicitly approves closing the Iteration, and the final tasks are its only pending checkpoint, include closure in the Shape commit's proposed scope. Validate closure using `finish iteration`. After the codebase commit succeeds, mark the Iteration `done` and include that change with the final task updates in the Shape commit.
+- If either commit fails, report what succeeded and what remains. If the codebase commit succeeded, retain it and resume from the pending Shape commit. Report the implementation as `committed` only when all required commits have succeeded.
+
+## Workflow Boundary Rules
+- YOU MUST pause for review after implementation and each revision.
+- YOU MUST NOT check tasks without explicit user acceptance or commit without explicit consent for the current changes.
+- Resolve the commit boundary before starting any further tasks or workflow operation, subject to the explicitly authorized Iteration closure above. The user may commit directly or ask the agent to commit.
+- Ask whether to proceed after the checkpoint. Never start the next operation without explicit authorization.
+
+## Artifact Rules
+- Keep the scope tied to individual tasks in `## Execution Order`. Do not introduce a separate plan entry for the selection.
+- Keep `## Relevant Files` selective and record material implementation decisions in `## Important Decisions`.
+- The Implementation Plan remains `approved` until every Iteration is `done` and the user approves Feature completion.
+
+## Outputs
+- Scoped code changes, relevant plan updates, checks and an Implementation Summary
+- Explicit current state and, after acceptance, a commit proposal or completed commit report as applicable
+
+## Completion Signals
+The user has accepted the implementation, the selected tasks are checked and all required commits have succeeded.
+
+## Guardrails
+- Keep revisions within the authorized scope. Separate any request to expand it from the current review.
+- Never infer acceptance from implementation, passing checks or the absence of review findings.
+- Do not treat accepted but uncommitted changes as completed work.
+
+## Likely Next Step
+- Continue review or revision of the same tasks until acceptance, then resolve the commit checkpoint.
+- After commit, offer the remaining tasks using the task selection guidance above, or `finish iteration` if all tasks are complete.
+
+## Follow-up Questions
+
+- When a follow-up is needed, end the reply with one question in its own paragraph after the summary, findings, checks, links, and any **Commits** block and adjustment hint.
+- When reporting completed commits for the current operation, YOU MUST put a **Commits** block at the end of the summary. List each commit's short hash and exact, unabridged Git subject in creation order.
+- Include a passive hint only for commits the user authorized before seeing their exact subjects. Put “The commit message can be adjusted if needed.” directly beneath the eligible entry, or put “Either commit message can be adjusted if needed.” beneath the list when both commits qualify. Omit the hint for commits whose subjects the user saw before consenting.
+- Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.
+- If the answer requires a choice or missing detail, give context first and ask directly for the input. End with the result when no input is needed and there is no concrete next action to offer.

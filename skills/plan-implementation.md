@@ -49,8 +49,7 @@ Helpful but optional:
 This skill should reinforce Shape’s execution discipline:
 - each new iteration should normally begin in a fresh agent session
 - fresh execution sessions should normally begin with `pick up feature` unless the active feature is already unambiguous
-- execution will later proceed through Iterations and batches selected by the user
-- approved batches may be committed within `implement batch`, but only on explicit instruction from the user before the next batch begins
+- the user selects one or more tasks for implementation after Iteration planning
 
 The agent may propose Iterations and execution order, but should not silently decide implementation strategy where the user needs to choose trade-offs or sequencing.
 
@@ -86,7 +85,6 @@ Apply these rules:
 - initial Iterations created by this skill should start in `draft`
 - `## Execution Order` should establish Iteration ordering, but implementation tasks must remain empty until `plan iteration`
 - `## Relevant Files` should stay selective and useful for fresh-session pickup rather than becoming a full file inventory
-- no explicit batch representation should be added to the document
 
 This skill may:
 - create or refine `## Objective`
@@ -97,7 +95,6 @@ This skill may:
 
 This skill must not:
 - start approving or completing Iterations
-- treat batch boundaries as document structure
 - rewrite the Product Specification or Technical Specification as part of implementation kickoff
 - mark the plan `done`
 
@@ -122,7 +119,7 @@ This skill is complete when:
 
 ## Guardrails
 - Do not start planning implementation from draft upstream artifacts
-- Do not collapse Iteration approval into immediate batch execution
+- Do not collapse Iteration approval into immediate task execution
 - Do not add implementation tasks so early that iteration boundaries become unclear
 - Do not turn `## Relevant Files` into a historical changelog or full repository inventory
 - Do not mark the plan `done` merely because the initial plan now exists

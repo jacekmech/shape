@@ -1,7 +1,7 @@
 # review code
 
 ## Purpose
-Perform a code review of the current working-tree changes for a completed implementation batch, using its Batch Summary and defining Iteration as context, and report actionable issues without modifying code or workflow state.
+Perform a code review of the current working-tree changes for the selected tasks, using the Implementation Summary and defining Iteration as context, and report actionable issues without modifying code or workflow state.
 
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
@@ -13,19 +13,19 @@ Use the plan's objective, acceptance criteria and supporting references together
 For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report incomplete review context.
 
 ## When to Use
-Use this skill when the user asks for a code review, asks to inspect the current changes or working tree, or provides a Batch Summary from `implement batch` for independent assessment.
+Use this skill when the user asks for a code review, asks to inspect the current changes or working tree, or provides an Implementation Summary from `implement tasks` for independent assessment.
 
 Typical triggers:
 - “review the code”
 - “code review”
 - “review these changes”
 - “inspect the working tree”
-- a pasted `## Batch Summary`
+- a pasted `## Implementation Summary`
 
 ## Inputs
 Expected inputs:
-- the Batch Summary from `implement batch`, including implemented task numbers and its Iteration/Implementation Plan reference
-- the repository working tree containing the batch changes
+- the Implementation Summary from `implement tasks`, including implemented task numbers and its Iteration/Implementation Plan reference
+- the repository working tree containing the implementation changes
 
 Helpful but optional:
 - an explicit diff range or base commit
@@ -34,17 +34,17 @@ Helpful but optional:
 
 ## Preconditions
 Before reviewing:
-- read the supplied Batch Summary and resolve its referenced Iteration and Implementation Plan
+- read the supplied Implementation Summary and resolve its referenced Iteration and Implementation Plan
 - inspect the implemented task definitions in `## Execution Order`
 - inspect the working-tree diff and any relevant surrounding code
-- identify unrelated changes or an incomplete diff boundary before drawing conclusions about the batch
+- identify unrelated changes or an incomplete diff boundary before drawing conclusions about the implementation
 
-If the Batch Summary, referenced plan, or reviewable diff is unavailable, state the missing context and ask for it. Do not silently substitute a different scope.
+If the Implementation Summary, referenced plan, or reviewable diff is unavailable, state the missing context and ask for it. Do not silently substitute a different scope.
 
 ## Behavior
-Review the selected batch against its stated tasks, iteration intent, repository guidance, and relevant behavior in the surrounding code. Prioritize defects that are introduced by the reviewed changes and that have a concrete impact.
+Review the implementation against the selected tasks, iteration intent, repository guidance, and relevant behavior in the surrounding code. Prioritize defects that are introduced by the reviewed changes and that have a concrete impact.
 
-Run relevant existing checks when they help substantiate the review. Report a failed check as a finding only when its failure is attributable to the reviewed batch.
+Run relevant existing checks when they help substantiate the review. Report a failed check as a finding only when its failure is attributable to the reviewed changes.
 
 Use these priorities:
 - `P1`: a correctness, security, data-loss, or availability defect that should block acceptance
@@ -55,22 +55,22 @@ For every finding:
 - report it as a bullet whose first text is the priority in brackets, for example: `- [P1] Rejects valid requests when ...`
 - include a precise file and line reference when one exists
 - explain the triggering condition and concrete impact
-- keep the finding limited to an actionable issue introduced by, or materially exposed in, the reviewed batch
+- keep the finding limited to an actionable issue introduced by, or materially exposed in, the reviewed changes
 
-Do not report praise, general summaries, hypothetical concerns without evidence, style preferences without a material effect, or issues that predate the batch unless the user asks for a broader review.
+Do not report praise, general summaries, hypothetical concerns without evidence, style preferences without a material effect, or issues that predate the implementation unless the user asks for a broader review.
 
 ## Workflow Boundary Rules
 
 - YOU MUST treat this as a read-only assessment.
 - YOU MUST NOT modify code, workflow artifacts, task checkboxes, statuses, or workspace state.
-- YOU MUST NOT approve the batch, mark tasks done, create a commit, or advance the workflow.
+- YOU MUST NOT approve the implementation, mark tasks done, create a commit, or advance the workflow.
 - YOU MUST NOT treat an absence of findings as approval from the user.
-- YOU MUST surface an unclear or contaminated review boundary rather than attributing unrelated changes to the selected batch.
+- YOU MUST surface an unclear or contaminated review boundary rather than attributing unrelated changes to the selected tasks.
 
-This skill provides an independent assessment. The user decides whether to request revisions, approve the batch, or authorize commits.
+This skill provides an independent assessment. The user decides whether to request revisions, approve the implementation, or authorize commits.
 
 ## Artifact Rules
-Read the Implementation Plan referenced by the Batch Summary, especially:
+Read the Implementation Plan referenced by the Implementation Summary, especially:
 - `## Specification Inputs` when present and `## Objective`
 - `## Iterations`
 - `## Execution Order`
@@ -90,7 +90,7 @@ This skill should produce:
 
 ## Completion Signals
 This skill is complete when:
-- the review scope is grounded in the Batch Summary, referenced tasks, and available diff
+- the review scope is grounded in the Implementation Summary, referenced tasks, and available diff
 - each reported issue has an appropriate priority, location, trigger, and impact
 - no findings are reported when no actionable issue is supported by the evidence
 - no code, artifact, approval, or commit state was changed
@@ -104,8 +104,8 @@ This skill is complete when:
 
 ## Likely Next Step
 Usually suggest:
-- address reported findings through the same `implement batch` revision loop
-- if no issues are found, let the user decide whether to approve the batch
+- address reported findings through the same `implement tasks` revision loop
+- if no issues are found, let the user decide whether to approve the implementation
 
 Do not proceed to revision, approval, commit, or another Shape workflow step without explicit instruction from the user. End a completed review with the findings or outcome when no input is needed. If review context is missing, ask for the specific missing item on the last line.
 

@@ -82,8 +82,8 @@ Examples:
 - selected Technical Specification still in draft and Product approved or omitted → `create technical specification`
 - draft plan with all selected specifications approved or both omitted → `plan implementation`
 - plan is `approved` and next Iteration is still `draft` → `plan iteration`
-- Iteration is `approved` and waiting for execution selection → `implement batch`
-- Iteration is `approved` and active work is awaiting review, approval handling, revision, or commit → use `review code` for an independent assessment when wanted, otherwise continue `implement batch`
+- Iteration is `approved` and waiting for execution selection → `implement tasks`
+- Iteration is `approved` and active work is awaiting review, approval handling, revision, or commit → use `review code` for an independent assessment when wanted, otherwise continue `implement tasks`
 - Iteration is `approved` with all tasks done and committed → `finish iteration`
 - all Iterations are `done` and plan nearly complete → `finish feature`
 - Implementation Plan is `done` → treat the feature as completed unless the user explicitly wants to inspect completed work
@@ -117,6 +117,10 @@ This skill is complete when:
 - YOU MUST NOT start the next workflow step without explicit approval
 
 ## Follow-up Questions
+
+- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+
+> You can select one or more tasks to implement and review together.
 
 - When a follow-up is needed, put one question in its own final paragraph after any summary, findings, checks, or links. Do the same when pausing for input.
 - Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.

@@ -69,7 +69,7 @@ The agent may propose execution reshaping, but should not silently decide how to
 - Review the accepted Implementation Plan update diff. When commit consent is still needed, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
 - Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes. Approval of the changes alone leaves commit consent pending.
 - After the commit boundary is resolved, YOU MUST ask whether to proceed to the next Shape workflow step.
-- YOU MUST NOT proceed to Iteration approval, batch implementation, or any other next Shape workflow step unless the user explicitly approves proceeding.
+- YOU MUST NOT proceed to Iteration approval, task implementation, or any other next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Artifact Rules
 Update only the Implementation Plan in `03-implementation-plan.md`.

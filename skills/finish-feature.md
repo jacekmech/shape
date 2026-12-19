@@ -39,7 +39,7 @@ Before finishing implementation:
 - verify that Iteration validation is complete
 - verify that the Implementation Plan reflects full execution progress
 - check selected specifications for unresolved draft Updates and verify the delivered result against the plan and its supporting information
-- confirm there is no remaining open batch, review, approval, or commit boundary blocking completion
+- confirm there is no remaining open implementation, review, approval, or commit boundary blocking completion
 - inspect whether repository state is clean enough to treat completion as an actual repository checkpoint
 
 This skill should conclude implementation only when the feature is actually implemented in code and the plan reflects that state.
@@ -124,7 +124,7 @@ This skill is complete when:
 
 ## Guardrails
 - YOU MUST NOT mark implementation done with unfinished Iterations
-- YOU MUST NOT ignore unresolved batch, review, approval, or commit boundaries
+- YOU MUST NOT ignore unresolved implementation, review, approval, or commit boundaries
 - YOU MUST NOT use finalization to paper over inaccurate plan state
 - YOU MUST NOT confuse “mostly complete” with `done`
 - YOU MUST NOT end without stating whether implementation is truly complete

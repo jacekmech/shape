@@ -13,7 +13,7 @@ Use the plan's objective, acceptance criteria and supporting references together
 For a reference, read the source identified by `## Source` and any approved revision updates. Follow `.shape/workflow-templates/specification-reference-template.md` for source drift and supplements. If the reviewed revision is unavailable, report the gap and pause dependent work.
 
 ## When to Use
-Use this skill when the user wants to refine a `draft` Iteration for execution, break one iteration into implementation tasks, or make the next Iteration `approved` for a small batch selected by the user.
+Use this skill when the user wants to refine a `draft` Iteration for execution, break one iteration into implementation tasks, or make the next Iteration `approved` for the user to select tasks.
 
 Typical triggers:
 - “plan iteration”
@@ -29,7 +29,7 @@ Expected inputs:
 - selected Iteration, or permission to default to the next unfinished Iteration
 
 Helpful but optional:
-- specific constraints on batch size or execution order
+- constraints on review size or execution order
 - known code areas likely to be touched first
 - recent implementation learnings that affect task breakdown
 
@@ -58,11 +58,11 @@ Plan the scope with the user:
 - default to the next unfinished Iteration unless the user chose a different one
 - propose a task breakdown the user can adjust
 - propose any `## Important Decisions` additions the user should approve before execution
-- keep task batches implicitly selectable later rather than embedding batch definitions in the plan
+- give tasks stable numbers within the Iteration so the user can select them individually or together
 
 This skill should reinforce Shape’s execution discipline:
 - each new iteration should normally begin in a fresh agent session
-- the next likely step after iteration preparation is selecting a small execution batch
+- the next likely step after iteration preparation is selecting one or more tasks
 - approved planning transitions the selected Iteration from `draft` to `approved`
 - Implementation Plan status does not change merely because an Iteration was approved
 
@@ -78,7 +78,7 @@ It must not proceed to implementation without explicit approval.
 - Review the accepted iteration-planning diff. When commit consent is still needed, YOU MUST report the new status and propose each commit with its subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
 - Create and report the scoped commit or commits only when the user explicitly authorizes committing the current changes. Approval of the status change alone leaves commit consent pending.
 - After the commit boundary is resolved, YOU MUST ask whether to proceed to the next Shape workflow step.
-- YOU MUST NOT proceed to `implement batch` or any other next Shape workflow step unless the user explicitly approves proceeding.
+- YOU MUST NOT proceed to `implement tasks` or any other next Shape workflow step unless the user explicitly approves proceeding.
 
 ## Artifact Rules
 Update only the Implementation Plan in `03-implementation-plan.md`.
@@ -94,7 +94,6 @@ Apply these rules:
 - Iteration status is maintained explicitly in `## Iterations`
 - tasks belong under the selected Iteration in `## Execution Order`
 - tasks are appended continuously during execution planning
-- batches are not explicitly represented in the document
 - `## Relevant Files` may be refreshed to support fresh-session pickup for the prepared iteration
 - `## Iterations` should remain the high-level structure and should not be replaced by task detail
 
@@ -110,7 +109,7 @@ This skill may:
 This skill must not:
 - mark tasks or Iterations done
 - move an Iteration to `done`
-- embed explicit batch structures in the plan
+- preselect tasks for execution
 - prepare multiple Iterations at once
 - let the task list grow so large that the iteration stops fitting a focused session
 - record unapproved planning decisions as if they were already accepted
@@ -129,7 +128,7 @@ This skill should produce:
 This skill is complete when:
 - one selected `draft` Iteration has a bounded, execution-ready task list for its iteration
 - that selected Iteration is clearly in `approved` state after approval
-- task granularity supports later small-batch selection and focused review
+- individual tasks support focused code review
 - the iteration still fits practical agent context limits
 - the approved planning state is clear enough to serve as a repository checkpoint before implementation begins
 - the accepted checkpoint is clear enough that the agent can propose a commit cleanly
@@ -138,20 +137,20 @@ This skill is complete when:
 ## Guardrails
 - Do not refine an iteration so broadly that it no longer fits a fresh focused session
 - Do not treat task drafting as task completion
-- Do not add explicit batch representation to the document
 - Do not reorder major execution structure without surfacing that to the user
-- Do not stop at task creation alone; orient the user toward the next batch-selection step
 - YOU MUST NOT proceed to the next workflow step without explicit approval
 
 ## Likely Next Step
 Usually suggest:
 - continue `plan iteration` if the breakdown is still too broad or unclear
-- `implement batch` after the user selects a small subset of tasks
-- `update implementation plan` if the plan no longer matches effective upstream changes
-
-Prefer `implement batch` once the Iteration has a clear, small, reviewable starting batch, the commit boundary is resolved, and the user explicitly approves proceeding.
+- `implement tasks` once planning is approved and committed and the user explicitly authorizes execution
+- `update implementation plan` if the plan no longer reflects the accepted inputs
 
 ## Follow-up Questions
+
+- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+
+> You can select one or more tasks to implement and review together.
 
 - When a follow-up is needed, end the reply with one question in its own paragraph after the summary, findings, checks, links, and any **Commits** block and adjustment hint.
 - When reporting completed commits for the current operation, YOU MUST put a **Commits** block at the end of the summary. List each commit's short hash and exact, unabridged Git subject in creation order.

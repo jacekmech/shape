@@ -232,7 +232,8 @@ Whenever any skill asks the developer to select the next Task or Tasks, it **mus
 
 > You can select one or more tasks to implement and review together.
 
-- Resolve selection against Execution Order in the approved Iteration. Support instructions such as “Implement the next task”, “Implement tasks 2 and 3” and “Implement the remaining tasks in this Iteration”.
+- Resolve selection against Execution Order in the approved Iteration. Use stable Task numbers. For unnumbered plans, count from one within the Iteration, including checked Tasks.
+- “Next” means the first unchecked Task. “Remaining” means all unchecked Tasks in that Iteration. Explicit numbers select exactly those Tasks.
 - An unambiguous instruction to implement specific Tasks authorizes that scope. Clarify ambiguity, unmet dependencies or conflicts before acting. Never choose, reorder or expand the work on the developer's behalf.
 - Keep the work small enough for a focused review. All selected Tasks share implementation, review, revision, acceptance and commit. Record progress on the individual Tasks.
 

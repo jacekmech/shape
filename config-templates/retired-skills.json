@@ -4,5 +4,6 @@
   "create-technical-concept",
   "update-technical-concept",
   "plan-slice",
-  "finish-slice"
+  "finish-slice",
+  "implement-batch"
 ]

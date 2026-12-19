@@ -47,7 +47,7 @@ When an Implementation Plan exists, inspect where practical:
 - feature-level execution structure through Iterations
 - whether Iterations exist
 - per-Iteration status where available: `draft | approved | done`
-- iteration-level execution through task completion and batch state
+- iteration-level execution through task checkboxes and any pending implementation, review or commit
 - whether unfinished Iterations remain
 - whether execution tasks exist
 - whether the feature is completed because the Implementation Plan is `done`
@@ -74,12 +74,10 @@ Examples:
 - selected Technical Specification still in draft and Product approved or omitted → `create technical specification`
 - draft plan with all selected specifications approved or both omitted → `plan implementation`
 - plan is `approved` and next Iteration still `draft` → `plan iteration`
-- Iteration `approved` and ready for coding → `implement batch`
-- Iteration `approved` with implemented but unapproved work → `review code` for an independent assessment, or continue `implement batch` for review and approval handling
-- Iteration `approved` with approved but uncommitted work → continue `implement batch` if the user wants to commit that approved batch
+- Iteration `approved` and ready for coding → `implement tasks`
+- Iteration `approved` with implemented but unapproved work → `review code` for an independent assessment, or continue `implement tasks` for review and approval handling
+- Iteration `approved` with approved but uncommitted work → continue `implement tasks` if the user wants to commit those changes
 - Iteration `approved` with all tasks done and committed → `finish iteration`
-- code appears implemented for a selected batch but not yet validated → `review code` when an independent assessment is wanted, otherwise continue `implement batch`
-- approved batch appears uncommitted → continue `implement batch` if commit is desired
 - all Iterations `done` but plan not closed → `finish feature`
 - Implementation Plan is `done` and no further change flow is requested → `initiate feature` or explicit update flow on the completed feature
 
@@ -112,6 +110,10 @@ This skill is complete when the user can answer all of the following quickly:
 - YOU MUST NOT proceed to the next workflow step without explicit approval
 
 ## Follow-up Questions
+
+- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+
+> You can select one or more tasks to implement and review together.
 
 - When a follow-up is needed, put one question in its own final paragraph after any summary, findings, checks, or links. Do the same when pausing for input.
 - Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.

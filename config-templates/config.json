@@ -20,7 +20,7 @@
       "plan-implementation",
       "update-implementation-plan",
       "plan-iteration",
-      "implement-batch",
+      "implement-tasks",
       "review-code",
       "finish-iteration",
       "finish-feature"

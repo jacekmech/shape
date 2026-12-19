@@ -15,8 +15,8 @@ skills_dir() {
         opencode) echo '.opencode/skills';;
     esac
 }
-assert_specification_inputs() {
-    local target="$1" agent="$2" native plan snippet skill
+assert_installed_workflow() {
+    local target="$1" agent="$2" native plan snippet skill inventory
     native="$target/$(skills_dir "$agent")"
     plan="$target/.shape/workflow-templates/implementation-plan-template.md"
     snippet="$target/.shape/generated/$agent-shape-snippet.md"
@@ -28,6 +28,17 @@ assert_specification_inputs() {
     assert_contains "$plan" '**Technical Specification:**'
     assert_contains "$snippet" '## Specification Inputs'
     assert_contains "$snippet" '`omitted`'
+    assert_contains "$snippet" '6. implement tasks'
+    local guidance='You can select one or more tasks to implement and review together.'
+    grep -Fxq "> $guidance" "$snippet" || fail "Missing task selection guidance in $snippet"
+    for skill in plan-iteration implement-tasks pick-up-feature show-status show-capabilities; do
+        grep -Fxq "> $guidance" "$native/$skill/SKILL.md" || fail "Missing task selection guidance in $skill"
+    done
+    [[ ! -e "$native/implement-batch" ]] || fail 'Obsolete implementation skill remains'
+    for inventory in "$target/.shape/config.json" "$target/.shape/installations/$agent.json"; do
+        assert_contains "$inventory" '"implement-tasks"'
+        if grep -Fq '"implement-batch"' "$inventory"; then fail "Retired skill in $inventory"; fi
+    done
     for skill in "$ROOT"/skills/*.md; do
         skill="${skill##*/}"
         case "$skill" in README.md|skill-generation-prompt.md) continue ;; esac
@@ -90,7 +101,7 @@ for agent in codex claude gemini opencode; do
         grep -Eq "^name: \"?$(basename "$skill")\"?$" "$skill/SKILL.md" || fail 'Skill metadata name does not match its directory'
     done
     [[ -f "$target/.shape/workflow-templates/specification-reference-template.md" ]] || fail 'Missing reference template'
-    assert_specification_inputs "$target" "$agent"
+    assert_installed_workflow "$target" "$agent"
     if bash "$ROOT/bin/install-$agent.sh" "$ROOT" "$target" > "$TEST_ROOT/install.log" 2>&1; then fail 'Reinstall without overwrite succeeded'; fi
     cp -R "$target" "$target snapshot"
     install "$agent" "$target" --overwrite
@@ -101,7 +112,7 @@ for agent in codex claude gemini opencode; do
     seed_docs "$target"
     legacy_config "$target/.shape/config.json"
     native="$target/$(skills_dir "$agent")"
-    for skill in create-prd update-prd create-technical-concept update-technical-concept plan-slice finish-slice initiate-feature old-custom-shape-skill unrelated; do
+    for skill in create-prd update-prd create-technical-concept update-technical-concept plan-slice finish-slice initiate-feature implement-batch old-custom-shape-skill unrelated; do
         mkdir -p "$native/$skill"
         printf 'Original skill\n' > "$native/$skill/SKILL.md"
     done
@@ -140,7 +151,7 @@ JSON
     [[ ! -e "$target/.shape/workflow-templates/prd-template.md" ]] || fail 'Old template remains'
     cmp "$native/unrelated/SKILL.md" "$target snapshot/$(skills_dir "$agent")/unrelated/SKILL.md" || fail 'Unrelated skill modified'
     assert_contains "$native/initiate-feature/SKILL.md" 'Existing specifications'
-    assert_specification_inputs "$target" "$agent"
+    assert_installed_workflow "$target" "$agent"
     install "$agent" "$target" --overwrite
     assert_project_preserved "$target" "$target snapshot"
     echo "PASS: $agent fresh install, upgrade, preservation, obsolete removal, repeat install"
@@ -152,7 +163,7 @@ mkdir -p "$target/.shape"
 legacy_config "$target/.shape/config.json"
 for agent in codex claude gemini opencode; do
     native="$target/$(skills_dir "$agent")"
-    for skill in create-prd plan-slice; do
+    for skill in create-prd plan-slice implement-batch; do
         mkdir -p "$native/$skill"
         printf 'Old skill\n' > "$native/$skill/SKILL.md"
     done
@@ -162,6 +173,7 @@ for agent in codex claude gemini opencode; do
     native="$target/$(skills_dir "$agent")"
     [[ ! -e "$native/create-prd" && ! -e "$native/plan-slice" ]] || fail 'Sequential upgrade left retired skills'
     [[ -f "$target/.shape/installations/$agent.json" ]] || fail 'Missing per-agent inventory'
+    assert_installed_workflow "$target" "$agent"
 done
 [[ $(find "$target/.shape/generated" -type f | wc -l) -eq 4 ]] || fail 'Another agent snippet was removed'
 # A future removed skill survives only in this agent's installation inventory.

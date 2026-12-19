@@ -54,7 +54,7 @@ Examples:
 - missing or conflicting required inputs: identify the gap before suggesting dependent operations
 - selected specifications: offer creation for the first draft in Product then Technical order, skipping explicit omissions
 - draft plan with all selected specifications ready or both omitted: emphasize `plan implementation`
-- implementation is active: emphasize the implementation skill most likely needed next rather than dumping the full list first
+- approved Iteration with work remaining: offer `implement tasks` for one or more tasks, or resume the current review or revision first
 
 Keep the result concise and easy to scan.
 The goal is orientation and workflow discoverability, not exhaustive theory.
@@ -112,6 +112,10 @@ Usually suggest one of:
 Prefer the most workflow-relevant action over a generic inventory recap.
 
 ## Follow-up Questions
+
+- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+
+> You can select one or more tasks to implement and review together.
 
 - When a follow-up is needed, put one question in its own final paragraph after any summary, findings, checks, or links. Do the same when pausing for input.
 - Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.

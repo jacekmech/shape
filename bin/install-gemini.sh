@@ -265,17 +265,20 @@ When working in this repository:
 - Treat each Shape operation as a separate boundary.
 - Do not move to the next Shape operation without explicit user approval.
 - Do not silently combine multiple Shape operations into one step.
-- Keep the commit boundary between Shape operations, with the final-batch closure procedure below.
+- Keep the commit boundary between Shape operations, subject to the exception for the final tasks below.
 - When the approved diff includes files both inside and outside configured Shape feature folders, YOU MUST propose the codebase commit first and the Shape artifact commit second, with one consent question for both. If the approved diff contains only one kind of change, propose one commit.
 - Each Shape artifact commit subject MUST identify the Shape changes. Use `shape:` where it fits repository conventions.
-- When the user explicitly approves closing the Iteration with its final batch, follow the final-batch procedure in `finish iteration`. Complete the closure checks and commit the codebase changes before marking the Iteration done. Record closure in the final batch's Shape commit.
+- When the user explicitly approves closing the Iteration with its final tasks, follow the closure procedure in `finish iteration`. Complete the closure checks and commit the codebase changes before marking the Iteration done. Record closure with the final task updates in the Shape commit.
 - At an accepted checkpoint, review the scoped diff. If you still need commit consent, YOU MUST report the change and propose the commit subject and scope in the same reply. End with one yes/no question asking whether to create the proposed commit or commits.
 - An explicit request to change a status authorizes that transition once its preconditions are met. It leaves commit consent pending unless the user also explicitly asks you to commit the scoped changes. If they already did, proceed with the authorized commit without asking again.
 - When reporting completed commits for the current operation, YOU MUST put a **Commits** block at the end of the summary. List each commit's short hash and exact, unabridged Git subject in creation order. Put any follow-up question in its own final paragraph after the block and any adjustment hint.
 - Include a passive hint only for commits the user authorized before seeing their exact subjects. Put “The commit message can be adjusted if needed.” directly beneath the eligible entry, or put “Either commit message can be adjusted if needed.” beneath the list when both commits qualify. Omit the hint for commits whose subjects the user saw before consenting.
-- `implement batch` is the special exception: it may continue through review handoff, revision, approval handling, task completion updates, and optional commit, but only with explicit user approval and explicit commit instruction.
+- `implement tasks` covers the selected tasks through review, revision, acceptance and commit. Require explicit acceptance before checking tasks and explicit consent before committing.
 - Do not mark tasks done before explicit approval, and do not commit without explicit user instruction.
 - Never deviate from the workflow, e.g. by skipping a required step, combining two steps or implementing two iterations in one go.
+- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+
+> You can select one or more tasks to implement and review together.
 
 Default Shape step order:
 1. initiate feature
@@ -283,7 +286,7 @@ Default Shape step order:
 3. create technical specification (if selected)
 4. plan implementation
 5. plan iteration
-6. implement batch
+6. implement tasks
 7. finish iteration
 8. finish feature
 
