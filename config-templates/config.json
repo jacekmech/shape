@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "shapeVersion": "0.5",
+  "shapeVersion": "0.6",
   "featuresRoot": "docs/implementation",
   "artifacts": {
     "productSpecification": "01-product-specification.md",

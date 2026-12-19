@@ -7,6 +7,11 @@ trap 'rm -rf -- "$TEST_ROOT"' EXIT
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 assert_contains() { grep -Fq -- "$2" "$1" || fail "Missing '$2' in $1"; }
+
+shape_version=$(awk -F '"' '$2 == "shapeVersion" {print $4}' "$ROOT/config-templates/config.json")
+[[ "$shape_version" =~ ^[0-9]+[.][0-9]+$ ]] || fail 'Expected a two-component Shape version'
+version_field="\"shapeVersion\": \"$shape_version\""
+
 skills_dir() {
     case "$1" in
         codex) echo '.codex/skills';;
@@ -122,10 +127,10 @@ for agent in codex claude gemini opencode; do
     cmp "$ROOT/config-templates/config.json" "$config" || fail 'Fresh config does not retain standard two-space JSON formatting'
     inventory="$target/.shape/installations/$agent.json"
     grep -Fxq '  "skills": {' "$inventory" || fail 'Installation inventory is not indented'
-    assert_contains "$inventory" '"shapeVersion": "0.5"'
+    assert_contains "$inventory" "$version_field"
     assert_contains "$config" '"featuresRoot": "docs/implementation"'
     assert_contains "$config" '"version": 2'
-    assert_contains "$config" '"shapeVersion": "0.5"'
+    assert_contains "$config" "$version_field"
     assert_contains "$config" '"productSpecification": "01-product-specification.md"'
     native="$target/$(skills_dir "$agent")"
     [[ -f "$native/create-product-specification/SKILL.md" && -f "$native/plan-iteration/SKILL.md" && -f "$native/review-code/SKILL.md" ]] || fail 'Missing new skills'
@@ -156,8 +161,8 @@ for agent in codex claude gemini opencode; do
     install "$agent" "$target" --overwrite
     assert_project_preserved "$target" "$target snapshot"
     config="$target/.shape/config.json"
-    assert_contains "$config" '"shapeVersion": "0.5"'
-    assert_contains "$target/.shape/installations/$agent.json" '"shapeVersion": "0.5"'
+    assert_contains "$config" "$version_field"
+    assert_contains "$target/.shape/installations/$agent.json" "$version_field"
     assert_contains "$config" '"featuresRoot": "custom docs/features"'
     assert_contains "$config" '"productSpecification": "requirements.md"'
     assert_contains "$config" '"technicalSpecification": "design.md"'
