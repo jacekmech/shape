@@ -33,7 +33,9 @@ Helpful but optional:
 - relevant review feedback from an earlier pass
 
 ## Preconditions
-Start from the pasted summary and repository. No prior conversation or active workspace selection is needed.
+For independent review, YOU MUST use a fresh session with access to the same working tree. Start from the pasted summary and repository. No prior conversation or active workspace selection is needed.
+
+If you implemented the changes in this session, YOU MUST NOT present your own assessment as independent. You may help explain the diff. Direct the user to paste the Implementation Summary into a fresh session for independent review.
 
 - Resolve the first **Shape artifacts** path from the repository root as the Implementation Plan, even if absent from the diff. Check it against the configured root and plan filename. Never substitute a different active feature or a default filename.
 - Match the stated Iteration and task numbers to `## Execution Order`. For unnumbered tasks, count from one within the Iteration, including checked tasks. An unchecked task may be awaiting acceptance.
@@ -67,7 +69,7 @@ Do not report praise, general summaries, hypothetical concerns without evidence,
 - YOU MUST NOT treat an absence of findings as approval from the user.
 - YOU MUST surface an unclear or contaminated review boundary rather than attributing unrelated changes to the selected tasks.
 
-This skill provides an independent assessment. The user decides whether to request revisions, approve the implementation, or authorize commits.
+The user decides whether to request revisions, approve the implementation or authorize commits in the implementation session.
 
 ## Artifact Rules
 Read the Implementation Plan referenced by the Implementation Summary, especially:
@@ -103,14 +105,10 @@ This skill is complete when:
 - YOU MUST NOT modify the working tree as part of the review
 
 ## Likely Next Step
-Usually suggest:
-- address reported findings through the same `implement tasks` revision loop
-- if no issues are found, let the user decide whether to approve the implementation
 
-Do not proceed to revision, approval, commit, or another Shape workflow step without explicit instruction from the user. End a completed review with the findings or outcome when no input is needed. If review context is missing, ask for the specific missing item on the last line.
+Return findings to the user for consideration in the implementation session. Revisions stay within the same selected tasks under `implement tasks`.
 
 ## Follow-up Questions
 
-- When a follow-up is needed, put one question in its own final paragraph after any summary, findings, checks, or links. Do the same when pausing for input.
-- Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.
-- If the answer requires a choice or missing detail, give context first and ask directly for the input. End with the result when no input is needed and there is no concrete next action to offer.
+- If review context is missing, end with one question in its own paragraph asking for the specific missing information.
+- Otherwise end with the review result. YOU MUST NOT ask for implementation approval or commit consent as part of a read-only review.

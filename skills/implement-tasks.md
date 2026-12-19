@@ -46,6 +46,7 @@ Ask which tasks to implement. Keep the selection small enough for a focused revi
 - Surface issues outside scope. Suggest an appropriate specification or plan update without starting it.
 - Update `## Relevant Files` and `## Important Decisions` as needed for subsequent work. Keep task checkboxes unchanged until acceptance.
 - Provide the Implementation Summary and pause for user review. Explain the task-to-diff mapping, decisions and risks when useful.
+- For optional independent review, the user can paste the summary into a fresh session with access to the same working tree. YOU MUST NOT present same-session assistance as independent review.
 - On revision, recover the original scope from the plan, changes and supplied context. Clarify any uncertainty before editing. Address applicable findings, repeat relevant checks and refresh the summary. Never treat a review result as acceptance.
 
 ### Implementation Summary

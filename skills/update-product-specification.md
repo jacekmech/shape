@@ -1,7 +1,7 @@
 # update product specification
 
 ## Purpose
-Add a new Product Specification Specification Update or continue refining an existing draft update after the Product Specification baseline is already `approved` while preserving append-only change handling.
+Append an Update to the approved Product Specification or refine an existing draft Update. Preserve the baseline and all approved Updates.
 
 ## Artifact resolution and compatibility
 Read `.shape/config.json` before resolving artifacts. Filenames below are fresh-install defaults; use configured `featuresRoot` and `artifacts.productSpecification`, `artifacts.technicalSpecification`, and `artifacts.implementationPlan` values instead when present. Older configurations may use `prd` and `technicalConcept` keys. Existing `01-prd.md`, `02-tech-concept.md`, and “Slice Plan” headings remain valid; interpret them as Product Specification, Technical Specification, and Iteration without renaming files or rewriting existing documents solely for terminology.
@@ -70,8 +70,8 @@ Only mark the update `approved` when the user explicitly accepts it as effective
 
 - YOU MUST treat each Shape operation as a separate workflow boundary.
 - YOU MUST NOT skip a required step or combine multiple Shape operations into one step, even when they share a commit.
-- If explicit approval is still missing, YOU MUST pause for the user's review before changing a Product Specification Specification Update from `draft` to `approved`.
-- YOU MUST NOT mark a Product Specification Specification Update `approved` unless the user explicitly approves that transition.
+- If explicit approval is still missing, YOU MUST pause for the user's review before changing a Product Specification Update from `draft` to `approved`.
+- YOU MUST NOT mark a Product Specification Update `approved` unless the user explicitly approves that transition.
 - Combine an approved Update with accepted design or plan changes only after the user authorizes and accepts each propagation step. A draft may be committed as a draft but cannot drive propagation.
 - Combine related accepted artifact changes in one commit. Exclude anything still awaiting approval or validation. Never delay a checkpoint or ask extra questions just to combine changes.
 - YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
@@ -112,7 +112,7 @@ This skill must not:
 
 ## Outputs
 This skill should produce:
-- a new or refined Product Specification Specification Update under `## Updates`
+- a new or refined Product Specification Update under `## Updates`
 - an accurate update status of `draft` or `approved`
 - a short note on likely downstream implications when relevant
 - a repository state that is ready to be committed once the selected Product Specification update state is accepted

@@ -231,10 +231,12 @@ Task        [ ]   -- developer accepts the implementation ---------------> [x]
 
 Whenever any skill asks the developer to select the next Task or Tasks, it **must** display this exact sentence.
 
-> You can select one or more tasks to implement and review together.
+```text
+You can select one or more tasks to implement and review together.
+```
 
 - Resolve selection against Execution Order in the approved Iteration. Use stable Task numbers. For unnumbered plans, count from one within the Iteration, including checked Tasks.
-- “Next” means the first unchecked Task. “Remaining” means all unchecked Tasks in that Iteration. Explicit numbers select exactly those Tasks.
+- `Next` means the first unchecked Task. `Remaining` means all unchecked Tasks in that Iteration. Explicit numbers select exactly those Tasks.
 - An unambiguous instruction to implement specific Tasks authorizes that scope. Clarify ambiguity, unmet dependencies or conflicts before acting. Never choose, reorder or expand the work on the developer's behalf.
 - Keep the work small enough for a focused review. All selected Tasks share implementation, review, revision, acceptance and commit. Record progress on the individual Tasks.
 
@@ -245,7 +247,7 @@ Whenever any skill asks the developer to select the next Task or Tasks, it **mus
 - Update Relevant Files and Important Decisions as needed. Leave Task checkboxes unchanged until acceptance.
 - Provide the [Implementation Summary](#implementation-summary) and pause for developer review. Ask for approval separately from the copyable summary.
 - Support the developer's review with explanations of the diff, decisions and risks. Same-session assistance cannot provide an independent assessment.
-- On a request such as “Revise the current implementation based on review findings”, keep the same scope, address applicable findings, repeat relevant checks and refresh the summary.
+- On a request such as `Revise the current implementation based on review findings`, keep the same scope, address applicable findings, repeat relevant checks and refresh the summary.
 - Only after explicit developer acceptance, check the selected Tasks and report any pending commits. Resolve the [commit checkpoint](#commits) before starting more Tasks.
 
 ## Implementation Summary and independent review
@@ -257,7 +259,7 @@ Whenever any skill asks the developer to select the next Task or Tasks, it **mus
   - A short list of outcomes under **Implemented**.
   - One sentence naming the implemented Task numbers and their Iteration.
   - **Shape artifacts** listing the Implementation Plan first, even if unchanged, followed by every other Shape artifact modified during implementation.
-  - A sentence stating the current implementation and approval state, such as “The implementation is ready for review and approval” or “The implementation is approved and awaiting commit.”
+  - A sentence stating the current implementation and approval state, such as `The implementation is ready for review and approval` or `The implementation is approved and awaiting commit.`
 - Show each complete repository-root-relative path as literal text using the resolved root, folder and filename. Links may supplement it. Never abbreviate paths, use absolute paths or depend on conversation history.
 - Keep detailed checks, commentary and follow-up questions outside the summary. Avoid repeating the summary or embedding a review request in it.
 
@@ -272,7 +274,7 @@ Whenever any skill asks the developer to select the next Task or Tasks, it **mus
   - `[P2]` identifies a significant defect or missed requirement.
   - `[P3]` identifies a lower-risk reliability, maintainability or edge-case issue.
 - When a complete review finds no actionable issues, report `No issues found.` Disclose incomplete coverage and confirm that code and workflow state were unchanged.
-- Never edit files, change workspace state, mark Tasks complete, commit, grant acceptance or advance the workflow. The developer decides whether to request revisions or accept the implementation.
+- Never edit files, change workspace state, mark Tasks complete, commit, grant acceptance or advance the workflow. End a completed review with the result. Leave requests for revisions, acceptance and commit consent to the implementation session.
 
 ## Iteration and Feature closure
 
@@ -340,7 +342,7 @@ accepted changes
   - For task completion, use the actual numbers. Use ranges only for consecutive Tasks, as in `shape: I1 T2-T4 done`. For separate Tasks use `shape: I1 T2,T4 done`.
   - For combined changes, name the furthest accepted outcome, such as `shape: I1 done` or `shape: feature done`. List the full scope in the proposal.
 - When reporting completed commits, end the summary with a **Commits** block listing each commit's short hash and exact, unabridged Git subject in creation order.
-- Only for commits authorized before the developer saw their exact subjects, add “The commit message can be adjusted if needed.” beneath the eligible entry. If both qualify, use “Either commit message can be adjusted if needed.” beneath the list. This hint grants no authority to rewrite history.
+- Only for commits authorized before the developer saw their exact subjects, add `The commit message can be adjusted if needed.` beneath the eligible entry. If both qualify, use `Either commit message can be adjusted if needed.` beneath the list. This hint grants no authority to rewrite history.
 - Put any [follow-up question](#interaction) last.
 
 ## Installation and extensions

@@ -28,6 +28,10 @@ assert_workflow_boundaries() {
     assert_contains "$file" 'YOU MUST report the accepted changes and propose each commit'
     assert_contains "$file" 'YOU MUST ask whether to proceed'
 }
+for guide in "$ROOT/skills/README.md" "$ROOT/skills/skill-generation-prompt.md"; do
+    assert_workflow_boundaries "$guide"
+done
+
 assert_installed_workflow() {
     local target="$1" agent="$2" native plan snippet skill inventory
     native="$target/$(skills_dir "$agent")"
@@ -65,6 +69,11 @@ assert_installed_workflow() {
         assert_contains "$native/$skill/SKILL.md" 'Shape artifacts'
         assert_contains "$native/$skill/SKILL.md" 'repository-root-relative'
     done
+    assert_contains "$native/implement-tasks/SKILL.md" 'Implementation Plan first, even if unchanged'
+    assert_contains "$native/review-code/SKILL.md" 'YOU MUST use a fresh session'
+    assert_contains "$native/review-code/SKILL.md" 'YOU MUST NOT modify code, workflow artifacts, task checkboxes, statuses, or workspace state'
+    assert_contains "$native/review-code/SKILL.md" 'YOU MUST NOT approve the implementation'
+    assert_contains "$native/review-code/SKILL.md" 'YOU MUST NOT ask for implementation approval or commit consent'
     [[ ! -e "$native/implement-batch" ]] || fail 'Obsolete implementation skill remains'
     for inventory in "$target/.shape/config.json" "$target/.shape/installations/$agent.json"; do
         assert_contains "$inventory" '"implement-tasks"'
@@ -109,6 +118,24 @@ seed_docs() {
     printf '# Approved PRD\nStatus: approved\nOriginal product wording\n' > "$1/custom docs/features/ongoing/requirements.md"
     printf '# Technical Concept\nStatus: approved\n' > "$1/custom docs/features/ongoing/design.md"
     printf '# Slice Plans\n- Slice 1: approved\n- [x] task\n' > "$1/custom docs/features/ongoing/delivery.md"
+    # Upgrades must preserve explicit omissions as well as plans predating Specification Inputs.
+    local selection folder product technical
+    for selection in both product technical neither; do
+        folder="$1/custom docs/features/$selection"
+        mkdir -p "$folder"
+        product=omitted
+        technical=omitted
+        if [[ "$selection" == both || "$selection" == product ]]; then
+            cp "$1/custom docs/features/ongoing/requirements.md" "$folder/requirements.md"
+            product='[Product](requirements.md)'
+        fi
+        if [[ "$selection" == both || "$selection" == technical ]]; then
+            cp "$1/custom docs/features/ongoing/design.md" "$folder/design.md"
+            technical='[Technical](design.md)'
+        fi
+        printf '## Specification Inputs\n- **Product Specification:** %s\n- **Technical Specification:** %s\n' \
+            "$product" "$technical" > "$folder/delivery.md"
+    done
     printf 'Existing project documentation\n' > "$1/docs/implementation/README.md"
     printf '{"activeFeature":"custom docs/features/ongoing","extra":true}\n' > "$1/.shape/workspace.json"
     printf 'User agent instructions\n' > "$1/AGENTS.md"
