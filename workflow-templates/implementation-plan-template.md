@@ -7,9 +7,26 @@
 
 ---
 
+## Specification Inputs
+- **Product Specification:**
+- **Technical Specification:**
+
+<!-- Fill both entries at initiation. Remove these instructions from the feature plan.
+Link to the configured local file relative to this plan, including for a referenced
+specification. Use the literal omitted only for an explicit opt-out.
+-->
+
+---
+
 ## Objective
 - **What is being delivered:**
 - **Key constraints:**
+
+<!-- Include only information needed beyond the selected specifications.
+Describe or link to expected behavior, requirements, design decisions, repository
+context and acceptance criteria as needed. Review supporting information with
+the plan. Remove these instructions and unused fields from the objective.
+-->
 
 ---
 
@@ -17,7 +34,7 @@
 
 Defines the feature implementation breakdown into deliverable iterations.
 
-Refine the Product Specification's proposed delivery iterations using technical feasibility findings. Link each iteration to its product outcome and explain any split, merge, or reordering. The product proposal is not approval of these iterations.
+Derive Iterations from the objective and available inputs. Check feasibility against the repository. When a delivery proposal exists, preserve its intended outcomes and explain any split, merge or reordering.
 
 - **Iteration 1:**
   - **Goal:** ...
@@ -68,7 +85,7 @@ Rules:
 Captures implementation-time decisions made during execution.
 
 Use for:
-- clarifications not worth updating Technical Specification
+- execution clarifications that leave approved requirements and design unchanged
 - trade-offs discovered during coding
 - cross-iteration implications
 
@@ -89,7 +106,7 @@ Examples:
 - `packages/validation/src/contact-schema.ts`
 
 Rules:
-- When planning, link to the Product Specification and Technical Specification in the feature folder using their resolved artifact paths. For referenced specifications, follow source links from those files.
+- Keep specification links in `## Specification Inputs`. Follow referenced sources through those local artifacts.
 - Keep this section selective and compact.
 - It is a working context map, not a full file inventory.
 - Entries may be added, updated, or removed during implementation as relevance changes.

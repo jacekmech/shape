@@ -111,7 +111,7 @@ docs/implementation/
 
 ### Specification Inputs
 
-- In new plans, record one entry for each specification under `## Specification Inputs`. Use a link to the resolved local artifact or the literal `omitted`.
+- In new plans, record one entry for each specification under `## Specification Inputs`. Link to its configured local artifact relative to the plan, or use the literal `omitted`. The repository configuration retains all three filenames.
 - Only an explicit opt-out permits `omitted`. It records the absence of a standalone artifact and carries no approval status.
 - Older plans without this section expect both specifications. No migration is required. Flag incomplete or contradictory entries for clarification.
 

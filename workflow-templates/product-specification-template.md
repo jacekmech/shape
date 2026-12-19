@@ -37,7 +37,7 @@
 
 ## Proposed Delivery Iterations
 
-Initial product-level delivery proposal, refined during technical design and implementation planning. These are outcomes, not approved Iterations or task lists. One iteration may be sufficient for a small feature.
+Propose outcomes for implementation planning. Assess feasibility during technical design when selected. Iteration approval and task breakdown come later. One Iteration may suffice.
 
 - **Iteration 1 — name:**
   - **User-visible outcome:**

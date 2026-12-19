@@ -64,7 +64,7 @@
 ## Risks & Trade-offs
 - **Major risks:**
 - **Important decisions:**
-- **Delivery feasibility:** dependencies and recommended refinements to the proposed product delivery iterations
+- **Delivery feasibility:** dependencies and recommended refinements to any proposed delivery Iterations
 
 ---
 
