@@ -283,9 +283,9 @@ SNIPPET
         cat <<'SNIPPET'
 - `implement tasks` covers the selected tasks through review, revision, acceptance and commit. Require explicit acceptance before checking tasks and explicit consent before committing.
 - YOU MUST NOT implement two Iterations at once.
-- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+- When asking the user to select tasks for implementation, YOU MUST end the question with this exact text, including the final question mark.
 
-> You can select one or more tasks to implement and review together.
+> (you can select one or more tasks to implement and review together)?
 
 Default Shape step order:
 1. initiate feature

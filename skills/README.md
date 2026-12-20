@@ -64,9 +64,9 @@ A developer may explicitly authorize several decisions together. Apply each oper
 
 - Plan an Iteration for one focused agent session. Start a fresh session when practical. Prefer an outcome the developer can evaluate in running software. Describe the action and expected result or explain why alternative evidence is appropriate.
 - Initial Iterations start in `draft` without Tasks. `plan iteration` records approved reviewable Tasks and marks the Iteration `approved`. Completion requires separate validation and human acceptance through `finish iteration`.
-- Whenever asking the developer to select Tasks, YOU MUST display this exact sentence before the final question.
+- When asking the user to select tasks for implementation, YOU MUST end the question with this exact text, including the final question mark.
 
-> You can select one or more tasks to implement and review together.
+> (you can select one or more tasks to implement and review together)?
 
 - Resolve the user's selection against the approved Iteration. For unnumbered plans, count from one including completed Tasks. YOU MUST NOT silently add, drop or reorder Tasks.
 - `implement tasks` carries the same selection through implementation, review, revision, acceptance and commit. Check only explicitly accepted Tasks. YOU MUST NOT start further Tasks before the accepted work is committed.
@@ -78,7 +78,7 @@ A developer may explicitly authorize several decisions together. Apply each oper
 - YOU MUST keep each commit scoped to the accepted diff and preserve unrelated changes. Combine related accepted artifact changes at one checkpoint. Never wait for a later approval or add a question solely to reduce commits.
 - Files inside configured Shape feature folders are Shape artifacts. All other changes in scope belong to the codebase. If both kinds are present, YOU MUST propose the codebase commit first and the Shape artifact commit second. Otherwise propose one commit.
 - If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal. Honor consent already given for that scope.
-- YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`. Name the accepted outcome briefly, such as `shape: plan I1`. Codebase commits follow repository conventions.
+- YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`. Name the accepted outcome briefly, such as `shape: plan iteration 1`. Codebase commits follow repository conventions.
 - Validate explicitly approved Iteration and Feature closure in order. Record closure only after any required codebase commit succeeds. On failure, preserve successful commits and report pending work. Never rewrite history or depend on branching or push status.
 - When reporting completed commits, YOU MUST put a **Commits** block at the end of the summary. List short hashes and exact, unabridged Git subjects in creation order. For consent given before a subject was shown, put “The commit message can be adjusted if needed.” beneath that entry. If both qualify, use “Either commit message can be adjusted if needed.” beneath the list.
 

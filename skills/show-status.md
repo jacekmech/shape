@@ -111,9 +111,9 @@ This skill is complete when the user can answer all of the following quickly:
 
 ## Follow-up Questions
 
-- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+- When asking the user to select tasks for implementation, YOU MUST end the question with this exact text, including the final question mark.
 
-> You can select one or more tasks to implement and review together.
+> (you can select one or more tasks to implement and review together)?
 
 - When a follow-up is needed, put one question in its own final paragraph after any summary, findings, checks, or links. Do the same when pausing for input.
 - Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.

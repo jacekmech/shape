@@ -82,7 +82,7 @@ It must not proceed to implementation without explicit approval.
 - YOU MUST NOT commit without explicit user consent for the current scope. Inspect the scoped diff and preserve unrelated work.
 - If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
 - YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`.
-- Use a short subject for the accepted outcome, e.g. `shape: plan I1`. Put extra context in the body.
+- Use a short subject for the accepted outcome, e.g. `shape: plan iteration 1`. Put extra context in the body.
 - On failure, report what remains pending. Never rewrite history or depend on branch or push status.
 - If a next step is available after commit and still needs authorization, YOU MUST ask whether to proceed.
 - YOU MUST NOT proceed to `implement tasks` or any other next Shape workflow step unless the user explicitly approves proceeding.
@@ -154,11 +154,11 @@ Usually suggest:
 
 ## Follow-up Questions
 
-- Whenever asking the user to select tasks for implementation, YOU MUST display this exact sentence before the final question:
+- When asking the user to select tasks for implementation, YOU MUST end the question with this exact text, including the final question mark.
 
-> You can select one or more tasks to implement and review together.
+> (you can select one or more tasks to implement and review together)?
 
-- When a follow-up is needed, end the reply with one question in its own paragraph after the summary, findings, checks, links, and any **Commits** block and adjustment hint.
+- When a follow-up is needed, put one question in the final paragraph after the summary, findings, checks, links, and any **Commits** block and adjustment hint.
 - When reporting completed commits for the current operation, YOU MUST put a **Commits** block at the end of the summary. List each commit's short hash and exact, unabridged Git subject in creation order.
 - Include a passive hint only for commits the user authorized before seeing their exact subjects. Put “The commit message can be adjusted if needed.” directly beneath the eligible entry, or put “Either commit message can be adjusted if needed.” beneath the list when both commits qualify. Omit the hint for commits whose subjects the user saw before consenting.
 - Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.

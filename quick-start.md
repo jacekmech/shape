@@ -44,10 +44,10 @@ Picking up the Feature sets `activeFeature` in your local `.shape/workspace.json
 - [ ] Task 1 — Reject blank messages in the API and test direct requests.
 - [ ] Task 2 — Show the validation error in the form and test submission.
 
-On your approval, the agent marks Iteration 1 `approved` in the Implementation Plan and adds the unchecked Tasks under **Execution Order**. Commit the plan. The workspace file stays local. The agent will include this reminder when asking you to choose.
+On your approval, the agent marks Iteration 1 `approved` in the Implementation Plan and adds the unchecked Tasks under **Execution Order**. Commit the plan. The workspace file stays local. The agent ends its task-selection question with a parenthetical reminder.
 
 ```text
-You can select one or more tasks to implement and review together.
+Which tasks should I implement (you can select one or more tasks to implement and review together)?
 ```
 
 For this small fix, choose both. This request authorizes changes to the API validator, the form and their tests. Both Tasks stay unchecked until you accept the work.

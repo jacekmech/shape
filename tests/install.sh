@@ -59,11 +59,17 @@ assert_installed_workflow() {
     if grep -Fq 'Keep the commit boundary between Shape operations' "$snippet"; then
         fail "Conflicting checkpoint guidance in $snippet"
     fi
-    local guidance='You can select one or more tasks to implement and review together.'
-    grep -Fxq "> $guidance" "$snippet" || fail "Missing task selection guidance in $snippet"
+    local guidance='(you can select one or more tasks to implement and review together)?'
+    local placement='end the question with this exact text, including the final question mark'
+    assert_contains "$snippet" "$placement"
+    assert_contains "$snippet" "> $guidance"
+    assert_contains "$snippet" 'shape: iteration 1 tasks 2-4 done'
     for skill in plan-iteration implement-tasks pick-up-feature show-status show-capabilities; do
-        grep -Fxq "> $guidance" "$native/$skill/SKILL.md" || fail "Missing task selection guidance in $skill"
+        assert_contains "$native/$skill/SKILL.md" "$placement"
+        assert_contains "$native/$skill/SKILL.md" "> $guidance"
     done
+    assert_contains "$native/implement-tasks/SKILL.md" "Shall I proceed with Task 1.2 $guidance"
+    assert_contains "$native/implement-tasks/SKILL.md" 'shape: iteration 1 task 1 done'
     for skill in implement-tasks review-code; do
         assert_contains "$native/$skill/SKILL.md" '## Implementation Summary'
         assert_contains "$native/$skill/SKILL.md" 'Shape artifacts'

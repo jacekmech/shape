@@ -38,16 +38,16 @@ Specify when to stop for human review and which transition each approval permits
 - At initiation, offer both specifications by default and allow independent authoring, reference or omission. Keep a local file for every selected specification. For references, check the source and effective approved revision. Preserve approved baselines and append only Specification Updates.
 - Require explicit plan approval in all four combinations. Cover missing requirements and design directly or through supporting references reviewed with the plan. Maintain the plan inline.
 - Plan reviewable Tasks within an Iteration the developer can evaluate in running software where feasible. Specify alternative evidence when needed. Preserve fresh-session pickup and explicit Iteration validation.
-- When a skill asks for Task selection, YOU MUST include the following exact sentence before its final question.
+- When asking the user to select tasks for implementation, YOU MUST end the question with this exact text, including the final question mark.
 
-> You can select one or more tasks to implement and review together.
+> (you can select one or more tasks to implement and review together)?
 
 - Keep implementation and revisions within the selected scope. Require explicit acceptance before checking Tasks and a completed commit checkpoint before more implementation.
 - For `implement tasks`, require a self-contained `## Implementation Summary` with outcomes, Task numbers, Iteration and state. Show complete literal repository-root-relative paths to the plan even if unchanged and to all other modified Shape artifacts.
 - For `review code`, use those paths, approved inputs and the actual diff. Require a read-only assessment and keep developer acceptance separate.
 - For modifying skills, include the [checkpoint rules](./README.md#persist-accepted-work). Combine related accepted artifact changes without delaying accepted work. For mixed changes, propose the codebase commit first and the Shape artifact commit second. Retain successful commits on failure. Never rewrite history.
-- YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`. Name the outcome briefly. Codebase commits follow repository conventions.
-- Include the exact commit reporting and adjustment hint rules from the skill design principles. Put a single follow-up question last when needed.
+- YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`. Name the outcome briefly. Spell out `iteration` and `task` or `tasks` when naming numbered work. Codebase commits follow repository conventions.
+- Include the exact commit reporting and adjustment hint rules from the skill design principles. Put a single follow-up question in the final paragraph when needed.
 
 ## Check the result
 

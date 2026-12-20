@@ -56,7 +56,7 @@ Feature
 
 - Identify the active step, the result, any unresolved issues and the next valid action. Use brief reminders when starting or resuming work.
 - Accept substantial drafts, tickets and notes up front. Ask focused questions only for information that matters to the next decision.
-- When input is needed, end with one question in its own paragraph after the summary, findings, links and any commit report.
+- When input is needed, put one question in the final paragraph after the summary, findings, links and any commit report. Include the [task-selection reminder](#task-selection) when asking the developer to choose Tasks.
   - Ask a yes/no question for a single action. Ask directly for a choice or missing detail.
   - Use the [required wording](#task-selection) whenever asking the developer to select Tasks.
 - Ask whether to proceed when a next operation is available and still needs authorization. If no decision or concrete next action remains, end with the result.
@@ -229,10 +229,10 @@ Task        [ ]   -- developer accepts the implementation ---------------> [x]
 
 ### Task selection
 
-Whenever any skill asks the developer to select the next Task or Tasks, it **must** display this exact sentence.
+Whenever a skill asks the developer to select the next Task or Tasks, it **must** end the question with this exact text, including the final question mark.
 
 ```text
-You can select one or more tasks to implement and review together.
+(you can select one or more tasks to implement and review together)?
 ```
 
 - Resolve selection against Execution Order in the approved Iteration. Use stable Task numbers. For unnumbered plans, count from one within the Iteration, including checked Tasks.
@@ -337,13 +337,13 @@ accepted changes
 
 - Codebase subjects follow the target repository's conventions.
 - Every proposed or created Shape artifact commit subject must begin with `shape:` or `Shape:`. Match local capitalization and wording where compatible. Default to `shape:`.
-- Name the accepted outcome briefly. Put additional context in the body.
-  - For preparation, use subjects such as `shape: initiate`, `shape: approve tech spec`, `shape: approve plan` or `shape: plan I1`.
-  - For task completion, use the actual numbers. Use ranges only for consecutive Tasks, as in `shape: I1 T2-T4 done`. For separate Tasks use `shape: I1 T2,T4 done`.
-  - For combined changes, name the furthest accepted outcome, such as `shape: I1 done` or `shape: feature done`. List the full scope in the proposal.
+- Name the accepted outcome briefly. Spell out `iteration` and `task` or `tasks` when naming numbered work. Put additional context in the body.
+  - For preparation, use subjects such as `shape: initiate`, `shape: approve tech spec`, `shape: approve plan` or `shape: plan iteration 1`.
+  - For task completion, use the actual numbers. Use ranges only for consecutive Tasks, as in `shape: iteration 1 tasks 2-4 done`. For separate Tasks use `shape: iteration 1 tasks 2, 4 done`.
+  - For combined changes, name the furthest accepted outcome, such as `shape: iteration 1 done` or `shape: feature done`. List the full scope in the proposal.
 - When reporting completed commits, end the summary with a **Commits** block listing each commit's short hash and exact, unabridged Git subject in creation order.
 - Only for commits authorized before the developer saw their exact subjects, add `The commit message can be adjusted if needed.` beneath the eligible entry. If both qualify, use `Either commit message can be adjusted if needed.` beneath the list. This hint grants no authority to rewrite history.
-- Put any [follow-up question](#interaction) last.
+- Put any [follow-up question](#interaction) in the final paragraph.
 
 ## Installation and extensions
 

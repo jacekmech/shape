@@ -15,7 +15,7 @@ print_shape_checkpoint_rules() {
 - YOU MUST NOT commit without explicit user consent for the current scope. Do not ask again for an already authorized scope.
 - If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
 - YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`.
-- Name the accepted outcome briefly, e.g. `shape: approve plan`, `shape: I1 T2-T4 done` or `shape: feature done`. Put details in the body. Codebase commits follow repository conventions.
+- Name the accepted outcome briefly, e.g. `shape: approve plan`, `shape: iteration 1 tasks 2-4 done` or `shape: feature done`. Spell out `iteration` and `task` or `tasks` when naming numbered work. Put details in the body. Codebase commits follow repository conventions.
 - YOU MUST validate each explicitly approved closure separately. YOU MUST wait for any required codebase commit to succeed before recording Iteration closure, then Feature closure.
 - On failure, report what succeeded and resume only the pending work. Never rewrite history, combine existing commits or depend on branching or push status.
 - When reporting completed commits for the current operation, YOU MUST put a **Commits** block at the end of the summary. List each commit's short hash and exact, unabridged Git subject in creation order. Put any follow-up question in its own final paragraph after the block and any adjustment hint.

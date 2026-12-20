@@ -274,9 +274,9 @@ Stop for my review.
 
 **What happens**
 
-The agent matches your selection to **Execution Order** in the approved Iteration. A clear request to implement specific Tasks authorizes exactly that work. When asking you to choose, Shape lists the available Tasks by number and must display this sentence before its question.
+The agent matches your selection to **Execution Order** in the approved Iteration. A clear request to implement specific Tasks authorizes exactly that work. When asking you to choose, Shape lists the available Tasks by number and ends its question with a reminder.
 
-**You can select one or more tasks to implement and review together.**
+> Shall I proceed with Task 1.2 (you can select one or more tasks to implement and review together)?
 
 Task numbers stay fixed. For older unnumbered lists, count from one and include completed Tasks. Clarify any ambiguous selection, missing dependency or conflict before coding. The agent must stay within the selected scope and flag unrelated issues separately.
 
@@ -392,7 +392,7 @@ The agent checks the prerequisites, applies the approved status change and repor
 | Order when both are needed | Contents | Example subject |
 | --- | --- | --- |
 | 1. Codebase | Changes outside configured Shape Feature folders, following repository conventions | `Validate attachments before sending mail` |
-| 2. Shape artifacts | Accepted changes inside those folders, including progress | `shape: I1 T2-T3 done` |
+| 2. Shape artifacts | Accepted changes inside those folders, including progress | `shape: iteration 1 tasks 2-3 done` |
 
 If only one kind of file changed, create one commit. For example, approving the plan on its own produces one artifact commit such as `shape: approve plan`. Artifact subjects must start with `shape:` or `Shape:`. Follow local style and default to `shape:`. Keep the subject short and put additional context in the body.
 

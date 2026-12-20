@@ -35,11 +35,15 @@ Typical triggers:
 - An unambiguous instruction to implement the selected tasks authorizes execution. Planning approval alone does not.
 
 ## Task selection
-When asking the user to select tasks, show the available tasks with their numbers. YOU MUST display this exact sentence before the final question:
+When asking the user to select tasks, show the available tasks with their numbers. YOU MUST end the question with this exact text, including the final question mark.
 
-> You can select one or more tasks to implement and review together.
+> (you can select one or more tasks to implement and review together)?
 
-Ask which tasks to implement. Keep the selection small enough for a focused review. All selected tasks share one implementation, review, revision, acceptance and commit cycle.
+Ask which tasks to implement or propose a specific selection. A follow-up can read as follows.
+
+> Shall I proceed with Task 1.2 (you can select one or more tasks to implement and review together)?
+
+Keep the selection small enough for a focused review. All selected tasks share one implementation, review, revision, acceptance and commit cycle.
 
 ## Behavior
 - Implement only the selected tasks. Follow repository guidance, run relevant checks and report results and limitations.
@@ -91,8 +95,8 @@ Use the configured feature root and resolved feature folder paths to identify Sh
 - If commit consent is pending, YOU MUST report the accepted changes and propose each commit with its subject and scope in the same reply. End with one yes/no question covering the proposal.
 - If the approved scope contains both kinds of changes, YOU MUST keep two commits in the sequence. When proposing them, list the codebase commit first and the Shape artifact commit second, with a subject and scope for each. One consent question covers both in that order. If only one kind of change remains to commit, propose one commit.
 - YOU MUST start every proposed or created Shape artifact commit subject with `shape:` or `Shape:`. Match repository style where compatible. Default to `shape:`.
-- Use a short subject for the accepted outcome, e.g. `shape: I1 T1 done`, `shape: I1 T2-T4 done` or `shape: I1 T2,T4 done`. Put extra context in the body.
-- Use the actual Iteration and task numbers. Reserve ranges for consecutive tasks. When closure is included, prefer `shape: I1 done` or `shape: feature done` as applicable. Codebase commits follow repository conventions.
+- Use a short subject for the accepted outcome, e.g. `shape: iteration 1 task 1 done`, `shape: iteration 1 tasks 2-4 done` or `shape: iteration 1 tasks 2, 4 done`. Put extra context in the body.
+- Spell out `iteration` and `task` or `tasks` and use the actual numbers. Reserve ranges for consecutive tasks. When closure is included, prefer `shape: iteration 1 done` or `shape: feature done` as applicable. Codebase commits follow repository conventions.
 - YOU MUST NOT commit without explicit user consent for the current scope. Acceptance alone leaves commit consent pending.
 - If the user already explicitly authorized the scoped commit or commits, proceed and report the result.
 - Inspect what will enter each commit. Keep both commits scoped to the approved changes and surface any unrelated staged or unstaged changes before committing. Preserve those unrelated changes.
@@ -135,7 +139,7 @@ The user has accepted the implementation, the selected tasks are checked and all
 
 ## Follow-up Questions
 
-- When a follow-up is needed, end the reply with one question in its own paragraph after the summary, findings, checks, links, and any **Commits** block and adjustment hint.
+- When a follow-up is needed, put one question in the final paragraph after the summary, findings, checks, links, and any **Commits** block and adjustment hint. For task selection, use the ending shown above.
 - When reporting completed commits for the current operation, YOU MUST put a **Commits** block at the end of the summary. List each commit's short hash and exact, unabridged Git subject in creation order.
 - Include a passive hint only for commits the user authorized before seeing their exact subjects. Put “The commit message can be adjusted if needed.” directly beneath the eligible entry, or put “Either commit message can be adjusted if needed.” beneath the list when both commits qualify. Omit the hint for commits whose subjects the user saw before consenting.
 - Use yes/no for a single named action. Ask for approval, commit consent, and permission to start the next step at their respective checkpoints.
